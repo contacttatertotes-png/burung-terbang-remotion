@@ -332,7 +332,7 @@ export const Lurus: React.FC = () => {
       <Kampung h={400} k="lr" pohon={false}><Sawah h={400} /></Kampung>
       <path d="M430 400H610L1080 1920H0Z" fill="#c9a66c" /><path d="M430 400L0 1920H60L450 400ZM610 400L1080 1920H1020L590 400Z" fill="#a78549" opacity={0.6} />
       {range(7).map((i) => { const u = ((i / 7 + t * 0.5) % 1) ** 2; return <ellipse key={i} cx={540 + (i % 2 ? 1 : -1) * (40 + 330 * u)} cy={410 + u * 1500} rx={6 + 26 * u} ry={2 + 8 * u} fill="#9a7842" opacity={0.7} />; })}
-      {p > 0.01 && <g><path d={`M540 700V${700 + 560 * p}`} stroke="#7b5a10" strokeWidth={54} /><path d={`M540 700V${700 + 560 * p}`} stroke="#fad146" strokeWidth={40} strokeDasharray="56 40" strokeDashoffset={-t * 200} /><path transform={`translate(540 ${1300 - 560 * (1 - p)})`} d="M0 26L-86-84H86Z" fill="#fad146" stroke="#7b5a10" strokeWidth={6} strokeLinejoin="round" /></g>}
+      {p > 0.01 && <g><path d={`M540 700V${700 + 470 * p}`} stroke="#7b5a10" strokeWidth={54} /><path d={`M540 700V${700 + 470 * p}`} stroke="#fad146" strokeWidth={40} strokeDasharray="56 40" strokeDashoffset={-t * 200} /><path transform={`translate(540 ${1205 - 470 * (1 - p)})`} d="M0 26L-86-84H86Z" fill="#fad146" stroke="#7b5a10" strokeWidth={6} strokeLinejoin="round" /></g>}
       <Orang b={SB} x={540} y={1130} s={0.92} mulut="meringis" mata={[0, 0]} langkah={t * 13} tangan={ayunDepan(t * 13)} />
       <Gerombol k="lrl" n={18} x={[260, 820]} y={[170, 370]} s={[1, 1.800]} v={[0, 24]} />
     </Kam></Frame>
