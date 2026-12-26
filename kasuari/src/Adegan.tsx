@@ -44,16 +44,16 @@ const Merah: React.FC<{ t0?: number; sisa?: number; puncak?: number; kilat?: boo
   const d = useT() - t0; if (d < -0.02) return null;
   return <g><rect x={-300} y={-300} width={1700} height={2600} fill="#e01a10" opacity={sisa + (puncak - sisa) * (1 - jepit(d / reda)) + S(d * 16) * 0.05} style={{ mixBlendMode: 'multiply' }} />{kilat && d < 0.07 && <rect x={-300} y={-300} width={1700} height={2600} fill="#fff4dc" opacity={d < 0.03 ? 0.7 : 0.3} />}</g>;
 };
-/** muka orang panik memenuhi layar. latar di belakang diburamkan, depan digambar di atas orang */
+/** muka orang panik memenuhi layar. latar tetap tajam seperti adegan lain, depan digambar di atas orang */
 const Panik: React.FC<{ b: Baju; x?: number; lihat?: [number, number]; hadap?: number; latar: React.ReactNode; depan?: React.ReactNode; sisa?: number }> = ({ b, x = 540, lihat = [0, 0], hadap = 0, latar, depan, sisa = 0.4 }) => {
   const t = useT(), f = t * 24, k = 1 - (1 - jepit(f / 7)) ** 3, z = 1.36 - 0.28 * k + t * 0.05, w = S(f * 0.95), s = 4.5;
   return (
     <g>
-      <g style={{ filter: f < 3 ? `blur(${9 - f * 3}px)` : undefined }} transform={`translate(${540 + S(f * 1.9) * 7} ${760 + Math.cos(f * 2.3) * 6}) rotate(4) scale(${z}) translate(-540 -760)`}>
-        <g style={{ filter: 'blur(7px)' }}>{latar}</g>
+      <g transform={`translate(${540 + S(f * 1.9) * 7} ${760 + Math.cos(f * 2.3) * 6}) rotate(4) scale(${z}) translate(-540 -760)`}>
+        {latar}
         <Orang b={b} x={x + w * 12} y={3690} s={s} bayang={false} panik={f} miring={w * 6} mulut="teriak" hadap={hadap} mata={lihat} tangan={[{ siku: [-124, -408], tuju: [-88 + w * 2, -548 + S(f * 1.3) * 3], tgn: 'buka', atas: true, putar: 10 }, { siku: [124, -408], tuju: [88 + w * 2, -548 - S(f * 1.3) * 3], tgn: 'buka', atas: true, putar: -10 }]} />
         {depan}
-        {range(8).map((i) => { const u = ((t * 1.7 + i * 0.29) % 1), a = (i % 2 ? -0.2 : 3.34) + (i % 3) * (i % 2 ? -0.32 : 0.32), q = 270 + u * 260; return <path key={i} transform={`translate(${x + Math.cos(a) * q} ${600 + S(a) * q * 0.9 + u * u * 190}) rotate(${(a * 180) / 3.14 + 90}) scale(${1.5 * (1 - u * 0.5)})`} d="M0-24Q14 0 0 10Q-14 0 0-24Z" fill="#bfe6f2" stroke="#3f7f98" strokeWidth={3} opacity={1 - u * u} />; })}
+        {range(8).map((i) => { const u = ((t * 1.7 + i * 0.29) % 1), a = (i % 2 ? -0.2 : 3.34) + (i % 3) * (i % 2 ? -0.32 : 0.32), q = 270 + u * 260; return <g key={i} transform={`translate(${x + Math.cos(a) * q} ${600 + S(a) * q * 0.9 + u * u * 190}) rotate(${(a * 180) / 3.14 + 90}) scale(${1.5 * (1 - u * 0.5)})`} opacity={1 - u * u}><path d="M0-24Q14 0 0 10Q-14 0 0-24Z" fill="#a9d6e8" /><path d="M0-24Q14 0 0 10Q3-4 0-24Z" fill="#e6f6fb" /></g>; })}
       </g>
       <Merah sisa={sisa} kilat />
     </g>

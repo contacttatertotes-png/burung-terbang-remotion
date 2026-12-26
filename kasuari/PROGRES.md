@@ -26,3 +26,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - "Vo aman" : VO DIKUNCI, jangan diubah lagi (P1=7 P2=42 P3=42 P4=42 P5=7 P6=42).
 - "Visual benerin yg menurut km kurang": (1) latar terlalu mirip, (2) adegan 3 kependekan, (3) ekor kepotong di 20/25/27, (4) adegan 12 dan 13 mirip. Status: beres dan sudah dicek (lokasi baru di src/tempat.tsx, adegan 3 jadi 1,3 detik, 13 pakai kaca pembesar)
 - "tambahin efek warna merah gini buat keadaan berbahaya, terus sfx ada orang teriak, terus ekspresi orang dan kepalanya goyang2. Cek detailnya di skill 2dsatu". Status: beres di kode (adegan 2, 3, 15, 16, 22), SFX teriak ikut
+- "pastiin pas efek merah muncul style visualnya tetep pake yang 2ddua". Status: beres (mata almond iris cokelat, tanpa garis tebal, keringat tanpa garis, latar tajam)

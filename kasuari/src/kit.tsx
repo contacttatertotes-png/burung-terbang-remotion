@@ -62,10 +62,14 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean
       {punggung ? <><path d="M-52-10C-59-52-46-92 0-95C46-92 59-52 52-10C51 22 44 44 30 56Q22 50 15 60Q6 52-1 61Q-9 52-17 59Q-23 50-31 55C-44 44-51 22-52-10Z" fill={l.hair} /><path d="M-34-58C-22-76 0-82 18-76M-38-24C-30-44-14-52 2-52M8-44C24-40 34-26 38-6M-30 14C-26 28-20 36-14 42M10 12C14 24 14 34 10 44" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></> :
       <g transform={`translate(${hadap * 9} 0)`}>
       {/* mata almond: kelopak atas tebal */}
-      {panik !== undefined && [-1, 1].map((s) => <g key={s} transform={`translate(${s * 22} -6)`}>
-        <ellipse rx={18.500} ry={20} fill="#fffaf0" stroke="#20120c" strokeWidth={2.6} /><circle cx={mata[0] * 6 + Math.sin(panik * 2.7 + s) * 0.9} cy={mata[1] * 6 + Math.cos(panik * 3.3) * 0.9} r={4.8} fill="#170c07" /><circle cx={mata[0] * 6 - 1.6} cy={mata[1] * 6 - 1.8} r={1.5} fill="#fff" />
-        <path d="M-12 23Q0 28 12 22" stroke={l.skinD} strokeWidth={2.4} fill="none" strokeLinecap="round" /><path d="M-17-27Q-2-40 16-33Q0-33-15-22Z" transform={`scale(${-s} 1)`} fill={l.hair} stroke={l.hair} strokeWidth={2.4} strokeLinejoin="round" />
-      </g>)}
+      {/* panik gaya cat: almond kebuka lebar, iris cokelat, cuma kelopak atas yang tebal */}
+      {panik !== undefined && [-1, 1].map((s) => { const e = 'M-17 4Q-11-14 4-15Q14-13 17-1Q12 14-1 15Q-12 14-17 4Z', ix = mata[0] * 5 + Math.sin(panik * 2.7 + s) * 0.8, iy = mata[1] * 5 - 0.5 + Math.cos(panik * 3.3) * 0.8; return <g key={s} transform={`translate(${s * 21.500} -6)`}>
+        <clipPath id={`${k}p${s + 1}`}><path d={e} transform={`scale(${-s} 1)`} /></clipPath>
+        <path d="M-19-2Q-2 26 19-2Q14 20 0 20Q-14 20-19-2Z" fill={l.skinD} opacity={0.55} />
+        <g clipPath={`url(#${k}p${s + 1})`}><rect x={-20} y={-20} width={40} height={40} fill="#fffaf0" /><path d="M-20-20H20V-9Q0-13-20-7Z" fill="#d8c4b2" opacity={0.7} /><circle cx={ix} cy={iy} r={6.8} fill="#5a3218" /><circle cx={ix} cy={iy} r={3.4} fill="#170c07" /><circle cx={ix - 2.2} cy={iy - 2.2} r={1.6} fill="#fff" /></g>
+        <path d="M-17 4Q-11-14 4-15Q14-13 17-1" transform={`scale(${-s} 1)`} stroke="#20120c" strokeWidth={2.6} fill="none" strokeLinecap="round" />
+        <path d="M-17-24Q-4-39 13-34Q-2-32-17-24Z" transform={`scale(${-s} 1)`} fill={l.hair} stroke={l.hair} strokeWidth={2} strokeLinejoin="round" />
+      </g>; })}
       {panik === undefined && [-1, 1].map((s) => {
         const e = senyum ? 'M-13 2Q-3-7 13-1Q4 6-5 5Z' : 'M-14 3Q-5-12 7-9Q12-7 14-2Q8 9-3 9Q-10 8-14 3Z';
         const x = s * 21;
@@ -89,7 +93,7 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean
       {bengkak && <g fill="#d9694e" stroke="#a33f2c" strokeWidth={1}><ellipse cx={-26} cy={24} rx={15} ry={12} opacity={0.9} /><ellipse cx={3} cy={25} rx={11} ry={10} /><ellipse cx={27} cy={-30} rx={12} ry={9} opacity={0.9} /></g>}
       {mulut === 'senyum'
         ? <><path d="M-17 48Q2 53 21 45Q15 66 1 66Q-12 65-17 48Z" fill="#51170f" stroke="#3b130d" strokeWidth={1.6} /><path d="M-13 49.500Q2 54 17 47.500L14 56Q1 60-10 56Z" fill="#fffaf0" /></>
-        : panik !== undefined ? <g transform={`translate(0 ${Math.sin(panik * 2.1) * 0.8})`}><path d="M-22 47Q0 38 22 47Q27 66 14 81Q0 88-14 81Q-27 66-22 47Z" fill="#3d100c" stroke="#2b0b08" strokeWidth={2} /><path d="M-19 47Q0 40 19 47L17 54Q0 49-17 54Z" fill="#fffaf0" /><path d="M-12 80Q0 64 12 80Q0 87-12 80Z" fill="#bf4a43" /></g> : (mulut === 'teriak' || mulut === 'ngap') && <><path d={mulut === 'ngap' ? 'M-12 47Q0 38 12 47Q17 60 10 72Q0 80-10 72Q-17 60-12 47Z' : 'M-15 46Q0 38 15 46Q14 62 6 74Q0 79-6 74Q-14 62-15 46Z'} fill="#3d100c" stroke="#2b0b08" strokeWidth={1.6} /><path d="M-10 46Q0 41 10 46L8 50Q0 47-8 50Z" fill="#fffaf0" /><path d="M-6 71Q0 62 6 71Q0 77-6 71Z" fill="#bf4a43" /></>}
+        : panik !== undefined ? <g transform={`translate(0 ${Math.sin(panik * 2.1) * 0.8})`}><path d="M-22 47Q0 38 22 47Q27 66 14 81Q0 88-14 81Q-27 66-22 47Z" fill="#3d100c" stroke="#2b0b08" strokeWidth={1.2} /><path d="M-19 47Q0 40 19 47L17 54Q0 49-17 54Z" fill="#fffaf0" /><path d="M-12 80Q0 64 12 80Q0 87-12 80Z" fill="#bf4a43" /></g> : (mulut === 'teriak' || mulut === 'ngap') && <><path d={mulut === 'ngap' ? 'M-12 47Q0 38 12 47Q17 60 10 72Q0 80-10 72Q-17 60-12 47Z' : 'M-15 46Q0 38 15 46Q14 62 6 74Q0 79-6 74Q-14 62-15 46Z'} fill="#3d100c" stroke="#2b0b08" strokeWidth={1.6} /><path d="M-10 46Q0 41 10 46L8 50Q0 47-8 50Z" fill="#fffaf0" /><path d="M-6 71Q0 62 6 71Q0 77-6 71Z" fill="#bf4a43" /></>}
       </g>}
       {peci && <g><path d="M-55-44C-56-74-50-112-40-120Q0-134 40-120C50-112 56-74 55-44Q0-62-55-44Z" fill="#1c1c24" stroke="#0d0d12" strokeWidth={1.500} /><path d="M-40-120Q0-134 40-120Q0-108-40-120Z" fill="#35353f" /><path d="M-44-60C-42-84-38-100-32-110" stroke="#4b4b58" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.8} /></g>}
       {caping && (
