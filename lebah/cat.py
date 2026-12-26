@@ -41,17 +41,17 @@ def lapis(jarak, pj, tb, rc=None):
     n = xs.size
     x = np.clip(xs.ravel() + rng.uniform(-.7, .7, n) * jarak, 0, W - 1); y = np.clip(ys.ravel() + rng.uniform(-.7, .7, n) * jarak, 0, H - 1)
     xi, yi = x.astype(int), y.astype(int)
-    if rc is not None:
-        s = rinci[yi, xi] > rc; x, y, xi, yi = x[s], y[s], xi[s], yi[s]; n = len(x)
+    # semua angka acak dibuat untuk seluruh kisi dulu, supaya seed yang sama kasih sapuan yang sama walau gambarnya gerak
     p = rng.permutation(n); x, y, xi, yi = x[p], y[p], xi[p], yi[p]
-    ww = w[yi, xi]; acak = -.04 + rng.normal(0, .24, n)
+    r1, r2, r3, r4 = rng.normal(0, .24, n), rng.normal(0, .07, n), rng.uniform(.55, 1.35, n), rng.uniform(.65, 1.35, n)
+    ww = w[yi, xi]; acak = -.04 + r1
     c = ww * np.cos(2 * tepi[yi, xi]) + (1 - ww) * np.cos(2 * acak); s_ = ww * np.sin(2 * tepi[yi, xi]) + (1 - ww) * np.sin(2 * acak)
-    a = .5 * np.arctan2(s_, c) + rng.normal(0, .07, n)
-    L = pj * rng.uniform(.55, 1.35, n) * (1 - .5 * rinci[yi, xi]) / 2; T = np.maximum(1, np.round(tb * rng.uniform(.65, 1.35, n))).astype(int)
+    a = .5 * np.arctan2(s_, c) + r2
+    L = pj * r3 * (1 - .5 * rinci[yi, xi]) / 2; T = np.maximum(1, np.round(tb * r4)).astype(int)
     b0 = len(cx); dx, dy = np.cos(a) * L, np.sin(a) * L
     P = np.round(np.stack([x - dx, y - dy, x + dx, y + dy], 1) * 8).astype(int)
-    for i in range(n):
-        q = P[i]; cv2.line(idx, (int(q[0]), int(q[1])), (int(q[2]), int(q[3])), b0 + i, int(T[i]), cv2.LINE_8, 3)
+    for i in (range(n) if rc is None else np.where(rinci[yi, xi] > rc)[0]):
+        q = P[i]; cv2.line(idx, (int(q[0]), int(q[1])), (int(q[2]), int(q[3])), int(b0 + i), int(T[i]), cv2.LINE_8, 3)
     cx.extend(xi); cy.extend(yi); hh.extend(rng.normal(0, 1, n)); ang.extend(a)
 
 
