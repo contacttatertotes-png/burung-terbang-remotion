@@ -119,7 +119,7 @@ export const Nyebur: React.FC = () => {
         <g fill="none" stroke="#e3f3f7">{range(3).map((i) => { const r = jepit(w * 1.1 - i * 0.16); return r > 0 && <ellipse key={i} cx={490} cy={1175} rx={120 + r * 420} ry={22 + r * 76} strokeWidth={7 * (1 - r) + 1} opacity={1 - r * 0.8} />; })}</g>
         <clipPath id="nyc"><path d="M0 0H1080V1160H0Z" /></clipPath>
         <g clipPath="url(#nyc)"><g transform={`translate(490 ${1010 + Math.min(1, w * 1.5) * 300}) rotate(180)`}><Orang b={SA} x={0} y={0} s={0.9} bayang={false} tangan={[{ tuju: [-60, -360] }, { tuju: [60, -360] }]} kaki={[[-70 - S(w * 22) * 26, -18], [68 + S(w * 22 + 1.5) * 26, -26]]} /></g></g>
-        <g transform="translate(490 1160) scale(1.12)"><Percik u={w} k="cy" /></g>
+        <g transform="translate(490 1160) scale(1.12)"><Percik u={w * 0.8} k="cy" /></g>
       </>}
       <Gerombol k="nyl" n={13} x={[-60, 300]} y={[480, 860]} s={[1.1, 1.8]} flip v={[190, 110]} /><Lb k="ny1" x={100} y={700} s={1.4} flip r={14} v={[230, 110]} />
     </Kam></Frame>
