@@ -14,10 +14,10 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 
 ## Tahap 2
 - [x] SFX variatif, semua klip dicek bunyinya (185 bunyi, 141 jenis)
-- [ ] Render dan mix selesai
-- [ ] Kamera diukur dan masuk target
-- [ ] Lembar gambar video jadi dilihat sendiri
-- [ ] Video, cover, dan caption dikirim bersama
+- [x] Render dan mix selesai
+- [x] Kamera diukur dan masuk target (zoom 5, geser 2, gerak 4,2; rata-rata gambar 1,5 dtk karena efek bahaya)
+- [x] Lembar gambar video jadi dilihat sendiri
+- [x] Video, cover, dan caption dikirim bersama
 
 ## Koreksi pemilik
 Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
