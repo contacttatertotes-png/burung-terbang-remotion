@@ -3,7 +3,7 @@ const INK = '#1a100c';
 const W = { kulit: '#e3b08c', bayang: '#c98d69', dalam: '#a9694a', terang: '#f3cbab', garis: '#8a4f35', rambut: '#17120f', bibir: '#c67f70' };
 const f = (v) => +v.toFixed(1);
 let benih = 5; const acak = () => ((benih = (benih * 16807) % 2147483647) / 2147483647);
-function halus(p, tutup = false) { // titik -> kurva Catmull-Rom rapat
+export function halus(p, tutup = false) { // titik -> kurva Catmull-Rom rapat
   const o = [], N = p.length, at = (i) => (tutup ? p[(i + N) % N] : p[Math.max(0, Math.min(N - 1, i))]);
   for (let i = 0; i < (tutup ? N : N - 1); i++) for (let m = 0; m < 12; m++) {
     const t = m / 12, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
@@ -11,10 +11,10 @@ function halus(p, tutup = false) { // titik -> kurva Catmull-Rom rapat
   }
   if (!tutup) o.push(p[N - 1]); return o;
 }
-const jalur = (p, tutup = true) => 'M' + halus(p, tutup).map((q) => `${f(q[0])} ${f(q[1])}`).join('L') + (tutup ? 'Z' : '');
-const isi = (p, c, o = 1) => `<path d="${jalur(p)}" fill="${c}" opacity="${o}"/>`;
+export const jalur = (p, tutup = true) => 'M' + halus(p, tutup).map((q) => `${f(q[0])} ${f(q[1])}`).join('L') + (tutup ? 'Z' : '');
+export const isi = (p, c, o = 1) => `<path d="${jalur(p)}" fill="${c}" opacity="${o}"/>`;
 /** goresan pena: tebal di tengah, lancip di ujung. a/b = tebal relatif ujung awal/akhir */
-function pena(p, w = 7, c = INK, a = .15, b = .15) {
+export function pena(p, w = 7, c = INK, a = .15, b = .15) {
   const q = halus(p), n = q.length - 1, L = [], R = [];
   q.forEach((o, i) => { const t = i / n, u = q[Math.max(0, i - 1)], v = q[Math.min(n, i + 1)], l = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1;
     const s = Math.sin(Math.PI * t) ** .6, r = w / 2 * ((t < .5 ? a : b) + (1 - (t < .5 ? a : b)) * s) * (1 + .12 * Math.sin(t * 9 + p[0][0]));
@@ -22,7 +22,7 @@ function pena(p, w = 7, c = INK, a = .15, b = .15) {
   return `<path d="M${L.join('L')}L${R.join('L')}Z" fill="${c}"/>`;
 }
 let nk = 0;
-const klip = (p, dalam) => { const id = `t${++nk}`; return `<clipPath id="${id}"><path d="${jalur(p)}"/></clipPath><g clip-path="url(#${id})">${dalam}</g>`; };
+export const klip = (p, dalam) => { const id = `t${++nk}`; return `<clipPath id="${id}"><path d="${jalur(p)}"/></clipPath><g clip-path="url(#${id})">${dalam}</g>`; };
 
 const MUKA = [[158, 700], [160, 560], [205, 420], [300, 325], [440, 285], [580, 262], [700, 300], [800, 410], [870, 540], [898, 680], [908, 830], [900, 960], [862, 1062], [790, 1140], [700, 1200], [590, 1234], [490, 1224], [400, 1186], [312, 1112], [250, 1000], [205, 880], [172, 790]];
 const RAMBUT = [[152, 706], [136, 600], [138, 500], [166, 408], [176, 318], [212, 226], [286, 152], [400, 114], [540, 96], [654, 124], [724, 190], [756, 250], [812, 296], [862, 392], [904, 510], [920, 640], [896, 650], [872, 565], [838, 486], [788, 404], [722, 326], [646, 280], [570, 266], [494, 284], [410, 312], [300, 334], [214, 424], [172, 540], [166, 640]];

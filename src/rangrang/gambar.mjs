@@ -4,12 +4,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { INK, K, garis, bentuk, kepala } from './muka.mjs';
+import { INK, K as K0, garis, bentuk as bentukHalus } from './muka.mjs';
+import { samping, S } from './samping.mjs';
+const K = { ...K0, base: S.kulit, gelap: S.bayang, pekat: S.garis, terang: S.terang };
+/** warna datar: tepi bayangan hampir tegas */
+const bentuk = (d, c, by = [], w, g) => bentukHalus(d, c, by.map(([p, q, o, b]) => [p, q, o, b * .12]), w, g);
 const akar = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const b64 = (p) => fs.readFileSync(path.join(akar, 'public', p)).toString('base64');
 let sd = 7; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
 const n = (v) => +v.toFixed(1);
-const G = 3.2; // tebal garis dasar
+const G = 2.8; // tebal garis dasar
 
 /** anggota badan dari titik [x,y,jari2] */
 function limb(p, k = 1, dx = 0, dy = 0) {
@@ -63,8 +67,9 @@ const rumpun = (x, y, jml, l, a0, a1) => Array.from({ length: jml }, (_, i) => d
 const dahan = (p) => bentuk(limb(p), '#80593a', [[limb(p, .7, 0, p[0][2] * .5), '#4a2f1b', .7, 6], [limb(p, .25, 0, -p[0][2] * .45), '#a88058', .7, 4]], G);
 
 // ---------- latar ----------
-const defs = `<defs><linearGradient id="langit" x2="0" y2="1"><stop offset="0" stop-color="#0068e4"/><stop offset=".3" stop-color="#0675ee"/><stop offset=".62" stop-color="#7fbbf8"/><stop offset=".9" stop-color="#f4f9ff"/></linearGradient><linearGradient id="langit2" x2="0" y2="1"><stop offset="0" stop-color="#3f87e7"/><stop offset=".55" stop-color="#96c1fd"/><stop offset="1" stop-color="#e9f3ff"/></linearGradient><radialGradient id="vig" cx=".5" cy=".5" r=".5" gradientTransform="translate(-.12 -.06) scale(1.24 1.12)"><stop offset=".45" stop-color="#001024" stop-opacity="0"/><stop offset="1" stop-color="#001024" stop-opacity=".36"/></radialGradient></defs>`;
-const VIG = '<rect width="1080" height="1920" fill="url(#vig)"/>';
+const defs = `<defs><linearGradient id="langit" x2="0" y2="1"><stop offset="0" stop-color="#0068e4"/><stop offset=".3" stop-color="#0675ee"/><stop offset=".62" stop-color="#7fbbf8"/><stop offset=".9" stop-color="#f4f9ff"/></linearGradient><linearGradient id="langit2" x2="0" y2="1"><stop offset="0" stop-color="#4a90ec"/><stop offset=".5" stop-color="#86b7fd"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient><radialGradient id="vig" cx=".5" cy=".5" r=".5" gradientTransform="translate(-.12 -.06) scale(1.24 1.12)"><stop offset=".45" stop-color="#001838" stop-opacity="0"/><stop offset="1" stop-color="#001838" stop-opacity=".42"/></radialGradient><radialGradient id="vig2" cx=".5" cy=".5" r=".5" gradientTransform="translate(-.12 -.06) scale(1.24 1.12)"><stop offset=".45" stop-color="#3a3000" stop-opacity="0"/><stop offset="1" stop-color="#3a3000" stop-opacity=".55"/></radialGradient></defs>`;
+const VIG = '<rect width="1080" height="1262" fill="url(#vig)"/><g/>'.replace('height="1262" fill="url(#vig)"', 'height="1920" fill="url(#vig)" clip-path="inset(0 0 660px 0)"').replace('<g/>', '<rect width="1080" height="1920" fill="url(#vig2)" clip-path="inset(1260px 0 0 0)"/>');
+const VIG2 = '<rect width="1080" height="1920" fill="url(#vig)" opacity=".7"/>';
 /** jalur rumput kabur seperti sapuan kuas */
 const rumput = (y, t, jml, b, warna) => `<g style="filter:blur(${b}px)">${Array.from({ length: jml }, () => { const x = -40 + rnd() * 1160, h = t * (.5 + rnd() * .7), yy = y + rnd() * t; return garis(`M${n(x)} ${n(yy)}q${n(rnd() * 10 - 5)} ${n(-h * .6)} ${n(rnd() * 22 - 11)} ${n(-h)}`, 3 + rnd() * 4, warna[Math.floor(rnd() * warna.length)], .9); }).join('')}</g>`;
 const kata = (t, y = 1300) => `<text x="540" y="${y}" text-anchor="middle" font-family="Mont" font-weight="900" font-size="68" fill="#fff" stroke="#0b0b0b" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="filter:drop-shadow(2px 5px 2px rgba(0,0,0,.55))">${t}</text>`;
@@ -79,9 +84,9 @@ function adegan1() {
   const KAOS = '#3d4148', GEL = '#22252b';
   const sepatu = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${bentuk('M-40 -44C-26 -52 10 -54 20 -44C32 -24 66 -14 94 -2C108 6 110 18 106 26H-44C-52 6 -50 -26 -40 -44Z', '#f2efe9', [['M-60 6C0 14 60 6 120 14V50H-60Z', '#a9a49c', .7, 5]], G / s)}${garis('M16 -44C10 -28 -8 -22 -36 -26M32 -26L18 -10M46 -18L32 -2M60 -12L48 4', 2.4)}${bentuk('M-48 20C0 26 60 22 108 20C112 34 104 42 92 42H-36C-48 42 -52 32 -48 20Z', '#8d8b88', [], G / s)}</g>`;
   return defs + `<rect width="1080" height="1400" fill="url(#langit)"/>
-  <rect y="1236" width="1080" height="500" fill="#4c6a33"/><g style="filter:blur(7px)"><path d="M-40 1228C200 1218 500 1236 1120 1224V1330H-40Z" fill="#46672e"/></g>${rumput(1260, 60, 260, 7, ['#3c5c28', '#567a37', '#66803a', '#42612c'])}
-  <g style="filter:blur(6px)"><path d="M-40 1322C240 1304 640 1332 1120 1312V1770H-40Z" fill="#b57f47"/><path d="M-40 1400C300 1390 700 1412 1120 1398M-40 1560C300 1572 760 1546 1120 1564M-40 1660C400 1650 800 1672 1120 1656" stroke="#96653a" stroke-width="8" fill="none" opacity=".55"/></g>
-  ${rumput(1722, 78, 620, 3, ['#8f9430', '#a9ab3c', '#7a8429', '#bdb848', '#66752a'])}<path d="M-20 1764H1100V1940H-20Z" fill="#6f7a2c" style="filter:blur(10px)"/>
+  <rect y="1262" width="1080" height="660" fill="#4e6b30"/><path d="M0 1262H1080" stroke="#26351c" stroke-width="3"/>${rumput(1290, 34, 900, 5, ['#48652c', '#5b7a38', '#6b8040', '#3f5a27'])}
+  <g style="filter:blur(5px)"><path d="M-40 1346C240 1336 640 1354 1120 1340V1800H-40Z" fill="#b57f47"/><path d="M-40 1424C300 1416 700 1432 1120 1420M-40 1598C300 1608 760 1590 1120 1602" stroke="#94632f" stroke-width="6" fill="none" opacity=".5"/></g>
+  ${rumput(1806, 46, 1500, 2.5, ['#8f9430', '#a9ab3c', '#7a8429', '#bdb848', '#8a8f2e'])}<path d="M-20 1838H1100V1960H-20Z" fill="#8c9032" style="filter:blur(9px)"/>
   ${lembut('M300 1556C420 1528 640 1528 760 1556C700 1586 380 1586 300 1556Z', '#3d2410', .6, 9)}
   ${dahan([[1140, 40, 52], [980, 120, 40], [830, 150, 27], [660, 128, 17], [520, 142, 8]])}
   ${rumpun(540, 140, 5, 180, 60, 230)}${rumpun(700, 140, 4, 170, 60, 140)}${rumpun(1010, 110, 6, 210, 50, 170)}
@@ -97,14 +102,14 @@ function adegan1() {
   ${bentuk(limb([[486, 1030, 80], [476, 1130, 68], [458, 1255, 47], [432, 1350, 46], [402, 1480, 26]]), '#d3ccc2', [[limb([[436, 1030, 50], [424, 1130, 40], [416, 1255, 24], [388, 1350, 24], [372, 1490, 16]]), '#9d968b', .8, 9], ['M452 1236C478 1216 510 1226 512 1246C500 1284 470 1290 450 1270Z', '#a59e93', .55, 8], ['M500 1040C530 1060 540 1120 530 1180L560 1100L560 1020Z', '#a59e93', .5, 9]], G)}${bentuk('M376 1466C394 1478 414 1480 431 1470L426 1502C408 1508 388 1506 374 1498Z', '#b9b2a7', [], G)}
   ${garis('M414 1262C434 1276 466 1276 490 1262M426 1238C446 1250 474 1250 498 1238M530 1052C524 1080 526 1104 538 1126M396 1424C408 1416 424 1420 434 1432M404 1446C414 1440 426 1444 432 1452M560 1262C576 1272 596 1270 612 1260M590 1432C602 1426 616 1428 624 1436', 2.2, '#6d675e')}
   ${tulisan(482, 1112, 5, 30, '#26231f')}
-  ${bentuk('M448 560C452 610 446 646 404 672C440 716 520 722 556 690C536 670 526 640 524 590Z', K.base, [['M440 590C470 650 510 650 536 600L540 650C500 690 466 676 440 640Z', K.pekat, .7, 8]], G)}${garis('M464 636C474 660 488 680 500 696', 2.2, K.pekat)}
-  ${bentuk('M414 664C390 676 366 690 356 726C362 800 392 870 402 934C406 976 400 1010 396 1046C440 1064 520 1062 570 1040C566 990 566 940 576 880C592 820 612 768 600 712C586 690 566 680 548 674C528 704 446 706 414 664Z', KAOS, [['M340 700C390 800 424 900 424 1070H340Z', GEL, .85, 14], ['M480 830C530 850 580 820 610 760L590 1060H540C548 960 530 880 480 830Z', GEL, .55, 14], ['M462 742C506 726 566 736 582 764C560 800 500 804 462 742Z', '#626872', .75, 12], ['M440 900C470 890 500 920 500 980C480 1000 450 960 440 900Z', '#565c66', .6, 12]], G)}
+  ${bentuk('M428 540C434 600 432 644 398 670C440 716 520 722 556 690C536 670 530 640 530 590Z', K.base, [['M430 560C450 640 510 660 540 600L540 664C500 694 466 676 440 650Z', K.pekat, .7, 8]], G)}${garis('M464 636C474 660 488 680 500 696', 2.2, K.pekat)}
+  ${bentuk('M414 664C390 676 366 690 356 726C362 800 392 870 402 934C406 976 400 1010 396 1046C440 1064 520 1062 570 1040C566 990 566 940 576 880C592 820 612 768 600 712C586 690 566 680 548 674C528 704 446 706 414 664Z', KAOS, [['M340 700C390 800 424 900 424 1070H340Z', GEL, .85, 14], ['M480 830C530 850 580 820 610 760L590 1060H540C548 960 530 880 480 830Z', GEL, .55, 14], ['M462 742C506 726 566 736 582 764C560 800 500 804 462 742Z', '#4c525b', .8, 12], ['M440 900C470 890 500 920 500 980C480 1000 450 960 440 900Z', '#4c525b', .6, 12]], G)}
   ${garis('M414 664C446 706 528 704 548 674M424 680C452 718 524 716 544 688', 2.6)}${garis('M578 870C552 900 520 912 488 910M572 930C540 966 500 980 456 978M570 1000C540 1022 500 1032 470 1030M404 950C420 976 440 990 462 996M440 786C448 812 462 828 482 836M588 800C576 820 560 832 542 838', 2.4, '#15171b')}${garis('M397 1036C440 1052 520 1050 569 1030', 1.8, '#15171b')}
   ${bentuk('M548 694C566 668 596 646 616 630C636 634 660 656 668 678C646 708 620 734 594 756C574 744 556 722 548 694Z', KAOS, [['M590 760C630 740 656 700 666 666L690 690L616 780Z', GEL, .85, 7]], G)}${garis('M612 640C632 646 650 662 658 680M572 700C588 698 600 690 610 680M582 724C598 720 610 710 618 700', 2, '#15171b')}
   ${gabung([limb([[374, 770, 34], [346, 860, 29], [326, 930, 24], [334, 985, 27], [354, 1060, 20], [364, 1112, 14]]), limb([[362, 1108, 14], [370, 1140, 22], [378, 1158, 20]]), limb([[374, 1132, 10], [398, 1148, 9], [410, 1176, 7]]), limb([[388, 1160, 9], [400, 1188, 8], [396, 1212, 7]]), limb([[378, 1166, 9], [384, 1200, 8], [376, 1224, 7]]), limb([[366, 1162, 9], [366, 1194, 8], [358, 1214, 7]])], K.base)}
   ${klip([limb([[374, 770, 34], [346, 860, 29], [326, 930, 24], [334, 985, 27], [354, 1060, 20], [364, 1112, 14]])], lembut(limb([[330, 850, 30], [308, 930, 16], [312, 990, 16], [336, 1070, 12]], .8), K.gelap, .85, 6) + lembut(limb([[340, 930, 8], [348, 990, 8], [362, 1060, 5]]), K.terang, .8, 4))}${garis('M328 932C336 940 344 942 352 938M344 994C350 1020 358 1044 364 1064M376 1172L380 1190M388 1166L392 1182', 2.1, K.pekat)}
   ${bentuk('M376 690C348 702 332 740 326 792C322 822 314 846 308 868C328 890 356 898 382 892C394 850 412 796 414 756C412 726 398 696 376 690Z', KAOS, [['M340 710C318 780 312 830 300 880L340 894C340 840 350 770 376 712Z', GEL, .8, 8]], G)}${garis('M311 858C332 878 358 884 384 880M396 800C380 812 366 814 352 808M400 770C386 780 374 782 362 776', 2, '#15171b')}
-  <g transform="translate(486 500) rotate(-9) scale(.36)">${kepala('kaget', 7.6)}</g>
+  <g transform="rotate(-7 480 560) translate(573 372) scale(-.158 .158)">${samping('kaget', 1.15)}</g>
   ${semutL.join('')}${[[804, 300, 100, .46], [776, 262, 60, .44], [830, 278, 140, .42], [762, 146, 178, .5], [820, 158, 176, .5], [880, 142, 170, .5], [700, 132, 182, .48], [664, 418, 80, .44], [842, 470, 110, .44], [610, 566, 100, .42]].map((a) => semutKecil(...a)).join('')}
   ${VIG}${kata('dikeroyok')}`;
 }
@@ -119,12 +124,11 @@ function adegan2() {
   const lembar = (d, c, tulang, cabang) => `${bentuk(d, c, [[d.replace(/^M/, 'M'), '#24501b', .0, 0]], G * 1.15)}${garis(tulang, 4, '#b9d489', .9)}${garis(cabang, 1.8, '#b9d489', .6)}`;
   const cab = (x0, y0, x1, y1, k, s = 1) => Array.from({ length: 11 }, (_, i) => { const t = (i + 1) / 12, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, a = Math.atan2(y1 - y0, x1 - x0), l = k * Math.sin(Math.PI * (t * .85 + .1)); return `M${n(x)} ${n(y)}q${n(Math.cos(a - .5 * s) * l * .5)} ${n(Math.sin(a - .5 * s) * l * .5)} ${n(Math.cos(a - .9) * l)} ${n(Math.sin(a - .9) * l)}M${n(x)} ${n(y)}q${n(Math.cos(a + .5) * l * .5)} ${n(Math.sin(a + .5) * l * .5)} ${n(Math.cos(a + .9) * l)} ${n(Math.sin(a + .9) * l)}`; }).join('');
   return defs + `<rect width="1080" height="1920" fill="url(#langit2)"/>
-  <g style="filter:blur(24px)"><path d="M-60 -60H1140V180C1000 260 900 150 760 200C600 260 520 120 360 170C220 230 100 180 -60 260Z" fill="#3f7030"/><path d="M-60 -60H1140V80C900 150 500 60 -60 140Z" fill="#26501f"/><circle cx="930" cy="250" r="42" fill="#e6a23a"/><circle cx="610" cy="230" r="34" fill="#e6a23a"/><path d="M-60 1500C300 1430 800 1450 1140 1500V1980H-60Z" fill="#5d7f38"/></g>
-  ${bentuk('M650 940C650 1050 640 1110 590 1160C640 1260 860 1260 960 1130C940 1070 922 970 916 850Z', K.base, [['M620 960C700 1080 860 1060 950 900V1050C860 1180 720 1180 620 1080Z', K.pekat, .75, 20]], G * 1.4)}${garis('M700 1130C690 1160 684 1190 686 1220M846 1060C830 1120 800 1170 762 1206', 3, K.pekat)}
-  ${bentuk('M604 1140C520 1170 440 1200 410 1290C380 1400 372 1600 360 1960H1140V1200C1080 1160 1000 1130 944 1104C910 1220 700 1260 604 1140Z', KAOS, [['M960 1120C1000 1300 960 1600 980 1960H1140V1150Z', GEL, .85, 30], ['M480 1240C580 1220 700 1300 760 1400C680 1440 520 1420 480 1240Z', '#5b616b', .55, 34], ['M360 1500C420 1600 440 1800 440 1960H340Z', GEL, .7, 26]], G * 1.4)}
-  ${garis('M604 1140C700 1260 910 1220 944 1104M584 1150C690 1286 926 1244 964 1114', 4)}${garis('M1000 1340C960 1420 950 1540 962 1680M470 1520C500 1600 510 1700 500 1800M640 1620C700 1650 780 1650 850 1610', 3.4, '#14161a')}
-  ${garis('M960 1180C1010 1290 1016 1440 990 1620M620 1330C600 1390 560 1430 510 1450M880 1290C850 1340 800 1370 750 1376M430 1330C450 1380 480 1410 510 1424', 3.4, '#14161a')}${tulisan(690, 1480, -3, 58, '#e9e4d8')}
-  <g transform="translate(748 760) rotate(4) scale(-1.02 1.02)">${kepala('nyengir', 4.2)}</g>
+  ${bentuk('M664 1080C672 1140 676 1180 650 1200C680 1420 940 1400 1004 1112C972 1090 950 1040 930 930Z', K.base, [['M650 1040C720 1150 860 1100 940 960L960 1040C900 1180 780 1236 664 1180Z', S.dalam, .85, 10]], G * 1.3)}${garis('M770 1190C764 1220 760 1250 762 1280M900 1080C884 1140 850 1190 812 1230', 3, K.pekat)}
+  ${bentuk('M652 1192C590 1218 510 1240 470 1300C436 1360 430 1440 424 1540C414 1690 412 1820 412 1960H1140V1166C1090 1150 1040 1130 996 1106C980 1200 920 1290 830 1306C750 1312 680 1260 652 1192Z', KAOS, [['M1010 1130C1050 1300 1020 1500 1040 1700L1020 1960H1160V1140Z', GEL, .9, 10], ['M424 1560C470 1620 480 1800 470 1960H400Z', GEL, .8, 10], ['M560 1420C620 1470 740 1480 800 1440C780 1520 620 1530 560 1420Z', GEL, .5, 10]], G * 1.3)}
+  ${garis('M652 1192C680 1260 750 1312 830 1306C920 1290 980 1200 996 1106M634 1200C664 1286 744 1344 836 1336C940 1318 1004 1220 1020 1118', 3.4)}${garis('M1030 1200C1072 1300 1066 1420 1040 1560M560 1330C566 1390 590 1430 640 1456M960 1380C930 1430 880 1460 820 1466M452 1620C500 1650 540 1700 556 1760M470 1500C486 1530 500 1548 524 1560M1000 1620C960 1660 900 1680 850 1684', 3, '#121418')}
+  ${tulisan(730, 1580, -3, 60, '#e9e4d8')}
+  <g transform="translate(506 462) scale(.46)">${samping('nyengir', .85)}</g>
   ${dahan([[-60, 400, 40], [60, 470, 34], [190, 520, 25], [300, 580, 14]])}${rumpun(60, 470, 4, 210, 200, 320)}
   <g>${daun(40, 640, 205, 150, '#3f6f2b')}${daun(400, 640, -28, 130, '#4d7f33')}
   ${[[44, 640, 68, 520, 0], [398, 640, 113, 520, 2], [100, 596, 77, 600, 1], [338, 600, 104, 590, 0], [160, 566, 84, 650, 3], [282, 570, 97, 640, 1], [222, 548, 90.5, 690, 0]].map(([x, y, a, l, c]) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(1 1.3) rotate(${-a}) translate(${-x} ${-y})">${daun(x, y, a, l, HIJAU[c], G * 1.05)}</g>`).join('')}
@@ -134,7 +138,7 @@ function adegan2() {
   <g transform="translate(276 556) rotate(6) scale(.98)">${semut(3.6)}</g>
   <g transform="translate(146 870) rotate(-62) scale(.44)">${semut(6)}</g><g transform="translate(322 900) rotate(-98) scale(.42)">${semut(6)}</g>
   ${[[236, 770, -84], [72, 770, -70], [232, 1000, 98], [268, 1070, -112], [372, 770, -110], [160, 1040, 66], [222, 1160, 88], [60, 456, 24], [230, 880, -95]].map((a) => semutKecil(...a, .72)).join('')}
-  ${VIG}${kata('rangrang')}`;
+  ${VIG2}${kata('rangrang')}`;
 }
 
 const { chromium } = createRequire(import.meta.url)('playwright');
