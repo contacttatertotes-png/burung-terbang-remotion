@@ -36,4 +36,4 @@ Bisa diperpanjang sampai 60 detik dengan menambah detail otot, bulu, atau geraka
 - Font: Inter (SIL OFL, lihat `public/fonts/`)
 - `Ular`: episode penuh (1398 frame). Waktu panel dan subtitle ada di `src/ular/filmData.ts`, diambil dari waktu kata di VO.
 - Audio digabung setelah render gambar: `python audio/mix.py <vo.wav> <hits.json> <folder sfx> <video.mp4> <out.mp4>`
-- SFX semuanya CC0, dari paket npm `game-sound-effects` (Kenney, OpenGameArt, Freesound) dan `sfx-brain-kit`. VO tidak disimpan di repo.
+- SFX semuanya CC0, dari paket npm `game-sound-effects` (Kenney, OpenGameArt, Freesound), `sfx-brain-kit`, dan `media-cut-workbench-sounds-sfx`. VO tidak disimpan di repo.
