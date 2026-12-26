@@ -14,3 +14,4 @@ Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu
 - **VO:** rekam per paragraf dengan arahan akting, bukan per kalimat.
 - **Kamera dan badan:** kamera harus terasa hidup, sudut beragam, dan tangan atau badan orang tidak boleh terpotong.
 - **Bahan pribadi:** video referensi, panduan VO, dan contoh jadi cuma ada di skill akun pemilik. Jangan commit.
+- **Kirim skill:** format `.skill`, bukan `.zip`.

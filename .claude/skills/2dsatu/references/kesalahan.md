@@ -13,7 +13,7 @@ Baca sampai habis sebelum mulai episode, dan cek lagi sebelum setiap kiriman. Ka
 | VO kurang kencang | VO paling depan, SFX turun otomatis saat ada suara |
 | Caption dibuat 50–100 kata | 50–100 **karakter** di luar hashtag |
 | Caption memakai emoji | Tanpa emoji |
-| File skill `.skill` tidak bisa dipilih di iPhone | Kirim sebagai `.zip` |
+| Skill dikirim sebagai `.zip` | Kirim sebagai `.skill`, supaya pemilik tinggal menambahkannya dari kartu file. `.zip` cuma cadangan kalau dia harus upload manual lewat Safari di iPhone |
 | Skill dikirim tanpa video referensi dan catatan kesalahan | Semua bahan ikut dibungkus |
 
 ## Dari produksi 2Ddua (episode lebah)
@@ -57,4 +57,4 @@ Tercatat di skill 2Ddua sebagai koreksi pemilik yang sama, jadi berlaku juga di 
 
 Folder skill yang terpasang tidak menyimpan perubahan antar sesi, jadi koreksi hilang kalau cuma diingat.
 1. Tulis koreksinya ke `CLAUDE.md` project hari itu juga, lalu commit. Sesi berikutnya di repo itu langsung membacanya.
-2. Di akhir episode, kalau ada koreksi baru, salin skill ke folder sementara, perbarui file ini dan aturan di `SKILL.md`, bungkus utuh sebagai `.zip` (rekaman suara dan bahan referensi ikut), dan kirim ke pemilik untuk dipasang ulang.
+2. Di akhir episode, kalau ada koreksi baru, salin skill ke folder sementara, perbarui file ini dan aturan di `SKILL.md`, bungkus utuh sebagai `.skill` (rekaman suara dan bahan referensi ikut), dan kirim ke pemilik untuk dipasang ulang.
