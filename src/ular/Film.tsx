@@ -6,17 +6,14 @@ import { iv } from './lib';
 import { Subtitle } from './Subtitle';
 
 const PROPS: Record<string, object> = {
-  '4A': { touch: HIT.touch, bite: HIT.bite },
-  '6': { k1: HIT.kantong, k2: HIT.taring },
+  '4A': { touch: HIT['4A'].nyentuh, bite: HIT['4A'].nyaplok },
+  '6': { k1: HIT['6'].kantong, k2: HIT['6'].taring },
 };
 
-// teks yang mulai bareng ganti adegan jangan nongol 1 frame duluan
-const LINES = SUBS.map(([a, ...r]) => [PANEL_START.includes(a + 1) ? a + 1 : a, ...r] as typeof SUBS[number]);
-
-/** Episode ular penuh. Audio digabung di luar Remotion (lihat README). */
+/** Episode ular penuh. Audio digabung di luar Remotion (audio/mix.py). */
 export const UlarFilm: React.FC = () => {
   const f = useCurrentFrame();
-  const t = LINES.filter(([a, b]) => f >= a && f < b).pop();
+  const t = SUBS.filter(([a, b]) => f >= a && f < b).pop();
   return (
     <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
       {BOARD.map((p, i) => {

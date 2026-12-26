@@ -1,5 +1,7 @@
 # Aturan produksi Sato Means Animal
 
+Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu/`). Pakai itu untuk setiap episode baru.
+
 - **Watermark:** logo `public/brand/logo-sato.jpg` jadi bagian dari gambar (`src/ular/Watermark.tsx`), misalnya papan gantung, kalender, pigura, atau tulisan di baju. Bukan overlay di pojok. Tidak harus muncul terus.
 - **Subtitle:** dua baris lewat `src/ular/Subtitle.tsx`, atas Indonesia (putih), bawah Inggris (kuning pucat). Tanpa tanda baca.
 - **Lokasi:** ganti-ganti selama sesuai skrip.

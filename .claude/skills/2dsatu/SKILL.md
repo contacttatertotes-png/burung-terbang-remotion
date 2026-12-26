@@ -1,0 +1,66 @@
+---
+name: 2dsatu
+description: 2Dsatu, alur produksi lengkap video animasi 2D vertikal channel "Sato Means Animal" (YouTube Shorts dan FB Pro), dari naskah sampai siap upload. Mencakup gambar SVG orisinal di Remotion, VO suara clone pemilik lewat VoxCPM2, storyboard, subtitle dua bahasa, SFX CC0, mix, cover, dan caption plus hashtag. Pakai skill ini setiap kali pemilik channel mengirim naskah atau ide konten hewan, atau menyebut 2Dsatu, 2D satu, Sato Means Animal, "bikin konten kayak yang ular", storyboard, VO, subtitle, SFX, cover, atau caption untuk channel ini, walaupun nama skill tidak disebut dan walaupun yang diminta cuma satu bagian.
+---
+
+# 2Dsatu
+
+Bikin video 2D vertikal 1080x1920, 30 fps, sekitar 45–60 detik. Contoh jadi yang sudah disetujui gayanya ada di `assets/template/src/ular/` (episode ular). Balas pemilik pakai bahasa Indonesia santai (gw/lu), singkat, dan tanpa istilah teknis yang tidak perlu.
+
+## Aturan pemilik
+
+Ini hasil koreksi langsung dari pemilik. Kalau pesan terbarunya bertentangan, ikuti pesan terbaru dan catat perubahannya di `CLAUDE.md` project.
+
+- **Persetujuan dulu.** Kirim storyboard, VO, dan daftar kekurangan menurut lu sendiri. Jangan membenahi kekurangan itu dan jangan render penuh sebelum disetujui. Pemilik mau memutuskan dulu apa yang diubah.
+- **Gambar orisinal dari kode.** Konten dimonetisasi, jadi jangan ambil gambar, potongan video, atau suara dari video referensi. Referensi cuma untuk gaya.
+- **Lokasi ganti-ganti** selama sesuai naskah, supaya penonton tidak bosan.
+- **Watermark jadi bagian adegan:** papan gantung, kalender, pigura, tulisan di baju, dan sejenisnya. Bukan tempelan di pojok, tidak harus selalu muncul. Taruh di 2–3 adegan yang tampil minimal 2 detik.
+- **Subtitle dua baris:** atas Indonesia, bawah Inggris, tanpa tanda baca. Tanda hubung kata ulang dan apostrof Inggris tetap, karena itu ejaan.
+- **Cover:** logo putih kiri atas, tiga baris judul di tengah (baris 2 kuning), subjek besar di bawahnya. Tanda baca boleh.
+- **Caption:** 50–100 karakter di luar hashtag, tanpa emoji, plus 5 hashtag relevan. Hitung karakternya pakai kode, jangan dikira-kira.
+- **Tanpa musik**, kecuali pemilik minta.
+- **SFX variatif**, mengikuti gerakan, dan VO tetap paling depan.
+
+## Suara pemilik itu privat
+
+`owner_v2.wav` tidak ada di skill ini dengan sengaja. Cari di upload sesi atau di mesin pemilik. Kalau tidak ketemu, minta pemilik upload file yang sama; jangan minta rekaman baru. Jangan commit, unggah, atau membagikannya, dan jangan mengolahnya (denoise, loudnorm, limit). Hasil VO juga tidak masuk repo. Skill ini cuma untuk channel milik pemilik suara itu sendiri.
+
+## Siapkan project
+
+1. Kalau repo sudah punya `src/ular/`, pakai itu. Kalau belum, salin isi `assets/template/` ke folder project lalu `npm install`.
+2. Baca `CLAUDE.md` project kalau ada.
+3. Pasang alat audio di luar repo: `bash <skill>/scripts/setup.sh <alat>`. Jalankan di background karena unduhannya besar. Butuh akses ke `huggingface.co` dan `us.aws.cdn.hf.co`; kalau ditolak jaringan, minta pemilik mengizinkan host itu.
+4. Siapkan folder kerja `kerja/<episode>/` (tidak ikut commit).
+
+Semua script dijalankan dari folder project. `<py>` = `<alat>/env/bin/python`, dan set `HF_HOME=<alat>/hf HF_HUB_OFFLINE=1` setelah alat terpasang.
+
+## Tahap 1: storyboard dan VO
+
+VO dan gambar bisa dikerjakan berselang, tapi **jangan jalankan VoxCPM2 bersamaan dengan Remotion atau Chrome**: VoxCPM2 makan sekitar 12 GB RAM dan mesin bisa mati. Selama VO jalan, tulis kode gambar.
+
+1. **Naskah.** Pakai teks pemilik persis, satu baris per kalimat: `kerja/<ep>/lines.txt` berisi `01<TAB>teks`. Kalau ada fakta yang berisiko salah (medis, keselamatan), bilang ke pemilik, jangan diam-diam diubah.
+2. **VO.** Baca `references/vo.md`, lalu `gen_vo.py`, `qa_vo.py`, isi `pick.json`.
+3. **Adegan.** Baca `references/gambar.md`. Buat `src/<ep>/` berisi `boardData.ts`, `Shots*.tsx`, `Board.tsx`, `Film.tsx`, `Cover.tsx` dengan mencontoh `src/ular/`, dan daftarkan komposisinya di `src/Root.tsx`. Pakai ulang perlengkapan dari `src/ular/` (`lib`, `Man`, `Loc`, `Yard`, `Subtitle`, `Watermark`).
+4. **Kunci waktu ke kata.** `bash <skill>/scripts/dump_board.sh src/<ep>/boardData.ts kerja/<ep>` lalu `<py> <skill>/scripts/join_vo.py kerja/<ep> src/<ep>/filmData.ts`. Cek tiap potongan subtitle cocok dengan kata di kanannya.
+5. **Render panel dan PDF.** `bash <skill>/scripts/storyboard.sh kerja/<ep> <CompStoryboard> "<Judul>" out/storyboard-<ep>.pdf`. Lihat sendiri `kerja/<ep>/hal*.jpg` dan perbaiki yang jelas rusak.
+6. **Kirim** PDF, preview VO (`ffmpeg -i kerja/<ep>/vo.wav -b:a 192k out/vo_<ep>.mp3`), dan daftar kekurangan bernomor, yang terpenting di atas. Tutup dengan satu pertanyaan persetujuan, lalu berhenti.
+
+## Tahap 2: setelah disetujui
+
+1. Benahi yang disetujui. Cek dengan `stills.js`, termasuk frame tepat sebelum dan sesudah potongan adegan.
+2. Kunci gerakan penting ke kata lewat `HIT` di `filmData.ts` (contoh: gigitan jatuh di kata "nyaplok").
+3. Susun SFX. Baca `references/suara.md`, tulis `audio/cues_<ep>.py` mencontoh `audio/cues_ular.py`.
+4. `bash <skill>/scripts/final.sh kerja/<ep> <Comp> audio/cues_<ep>.py out/<ep>-final.mp4 <alat>` di background. Kalau cuma audio yang berubah, awali dengan `REMIX=1`.
+5. Cek: lihat `kerja/<ep>/cek*.jpg`, pastikan tidak ada frame hitam, beku, atau senyap, lalu jalankan `cek_audio.py` untuk memastikan semua kata masih terdengar di atas SFX.
+6. Kirim videonya. Sebut detik yang perlu didengar pemilik, karena lu cuma bisa mengukur suara, tidak bisa mendengarnya.
+7. Buat cover (`npx remotion still src/index.ts <CompCover> out/cover-<ep>.png`) dan caption.
+8. Commit kode kalau project pakai git. Video, VO, dan folder kerja tidak ikut.
+
+## Daftar cek sebelum kirim gambar
+
+- Subtitle terbaca di semua adegan dan tidak menimpa subjek.
+- Subjek utama ada di atas y 1330. Sepertiga bawah layar tertutup judul dan tombol Shorts.
+- Subtitle tidak muncul satu frame lebih awal dari gambarnya.
+- Rambut tidak menembus kerudung, helm, atau peci. Tangan yang memegang alat kelihatan.
+- Karakter beda benar-benar beda muka. Yang jalan, kakinya melangkah.
+- Sudut frame tidak bocor di shot miring.
