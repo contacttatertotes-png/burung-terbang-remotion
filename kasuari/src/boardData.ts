@@ -3,7 +3,7 @@ import * as S from './Adegan';
 
 export type Panel = { no: string; lokasi: string; line: number; early?: boolean; shot: React.FC; rep: number; subs: [string, string][]; show: number; kamera: string; gerak: string; transisi: string; sfx: string };
 /** frame yang dipotret buat storyboard */
-const REP: Record<string, number> = { '1A': 30, '1B': 22, '1C': 20, '2B': 23, '2C': 14, '3A': 22, '3B': 40, '4B': 15, '5B': 34, '6A': 28, '6B': 36, '7A': 26, '7B': 26, '8A': 30, '8B': 14, '9A': 46, '9B': 14, '10A': 26, '11A': 32, '11B': 14, '12A': 34, '12B': 24, '13A': 34, '13B': 24 };
+const REP: Record<string, number> = { '1A': 30, '1B': 22, '1C': 20, '2B': 23, '2C': 14, '3A': 22, '3B': 40, '4B': 15, '5B': 34, '6A': 28, '6B': 36, '7A': 26, '7B': 32, '10B': 32, '8A': 30, '8B': 14, '9A': 46, '9B': 14, '10A': 26, '11A': 32, '11B': 14, '12A': 34, '12B': 24, '13A': 34, '13B': 24 };
 const p = (no: string, line: number, shot: React.FC, lokasi: string, subs: [string, string][], show: number, kamera: string, gerak: string, sfx: string, transisi = 'Hard cut'): Panel => ({ no, line, shot, lokasi, subs, show, kamera, gerak, sfx, transisi, rep: REP[no] ?? 14 });
 
 export const BOARD: Panel[] = [

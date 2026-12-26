@@ -9,11 +9,11 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Dibandingkan berdampingan dengan referensi beruang (rumput dibenahi sesudahnya)
 - [x] Semua orang di-zoom di frame storyboard (frame lain dicek sebelum render video)
 - [x] Terjemahan Inggris dibaca ulang
-- [ ] Storyboard bernomor dan VO dikirim
-- [ ] Disetujui pemilik
+- [x] Storyboard bernomor dan VO dikirim
+- [x] Disetujui pemilik ("Lanjut kerja", gambar ular yang ikut terkirim itu kepencet)
 
 ## Tahap 2
-- [ ] SFX variatif, semua klip dicek bunyinya
+- [x] SFX variatif, semua klip dicek bunyinya (185 bunyi, 141 jenis)
 - [ ] Render dan mix selesai
 - [ ] Kamera diukur dan masuk target
 - [ ] Lembar gambar video jadi dilihat sendiri
@@ -25,3 +25,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - Naskah 13 baris dari pemilik, dipakai persis. Pemilik minta "story board dan vo dulu seperti biasa", jangan render video dulu.
 - "Vo aman" : VO DIKUNCI, jangan diubah lagi (P1=7 P2=42 P3=42 P4=42 P5=7 P6=42).
 - "Visual benerin yg menurut km kurang": (1) latar terlalu mirip, (2) adegan 3 kependekan, (3) ekor kepotong di 20/25/27, (4) adegan 12 dan 13 mirip. Status: beres dan sudah dicek (lokasi baru di src/tempat.tsx, adegan 3 jadi 1,3 detik, 13 pakai kaca pembesar)
+- "tambahin efek warna merah gini buat keadaan berbahaya, terus sfx ada orang teriak, terus ekspresi orang dan kepalanya goyang2. Cek detailnya di skill 2dsatu". Status: beres di kode (adegan 2, 3, 15, 16, 22), SFX teriak ikut
