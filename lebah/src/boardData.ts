@@ -2,7 +2,9 @@ import React from 'react';
 import * as S from './Adegan';
 
 export type Panel = { no: string; lokasi: string; line: number; early?: boolean; shot: React.FC; rep: number; subs: [string, string][]; show: number; kamera: string; gerak: string; transisi: string; sfx: string };
-const p = (no: string, line: number, shot: React.FC, lokasi: string, subs: [string, string][], show: number, kamera: string, gerak: string, sfx: string, transisi = 'Hard cut'): Panel => ({ no, line, shot, lokasi, subs, show, kamera, gerak, sfx, transisi, rep: 12 });
+/** frame yang dipotret buat storyboard */
+const REP: Record<string, number> = { '1A': 17, '2': 24, '3': 20, '4B': 24, '5B': 32, '6': 40, '9A': 10, '9B': 34, '10A': 30, '11': 50, '12': 24, '13A': 30, '14': 26, '15A': 34, '16': 30 };
+const p = (no: string, line: number, shot: React.FC, lokasi: string, subs: [string, string][], show: number, kamera: string, gerak: string, sfx: string, transisi = 'Hard cut'): Panel => ({ no, line, shot, lokasi, subs, show, kamera, gerak, sfx, transisi, rep: REP[no] ?? 14 });
 
 export const BOARD: Panel[] = [
   p('1A', 1, S.Jatuh, 'Pinggir kolam kampung', [['Sarang lebah jatuh', 'A beehive just fell'], ['pas di depan dua orang', 'right in front of two guys']], 0, 'Wide, zoom masuk 5%/dtk', 'Sarang jatuh, mantul sekali, lebah berhamburan', 'Dahan patah, gedebuk, dengung meledak', 'Buka langsung (hook)'),

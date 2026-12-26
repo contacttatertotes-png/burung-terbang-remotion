@@ -22,9 +22,9 @@ export const Frame: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 );
 
 /** Langit, gunung, dan barisan pohon pucat. h = garis cakrawala */
-export const Jauh: React.FC<{ h: number; k: string }> = ({ h, k }) => (
+export const Jauh: React.FC<{ h: number; k: string; langit?: string }> = ({ h, k, langit = 'url(#langit)' }) => (
   <g>
-    <rect width={1080} height={h + 40} fill="url(#langit)" />
+    <rect width={1080} height={h + 40} fill={langit} />
     <rect y={h - 84} width={1080} height={60} fill="#e6f1ea" /><path d={`M0 ${h - 46}Q270 ${h - 62} 540 ${h - 48}T1080 ${h - 50}V${h + 10}H0Z`} fill="#a5c39a" />
     {range(9).map((i) => <Pohon key={i} k={`${k}${i}`} x={i * 134 + rnd(`${k}x${i}`, -22, 22)} y={h + 4} s={rnd(`${k}s${i}`, 0.5, 0.64)} c={JAUH} batang={['#a59c89', '#958d7d']} n={40} />)}
   </g>
@@ -115,11 +115,11 @@ export const ORANYE: [string, string, string, string] = ['#e07b2c', '#eb9a50', '
 export const TOSCA: [string, string, string, string] = ['#2f9188', '#52aba0', '#216b66', '#123f3e'];
 
 /** Sarang lebah: sisir lilin setengah lingkaran, masih nempel di dahan patah */
-export const Sarang: React.FC = () => {
+export const Sarang: React.FC<{ jatuh?: boolean }> = ({ jatuh }) => {
   const p = 'M-150-92C-96-104-40-98 6-102C62-106 112-98 150-90C168-34 132 44 66 78C34 96-14 98-48 84C-124 56-168-20-150-92Z';
   return (
     <g>
-      <ellipse cx={6} cy={88} rx={220} ry={32} fill="url(#bay)" />
+      {!jatuh && <ellipse cx={6} cy={88} rx={220} ry={32} fill="url(#bay)" />}
       <g transform="rotate(-9)">
         <clipPath id="srg"><path d={p} /></clipPath>
         <path d={p} fill="#5d3710" transform="translate(13 7)" />
