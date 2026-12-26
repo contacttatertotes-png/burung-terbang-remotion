@@ -63,7 +63,7 @@ export const Lari: React.FC<{ l: Look; x: number; y: number; s: number; baju: [s
       {tangan([128, -520], [196, -590], -40)}
       {kaki([-74, -196], [-206, -150], 58, [cd, cd])}{kaki([104, -236], [142, -40], -12, [c, cd])}
       <path d="M34-660V-600Q60-580 82-606V-660Z" fill={l.skinD} />
-      <path d="M-58-388C-56-470-34-560-14-606Q10-640 50-632Q98-626 104-588C104-520 80-430 62-366Q0-350-58-366Z" fill={b} /><path d="M-58-388C-56-470-34-560-14-606L8-622C-4-540 0-440-12-358Q-36-358-58-366Z" fill={bd} /><path d="M-58-388C-56-470-34-560-14-606Q10-640 50-632Q98-626 104-588C104-520 80-430 62-366Q0-350-58-366Z" fill="none" stroke={bo} strokeWidth={1.8} />
+      <path d="M-58-388C-56-470-34-560-14-606Q10-640 50-632Q98-626 104-588C104-520 80-430 62-366Q0-350-58-366Z" fill={b} /><path d="M-58-388C-56-470-34-560-14-606L8-622C-4-540 0-440-12-358Q-36-358-58-366Z" fill={bd} /><path d="M-58-388C-56-470-34-560-14-606Q10-640 50-632Q98-626 104-588C104-520 80-430 62-366Q0-350-58-366Z" fill="none" stroke={bo} strokeWidth={1.6} opacity={0.35} />
       <g transform="translate(66 -704) scale(.74) rotate(7)"><Kepala l={l} mulut={mulut} mata={[0.6, 0]} caping={caping} hadap={1} /></g>
       {tangan([-54, -500], [-2, -424], 20)}
     </g>
@@ -77,14 +77,14 @@ export const Orang: React.FC<{ l: Look; x: number; y: number; s: number; baju: [
     {!tanpaKaki && <ellipse cx={10} cy={4} rx={165} ry={30} fill="url(#bay)" />}
     {!tanpaKaki && [-1, 1].map((k) => <g key={k} transform={`translate(${k * 70} ${lari && k > 0 ? -104 : 0})`}><path d="M-26 0V-16Q-24-36 0-36T26-16V0Z" fill={sepatu} /><path d="M-28-8H28V4Q28 7 24 7H-24Q-28 7-28 4Z" fill="#efe9dc" /></g>)}
     {/* celana panjang */}
-    {!tanpaKaki && [-1, 1].map((k) => <g key={k} transform={lari && k > 0 ? 'translate(0 -104) scale(1 .737)' : undefined}><path d={k < 0 ? 'M-74-396H6L-44-22H-98Z' : 'M-6-396H74L98-22H44Z'} fill={c} /><path d={k < 0 ? 'M-24-396H6L-44-22H-66Z' : 'M46-396H74L98-22H76Z'} fill={cd} /><path d={k < 0 ? 'M-74-396L-98-22H-44L-2-340' : 'M74-396L98-22H44L2-340'} fill="none" stroke={co} strokeWidth={1.8} opacity={0.75} /><path d={k < 0 ? 'M-97-34H-45' : 'M97-34H45'} stroke={co} strokeWidth={2.4} opacity={0.6} /></g>)}
+    {!tanpaKaki && [-1, 1].map((k) => <g key={k} transform={lari && k > 0 ? 'translate(0 -104) scale(1 .737)' : undefined}><path d={k < 0 ? 'M-74-396H6L-44-22H-98Z' : 'M-6-396H74L98-22H44Z'} fill={c} /><path d={k < 0 ? 'M-24-396H6L-44-22H-66Z' : 'M46-396H74L98-22H76Z'} fill={cd} /><path d={k < 0 ? 'M-74-396L-98-22H-44L-2-340' : 'M74-396L98-22H44L2-340'} fill="none" stroke={co} strokeWidth={1.6} opacity={0.35} /><path d={k < 0 ? 'M-97-34H-45' : 'M97-34H45'} stroke={co} strokeWidth={2.4} opacity={0.6} /></g>)}
     {/* leher */}
     <path d="M-24-672V-616Q0-590 24-616V-672Z" fill={l.skinD} />
     {/* badan */}
     <path d="M-34-634Q0-606 34-634Q74-628 82-600L74-470L76-384Q74-370 60-368Q0-362-60-368Q-74-370-76-384L-74-470L-82-600Q-74-628-34-634Z" fill={b} />
     <path d="M26-628L34-634Q74-628 82-600L74-470L76-384Q74-370 60-368Q40-366 26-365Q46-440 34-520Q28-580 26-628Z" fill={bd} />
     <path d="M-58-560Q-64-470-54-400L-46-400Q-54-480-48-560Z" fill={bl} opacity={0.8} /><path d="M-34-480Q-10-462 14-478M-30-430Q-6-416 20-428" stroke={bd} strokeWidth={2.6} fill="none" opacity={0.7} strokeLinecap="round" />
-    <path d="M-34-634Q0-606 34-634Q74-628 82-600L74-470L76-384Q74-370 60-368Q0-362-60-368Q-74-370-76-384L-74-470L-82-600Q-74-628-34-634Z" fill="none" stroke={bo} strokeWidth={1.8} opacity={0.75} />
+    <path d="M-34-634Q0-606 34-634Q74-628 82-600L74-470L76-384Q74-370 60-368Q0-362-60-368Q-74-370-76-384L-74-470L-82-600Q-74-628-34-634Z" fill="none" stroke={bo} strokeWidth={1.6} opacity={0.35} />
     {kemeja ? (
       <>
         <path d="M0-608V-366" stroke={bo} strokeWidth={3} opacity={0.8} />{range(5).map((i) => <circle key={i} cx={5} cy={-582 + i * 46} r={3.8} fill="#f4ecd8" />)}

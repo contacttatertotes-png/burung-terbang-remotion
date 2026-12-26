@@ -27,8 +27,8 @@ gx, gy = cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)
 Jxx, Jyy, Jxy = (blur(a, 4) for a in (gx * gx, gy * gy, gx * gy))
 e = np.sqrt((Jxx - Jyy) ** 2 + 4 * Jxy ** 2) + 1e-6
 c2, s2 = -(Jxx - Jyy) / e, -2 * Jxy / e          # sudut ganda arah tepi
-w = np.clip(e / 700, 0, 1) ** .8
-base = -.08 + .27 * noise(11) + .12 * noise(80)
+w = np.clip(e / 2600, 0, 1)
+base = -.05 + .13 * noise(7) + .05 * noise(80)
 c2, s2 = w * c2 * 1.6 + (1 - w) * np.cos(2 * base), w * s2 * 1.6 + (1 - w) * np.sin(2 * base)
 th = .5 * np.arctan2(s2, c2)
 vx, vy = np.cos(th).astype(np.float32), np.sin(th).astype(np.float32)
@@ -52,7 +52,7 @@ def sapu(a, n, st=1.5):
 
 
 nrm = lambda a: (a - a.mean((0, 1))) / (a.std((0, 1)) + 1e-6)
-tebal = nrm(sapu(np.dstack([noise(1.1), noise(2.2)]), 7))
+tebal = nrm(sapu(np.dstack([noise(1.1), noise(2.0)]), 6))
 h = tebal[..., 0] * .62 + tebal[..., 1] * .6
 rona = nrm(sapu(noise(2.6, 3), 8))
 halus = sapu(img, 2, 1.0)

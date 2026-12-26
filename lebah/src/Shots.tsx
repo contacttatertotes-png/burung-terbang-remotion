@@ -6,7 +6,7 @@ const JEANS: [string, string, string] = ['#51698a', '#3a4f6d', '#22324a'], KHAKI
 const siA = { l: A, baju: ORANYE, celana: JEANS, sepatu: '#3b2a22' }, siB = { l: B, baju: TOSCA, celana: KHAKI, sepatu: '#2f3438', kemeja: true, caping: true };
 const RUMPUT = ['#4f8c38', '#b9d470', '#6fa844'];
 
-const BALIK = ['kw', 'ck', 'mk', 'sg', 'dp', 'tm', 'ig', 'ml', 'cv'];
+const BALIK = ['nu', 'kw', 'ck', 'mk', 'sg', 'dp', 'tm', 'ig', 'ml', 'cv'];
 /** Kampung pinggir kolam: h cakrawala, air = garis tepi kolam (kosong = tanpa kolam) */
 const Kampung: React.FC<{ h: number; k: string; air?: number; awan?: boolean }> = ({ h, k, air, awan = true }) => (
   <g>
@@ -15,6 +15,7 @@ const Kampung: React.FC<{ h: number; k: string; air?: number; awan?: boolean }> 
     <path d={`M0 ${h}H1080V1920H0Z`} fill="url(#tanah)" />
     <path d={`M360 ${h}L-60 1300H300L560 ${h}ZM700 ${h}L900 1300H1200L860 ${h}Z`} fill="#d3ec8a" opacity={0.22} />
     <Rumpun k={`${k}r`} n={44} x={[0, 1080]} y={[h + 60, air ? air - 30 : 1850]} h={[16, 44]} c={RUMPUT} />
+    {!['dd', 'ig', 'lr'].includes(k) && [0, 1].map((i) => <Pohon key={i} k={`${k}b${i}`} x={i ? 1080 - rnd(`${k}m`, -40, 30) : rnd(`${k}n`, -40, 30)} y={h + rnd(`${k}o${i}`, 60, 110)} s={rnd(`${k}q${i}`, 1.15, 1.55)} />)}
     {air && <Kolam y={air} k={`${k}k`} />}
   </g>
 );
@@ -165,14 +166,29 @@ export const Makro: React.FC = () => (
     <Kawanan k="mkl" n={6} x={[80, 1000]} y={[300, 520]} s={[1.4, 2]} />
   </Frame>
 );
-// 8B: nunggu, potongan samping
+/** Papan kayu penjelasan dua tiang, kayak papan info di pinggir jalan */
+const PapanInfo: React.FC<{ y: number; h: number; children: React.ReactNode }> = ({ y, h, children }) => (
+  <g>
+    <ellipse cx={540} cy={1300} rx={440} ry={36} fill="url(#bay)" />
+    {[200, 820].map((x) => <g key={x}><rect x={x} y={y - 46} width={62} height={1300 - y + 46} rx={6} fill="#6e4526" /><rect x={x + 38} y={y - 46} width={24} height={1300 - y + 46} fill="#553319" /></g>)}
+    <rect x={76} y={y} width={928} height={h} rx={10} fill="#b98a52" stroke="#5e3d1e" strokeWidth={5} />
+    {range(5).map((i) => <g key={i}><path d={`M78 ${y + ((i + 1) * h) / 6}H1002`} stroke="#7f5a30" strokeWidth={5} opacity={i === 5 ? 0 : 1} /><path d={`M${120 + i * 90} ${y + (i + 0.45) * (h / 6)}q180-16 ${360 + i * 20} 4`} stroke="#9c7140" strokeWidth={4} fill="none" /></g>)}
+    {[[104, y + 26], [976, y + 26], [104, y + h - 26], [976, y + h - 26]].map(([a, b], i) => <g key={i}><circle cx={a} cy={b} r={11} fill="#4d5257" /><circle cx={a - 3} cy={b - 3} r={4} fill="#aab0b4" /></g>)}
+    {children}
+  </g>
+);
+// 8B: nunggu, dijelasin di papan kayu
 export const Nunggu: React.FC = () => (
   <Frame>
-    <rect width={1080} height={900} fill="url(#langit)" /><Awan k="nu" x={230} y={190} s={0.8} /><BawahAir y={800} />
-    {[[180, 640, 8], [420, 600, -4], [660, 640, 6], [900, 600, -8]].map(([x, y, r], i) => <Lebah key={i} k={`nu${i}`} x={x} y={y} s={1.5} r={r} flip={x < 540} />)}
-    <g transform="translate(540 290)"><circle r={158} fill="#6e4726" /><circle r={138} fill="#fbf4e0" stroke="#4a2d15" strokeWidth={4} />{range(12).map((i) => <path key={i} d="M0-126V-106" transform={`rotate(${i * 30})`} stroke="#4a2d15" strokeWidth={i % 3 ? 5 : 10} />)}<path d="M0 0V-104A104 104 0 0 1 90 52Z" fill="#fad146" opacity={0.75} /><path d="M0 0L82 47" stroke="#d8322a" strokeWidth={9} strokeLinecap="round" /><path d="M0 0V-88" stroke="#33200f" strokeWidth={11} strokeLinecap="round" /><circle r={12} fill="#33200f" /></g>
-    <Orang {...siA} x={540} y={1610} s={0.86} mulut="kembung" mata={[0, -0.9]} lengan={[{ e: [-152, -520], w: [-206, -440], r: -120 }, { e: [152, -520], w: [206, -440], r: 120 }]} />
-    <rect y={800} width={1080} height={1120} fill="#1b6d94" opacity={0.24} /><Gelembung k="nug" n={10} x={[470, 620]} y={[840, 950]} />
+    <Kampung h={620} k="nu" />
+    <PapanInfo y={290} h={860}>
+      <g transform="translate(540 445) scale(.8)"><circle r={158} fill="#6e4726" /><circle r={138} fill="#fbf4e0" stroke="#4a2d15" strokeWidth={4} />{range(12).map((i) => <path key={i} d="M0-126V-106" transform={`rotate(${i * 30})`} stroke="#4a2d15" strokeWidth={i % 3 ? 5 : 10} />)}<path d="M0 0V-104A104 104 0 0 1 90 52Z" fill="#fad146" opacity={0.8} /><path d="M0 0L82 47" stroke="#d8322a" strokeWidth={9} strokeLinecap="round" /><path d="M0 0V-88" stroke="#33200f" strokeWidth={11} strokeLinecap="round" /><circle r={12} fill="#33200f" /></g>
+      {[[270, 610, 8], [540, 668, -4], [810, 610, -8]].map(([x, y, r], i) => <Lebah key={i} k={`nu${i}`} x={x} y={y} s={1.55} r={r} flip={x < 540} />)}
+      <clipPath id="airpapan"><path d="M130 790Q230 768 330 790T530 790T730 790T950 790V1110H130Z" /></clipPath>
+      <g clipPath="url(#airpapan)"><rect x={130} y={740} width={820} height={380} fill="#3f93bd" /><path d="M130 960H950V1120H130Z" fill="#2b75a0" /><g transform="translate(540 1420) scale(.76)"><Orang {...siA} x={0} y={0} s={1} mulut="kembung" mata={[0, -0.9]} lengan={[{ e: [-152, -520], w: [-206, -440], r: -120 }, { e: [152, -520], w: [206, -440], r: 120 }]} /></g><Gelembung k="nug" n={7} x={[610, 670]} y={[815, 900]} /></g>
+      <path d="M130 790Q230 768 330 790T530 790T730 790T950 790" stroke="#eefafc" strokeWidth={9} fill="none" /><path d="M130 790V1110H950V790" fill="none" stroke="#24587a" strokeWidth={5} />
+    </PapanInfo>
+    <Rumpun k="nur" n={26} x={[90, 990]} y={[1270, 1330]} h={[50, 110]} c={RUMPUT} />
   </Frame>
 );
 // 9: muka jadi sasaran

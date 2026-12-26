@@ -27,7 +27,9 @@ export const Ruas: React.FC<{ a: P; b: P; r: [number, number]; c: string; d: str
         <path d={p} fill={c} />
         <path d={`M${-r[0] - 4} ${sisi * r[0] * 0.18}L${L + r[1] + 4} ${sisi * r[1] * 0.12}V${sisi * 90}H${-r[0] - 4}Z`} fill={d} opacity={0.75} />
       </g>
-      <path d={p} fill="none" stroke={o} strokeWidth={1.8} opacity={0.75} />
+      {/* garis tepi cuma di sisi panjang, sendi tidak digaris supaya badan nyatu */}
+      <path d={`M${r[0] * 0.5} ${-r[0]}L${L - r[1] * 0.4} ${-r[1]}M${r[0] * 0.5} ${r[0]}L${L - r[1] * 0.4} ${r[1]}`} fill="none" stroke={o} strokeWidth={1.6} opacity={0.32} />
+      {datar && <path d={`M${L} ${-r[1]}Q${L + 5} 0 ${L} ${r[1]}`} fill="none" stroke={o} strokeWidth={1.8} opacity={0.4} />}
     </g>
   );
 };
@@ -63,7 +65,7 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean
         const e = senyum ? 'M-13 2Q-3-7 13-1Q4 6-5 5Z' : 'M-14 3Q-5-12 7-9Q12-7 14-2Q8 9-3 9Q-10 8-14 3Z';
         const x = s * 21;
         return (
-          <g key={s} transform={`translate(${x} -5)`}>
+          <g key={s} transform={`translate(${x} -5) scale(${senyum ? 0.9 : 0.8})`}>
             <clipPath id={`${k}m${s + 1}`}><path d={e} transform={`scale(${-s} 1)`} /></clipPath>
             <g clipPath={`url(#${k}m${s + 1})`}><rect x={-20} y={-20} width={40} height={40} fill="#fffaf0" />
               <circle cx={mata[0] * 7} cy={mata[1] * 6} r={6.2} fill="#5a3218" /><circle cx={mata[0] * 7} cy={mata[1] * 6} r={3.4} fill="#170c07" /><circle cx={mata[0] * 7 - 2} cy={mata[1] * 6 - 2} r={1.4} fill="#fff" /></g>
