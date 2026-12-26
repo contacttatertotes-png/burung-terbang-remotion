@@ -90,7 +90,7 @@ export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: num
           const z = i ? 1 : -1, h: P2 = [z * 33, -330];
           let lt: P2 = [z * 41, -172], m: P2 = [z * 49, -16];
           if (kaki) [lt, m] = tekuk(h, kaki[i], 160, 156, i ? -1 : 1);
-          else if (langkah !== undefined) { const u = Math.max(0, Math.sin(langkah + (i ? Math.PI : 0))); lt = [z * (41 + kk * 0.6 + u * 10), -172 - u * 46]; m = [z * (46 + kk - u * 8), -16 - u * 138]; }
+          else if (langkah !== undefined) { const u = Math.max(0, Math.sin(langkah + (i ? Math.PI : 0))); const e = tenang ? 0.45 : 1; lt = [z * (41 + kk * 0.6 + u * 10), -172 - u * 46 * e]; m = [z * (46 + kk - u * 8), -16 - u * 138 * e]; }
           const a = kaki ? (Math.atan2(m[1] - lt[1], m[0] - lt[0]) * 180) / Math.PI - 90 : 0;
           return (
             <g key={i}>

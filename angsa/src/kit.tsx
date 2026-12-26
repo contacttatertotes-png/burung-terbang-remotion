@@ -198,9 +198,9 @@ export const Kelapa: React.FC<{ x: number; y: number; s: number; pucat?: boolean
 };
 
 /** Rumpun rumput, tiga sampai enam helai melengkung per rumpun */
-export const Rumpun: React.FC<{ k: string; n: number; x: P; y: P; h: P; c: string[] }> = ({ k, n, x, y, h, c }) => (
-  <g>{range(n).map((i) => [rnd(`${k}y${i}`, ...y), i]).sort((p, q) => p[0] - q[0]).map(([b, i]) => { const a = rnd(`${k}x${i}`, ...x); return range(3 + (i % 4)).map((j) => { const H = rnd(`${k}h${i}${j}`, ...h), m = (j - 2 + rnd(`${k}m${i}${j}`, -0.6, 0.6)) * H * 0.2, z = a + (j - 2) * H * 0.1, w = 1.6 + H * 0.035; return <path key={`${i}${j}`} d={`M${z - w} ${b}Q${z + m * 0.15} ${b - H * 0.6} ${z + m} ${b - H}Q${z + m * 0.4 + w} ${b - H * 0.5} ${z + w} ${b}Z`} fill={c[(i + j) % c.length]} />; }); })}</g>
-);
+export const Rumpun: React.FC<{ k: string; n: number; x: P; y: P; h: P; c: string[] }> = ({ k, n, x, y, h, c }) => { const f = useCurrentFrame(); return (
+  <g>{range(n).map((i) => [rnd(`${k}y${i}`, ...y), i]).sort((p, q) => p[0] - q[0]).map(([b, i]) => { const a = rnd(`${k}x${i}`, ...x); return range(3 + (i % 4)).map((j) => { const H = rnd(`${k}h${i}${j}`, ...h), m = (j - 2 + rnd(`${k}m${i}${j}`, -0.6, 0.6)) * H * 0.2 + Math.sin(f / 7 + a / 120) * H * 0.1, z = a + (j - 2) * H * 0.1, w = 1.6 + H * 0.035; return <path key={`${i}${j}`} d={`M${z - w} ${b}Q${z + m * 0.15} ${b - H * 0.6} ${z + m} ${b - H}Q${z + m * 0.4 + w} ${b - H * 0.5} ${z + w} ${b}Z`} fill={c[(i + j) % c.length]} />; }); })}</g>
+); };
 
 export const Awan: React.FC<{ x: number; y: number; s: number; k: string }> = ({ x, y, s, k }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>

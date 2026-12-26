@@ -11,7 +11,7 @@ import { Gang, GangAtas, GangSamping } from './gang';
 const rentang = (u: number, g = 0): [Lgn, Lgn] => ([-1, 1] as const).map((z) => ({ tuju: [z * (110 + 134 * u), -430 - 172 * u + g * z] as P2, arah: z, tgn: 'genggam', putar: z * -20 }) as Lgn) as [Lgn, Lgn];
 /** si baju tosca bersama sarung yang dibentangkan di belakang badannya */
 const Bentang: React.FC<{ x: number; y: number; s: number; u?: number; langkah?: number; mulut?: 'datar' | 'senyum' | 'teriak' | 'meringis'; mata?: P2; hadap?: number; r?: number }> = ({ x, y, s, u = 1, langkah, mulut = 'datar', mata = [0, 0.2], hadap, r = 0 }) => {
-  const t = useT(), tg = rentang(u, S(t * 5) * 6);
+  const t = useT(), tg = rentang(u, S(t * 5.5) * 17);
   return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}><ellipse cx={8} cy={4} rx={190} ry={26} fill="url(#bay)" /><Sarung t1={tg[0].tuju} t2={tg[1].tuju} u={0.55 + 0.45 * u} /><Orang b={SB} x={0} y={0} s={1} bayang={false} tenang={mulut === 'datar'} mulut={mulut} mata={mata} hadap={hadap} tangan={tg} langkah={langkah} /></g>;
 };
 /** yang sama dari belakang: kain nutup punggung */
@@ -33,6 +33,18 @@ const PapanInfo: React.FC<{ y: number; h: number; children: React.ReactNode }> =
     {children}
   </g>
 );
+/** cipratan lumpur got: gumpalan nggak rata, percikan, lelehan, dan kilap basah */
+const Lumpur: React.FC<{ k: string; x: number; y: number; s: number }> = ({ k, x, y, s }) => {
+  const n = 11, P = range(n).map((i) => { const a = (i / n) * Math.PI * 2, q = rnd(`${k}${i}`, 0.62, 1.2) * (i % 3 === 0 ? 1.18 : 0.9); return [Math.cos(a) * 34 * q, S(a) * 25 * q]; });
+  const d = P.map((p, i) => { const o = P[(i + 1) % n]; return `${i ? 'Q' : `M${(P[n - 1][0] + p[0]) / 2} ${(P[n - 1][1] + p[1]) / 2}Q`}${p[0]} ${p[1]} ${(p[0] + o[0]) / 2} ${(p[1] + o[1]) / 2}`; }).join('');
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="#5a5136">
+      <path d={`${d}Z`} />{[-14, 6, 19].map((a, i) => <path key={a} d={`M${a - 6} 8V${rnd(`${k}l${i}`, 28, 58)}a6 7 0 0 0 12 0V8Z`} />)}
+      {range(6).map((i) => { const a = rnd(`${k}p${i}`, 0, 6.28), q = rnd(`${k}q${i}`, 44, 62); return <circle key={i} cx={Math.cos(a) * q} cy={S(a) * q * 0.8} r={rnd(`${k}r${i}`, 2.500, 6)} />; })}
+      <path d="M-20-8Q-8-20 10-15Q-4-10-14-1Z" fill="#8b8763" opacity={0.75} /><ellipse cx={13} cy={5} rx={7} ry={4} fill="#6d6a4a" />
+    </g>
+  );
+};
 const turun: [Lgn, Lgn] = [{ tuju: [-92, -338], tgn: 'buka', putar: 0 }, { tuju: [92, -338], tgn: 'buka' }];
 
 /* ---------- 1 ---------- */
@@ -78,7 +90,7 @@ export const Berhenti: React.FC = () => {
   return (
     <Frame><Kam laju={0.085} fy={620} dx={-30}>
       <Gang k="bh" h={760} mulai={3} jemur={false} />
-      <Orang b={SB} x={540} y={2130 - 30 * u} s={1.9} mulut="datar" mata={[0, 0.5 * u]} r={S(t * 3) * 0.5} tangan={[{ tuju: [-96, -330], tgn: 'buka' }, { siku: [124, -430], tuju: [30, -470], tgn: 'genggam', atas: true, putar: 10 }]} tenang alat={<Selempang />} />
+      <Orang b={SB} x={540} y={2130 - 30 * u} s={1.9} mulut="datar" mata={[0, 0.5 * u]} r={S(t * 4) * 1.6} tangan={[{ tuju: [-96, -330 + S(t * 5) * 14], tgn: 'buka' }, { siku: [124, -430], tuju: [30, -470], tgn: 'genggam', atas: true, putar: 10 }]} tenang alat={<Selempang />} />
     </Kam></Frame>
   );
 };
@@ -112,7 +124,7 @@ export const ManaBisa: React.FC = () => {
       <GangSamping k="mb" y={900} mulai={4} />
       <PapanInfo y={300} h={820}>
         <rect x={130} y={360} width={820} height={560} fill="#cfe6ea" /><path d="M130 800H950V920H130Z" fill="#9fc26a" />
-        <Angsa x={390 + t * 26} y={840} s={0.92} fase={t * 5} mangap={0} kedip bayang={false} />
+        <Angsa x={390 + t * 26} y={840} s={0.92} fase={t * 7} sosor={0.12 + S(t * 6) * 0.12} mangap={0} kedip bayang={false} />
         <g transform={`translate(${756 + t * 12} 842)`}><path d="M-100 0C-104-20-84-30-60-28L70-26C84-50 92-64 100-64C118-62 118-30 104-12Q96 2 80 2H-92Z" fill="#d9b48c" stroke="#7a5836" strokeWidth={4} /><circle cx={-10} cy={-66} r={62} fill="#b8734a" stroke="#6b3a1e" strokeWidth={5} /><path d="M-10-66m-42 0a42 42 0 1 1 42 42a30 30 0 1 1 30-32a18 18 0 1 1-20-16" fill="none" stroke="#6b3a1e" strokeWidth={7} /><path d="M100-62L92-94M108-62L118-92" stroke="#7a5836" strokeWidth={6} strokeLinecap="round" /><circle cx={92} cy={-96} r={6} fill="#33200f" /><circle cx={118} cy={-94} r={6} fill="#33200f" /></g>
         <rect x={130} y={360} width={820} height={560} fill="none" stroke="#5e3d1e" strokeWidth={6} />
         <text x={540} y={1050} textAnchor="middle" fontFamily="Sub" fontWeight={900} fontSize={92} fill="#4a2d15">1 km/jam</text>
@@ -138,12 +150,13 @@ export const Sibuk: React.FC = () => {
 };
 /** muka dia di depan, kepala angsa naik dari balik bahunya */
 export const DiBelakang: React.FC = () => {
-  const t = useT(), u = naik(t, 0.25, 0.75), g = S(t * 14), sadar = t > kata('5B', 'belakang', 1.7);
+  const t = useT(), u = naik(t, 0.5, 0.42), g = S(t * 14), sadar = t > kata('5B', 'belakang', 1.7);
   return (
     <Frame><Kam laju={0.075} fy={760} fx={600} dx={-28}>
       <Gang k="db" h={680} mulai={2} />
+      <Papan x={318} y={236} s={1} r={S(t * 2.4) * 3} />
       <g transform={`translate(810 ${1200 + (1 - u) * 700}) scale(2.3)`}><AngsaDepan x={0} y={330} s={1} kp={[S(t * 3) * 6, -470]} mangap={0.25 + 0.6 * u} sk={1.1} lirik={-1} bayang={false} /></g>
-      <Orang b={SA} x={380} y={2380} s={2.2} bayang={false} mulut={sadar ? 'meringis' : g > -0.3 ? 'teriak' : 'ngap'} mata={sadar ? [0.9, 0] : [-0.6, 0]} hadap={sadar ? 0.4 : -0.5} tangan={[{ siku: [-128, -428], tuju: [-88, -560 + g * 4], tgn: 'buka', atas: true, putar: 14 }, { siku: [126, -424], tuju: [84, -470], tgn: 'kepal', atas: true }]} />
+      <Orang b={SA} x={380} y={2380} s={2.2} bayang={false} mulut={sadar ? 'meringis' : g > -0.3 ? 'teriak' : 'ngap'} mata={sadar ? [0.9, 0] : [-0.6, 0]} hadap={sadar ? 0.4 : -0.5} tangan={[{ siku: [-128, -428], tuju: [-88, -560 + g * 4], tgn: 'buka', atas: true, putar: 14 }, { siku: [134, -430], tuju: [116, -528], tgn: 'kepal', atas: true }]} />
     </Kam></Frame>
   );
 };
@@ -195,9 +208,9 @@ export const MasihNyosor: React.FC = () => {
     <Frame><Kam laju={0.07} fy={820} dx={22} goyang={5}>
       <rect width={1080} height={1920} fill="url(#langit)" /><Tajuk k="mna" x={90} y={190} w={330} h={230} c={HIJAU} n={230} /><Tajuk k="mnb" x={1010} y={150} w={310} h={240} c={HIJAU} n={230} />
       <path d="M-60 420L250 640V1920H-60Z" fill="#6fb0a2" /><path d="M1140 420L830 640V1920H1140Z" fill="#cc8570" /><path d="M-60 420L250 640V690L-60 480Z" fill="#7d3b2a" /><path d="M1140 420L830 640V690L1140 480Z" fill="#7d3b2a" />
-      <AngsaDepan x={540} y={1300} s={1.5} sayap={0.9} kp={[S(t * 6.5) * 20, -330 + a * 70]} sk={m * 0.8} mangap={0.6 + a * 0.4} bayang={false} />
-      <path d="M-100 1280L1180 1280V2000H-100Z" fill="#4b5a52" /><path d="M-100 1262H1180V1312H-100Z" fill="#efe9da" /><path d="M-100 1306H1180V1330H-100Z" fill="#1e2b27" opacity={0.6} />{range(8).map((i) => <path key={i} d={`M${rnd(`ml${i}`, 0, 1080)} 1320q${rnd(`mm${i}`, -14, 14)} 60 0 ${rnd(`mo${i}`, 90, 260)}`} stroke="#6f8a5a" strokeWidth={16} strokeLinecap="round" fill="none" />)}
-      {([-1, 1] as const).map((z) => <g key={z} transform={`translate(${540 + z * 330} ${1660 + S(t * 13 + z) * 16}) scale(2.3)`}><Lengan b={SA} bahu={[z * 60, 190]} sisi={z} g={{ siku: [z * 40, 60], tuju: [z * -4, -110], tgn: 'buka', atas: true }} /></g>)}
+      <g transform="translate(0 -84)"><AngsaDepan x={540} y={1300} s={1.5} sayap={0.9} kp={[S(t * 6.5) * 20, -330 + a * 70]} sk={m * 0.8} mangap={0.6 + a * 0.4} bayang={false} />
+      <path d="M-100 1280L1180 1280V2200H-100Z" fill="#4b5a52" /><path d="M-100 1262H1180V1312H-100Z" fill="#efe9da" /><path d="M-100 1306H1180V1330H-100Z" fill="#1e2b27" opacity={0.6} />{range(8).map((i) => <path key={i} d={`M${rnd(`ml${i}`, 0, 1080)} 1320q${rnd(`mm${i}`, -14, 14)} 60 0 ${rnd(`mo${i}`, 90, 260)}`} stroke="#6f8a5a" strokeWidth={16} strokeLinecap="round" fill="none" />)}
+      {([-1, 1] as const).map((z) => <g key={z} transform={`translate(${540 + z * 330} ${1600 + S(t * 13 + z) * 12}) scale(2.3)`}><Lengan b={SA} bahu={[z * 60, 250]} sisi={z} g={{ siku: [z * 40, 80], tuju: [z * -4, -110], tgn: 'buka', atas: true }} /></g>)}</g>
     </Kam></Frame>
   );
 };
@@ -219,8 +232,8 @@ export const Mundur: React.FC = () => {
   return (
     <Frame><Kam laju={0.045} fy={920} dx={-46}>
       <GangSamping k="md" y={960} g={900} m="sore" mulai={5} />
-      <Bentang x={340 + u * 24} y={1250} s={0.92} langkah={t * 5} mata={[0.8, 0.5]} hadap={0.8} />
-      <Angsa x={800 + u * 60} y={1230} s={0.92} flip sosor={0} mangap={0.15} fase={-t * 9} kedip={t % 0.9 > 0.75} />
+      <Bentang x={300 + u * 24} y={1250} s={0.88} langkah={t * 5} mata={[0.8, 0.5]} hadap={0.8} />
+      <Angsa x={790 + u * 40} y={1230} s={0.84} flip sosor={0} mangap={0.15} fase={-t * 9} kedip={t % 0.9 > 0.75} />
       <Debu x={740 + u * 60} y={1230} t={t} arah={-0.3} s={0.6} />
     </Kam></Frame>
   );
@@ -232,7 +245,7 @@ export const JadiGini: React.FC = () => {
     <Frame><Kam laju={0.08} fy={780} dx={26}>
       <GangSamping k="jg" y={1180} g={1500} m="malam" mulai={2} />
       <ellipse cx={560} cy={760} rx={760} ry={760} fill="url(#sorot)" />
-      <Angsa x={230} y={1830} s={2.7} sosor={0.02 + S(t * 3) * 0.02} mangap={0.15 + 0.85 * naik(t, 0.7, 0.25)} />
+      <Angsa x={230} y={1830} s={2.7} sosor={0.07 + S(t * 4.5) * 0.07} mangap={0.15 + 0.7 * naik(t, 0.7, 0.25) + S(t * 11) * 0.12} />
     </Kam></Frame>
   );
 };
@@ -296,9 +309,9 @@ export const Hadapin: React.FC = () => {
   return (
     <Frame><Kam laju={0.055} fy={860} fx={500} dx={28}>
       <Gang k="hd" h={620} m="pagi" mulai={2} jemur={false}>
-        <AngsaDepan x={400} y={1060} s={0.86} sayap={0.5 + S(t * 4) * 0.1} kp={[S(t * 5) * 8, -360]} sk={1.1} mangap={0.7} />
+        <AngsaDepan x={400} y={1060} s={0.86} sayap={0.55 + S(t * 8) * 0.22} kp={[S(t * 6) * 22, -360 + S(t * 12) * 10]} sk={1.1} mangap={0.7} />
       </Gang>
-      <Orang b={SB} x={800} y={2120} s={1.82} punggung bayang={false} r={S(t * 2) * 0.6} tangan={[{ tuju: [-120, -350], tgn: 'buka' }, { tuju: [120, -350], tgn: 'buka' }]} />
+      <Orang b={SB} x={800} y={2120} s={1.82} punggung bayang={false} r={S(t * 4) * 1.8} tangan={[{ tuju: [-120, -350], tgn: 'buka' }, { tuju: [120, -350], tgn: 'buka' }]} />
     </Kam></Frame>
   );
 };
@@ -307,7 +320,7 @@ export const LebarTangan: React.FC = () => {
   return (
     <Frame><Kam laju={0.07} fy={800} dx={-20}>
       <Gang k="lt" h={760} m="pagi" mulai={0} jemur={false} />
-      <Orang b={SB} x={540} y={1960} s={1.72} bayang={false} tenang mata={[0, 0.4]} tangan={[{ tuju: [-90 - 160 * u, -350 - 210 * u + S(t * 5) * 6], tgn: 'buka', arah: -1 }, { tuju: [90 + 160 * u, -350 - 210 * u - S(t * 5) * 6], tgn: 'buka', arah: 1 }]} />
+      <Orang b={SB} x={540} y={1900} s={1.6} bayang={false} r={S(t * 5) * 1.6} tenang mata={[0, 0.4]} tangan={[{ tuju: [-90 - 150 * u, -350 - 210 * u + S(t * 7) * 20], tgn: 'buka', arah: -1 }, { tuju: [90 + 150 * u, -350 - 210 * u - S(t * 7) * 20], tgn: 'buka', arah: 1 }]} />
     </Kam></Frame>
   );
 };
@@ -316,10 +329,9 @@ export const MundurPelan: React.FC = () => {
   return (
     <Frame><Kam laju={0.04} fy={920} dx={34}>
       <GangSamping k="mp" y={960} g={300 - t * 20} m="pagi" mulai={3} />
-      <g transform="translate(880 450) rotate(-3)"><rect x={-118} y={-96} width={236} height={210} rx={8} fill="#fbf4e0" stroke="#5e3d1e" strokeWidth={8} /><Logo x={0} y={8} w={172} color="#8c2f3a" /></g>
       <path d={`M${x + 130} 1246H${x + 130 - 330 * n}`} stroke="#fad146" strokeWidth={16} strokeDasharray="34 24" /><path d={`M${x + 170 - 330 * n} 1212L${x + 124 - 330 * n} 1246L${x + 170 - 330 * n} 1280`} stroke="#fad146" strokeWidth={16} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <Orang b={SB} x={x} y={1180} s={0.9} tenang mata={[0.8, 0.4]} hadap={0.9} langkah={t * 5} tangan={[{ tuju: [-250, -560 + S(t * 5) * 6], tgn: 'buka', arah: -1 }, { tuju: [250, -560 - S(t * 5) * 6], tgn: 'buka', arah: 1 }]} />
-      <Angsa x={860} y={1180} s={0.8} flip sosor={0.1} mangap={0.35 + S(t * 6) * 0.2} />
+      <Angsa x={820} y={1180} s={0.78} flip sosor={0.1} mangap={0.35 + S(t * 6) * 0.2} />
     </Kam></Frame>
   );
 };
@@ -329,10 +341,11 @@ export const Sarangnya: React.FC = () => {
   return (
     <Frame><Kam laju={0.06} fy={900} dx={-24}>
       <GangSamping k="sr" y={880} g={640} m="pagi" mulai={3} />
+      <Papan x={300} y={290} s={1.05} r={S(t * 2.2) * 3} />
       <Rumpun k="sra" n={26} x={[40, 1040]} y={[900, 960]} h={[120, 330]} c={['#3f7a35', '#8fb552', '#2c5e30', '#a9c768']} />
       <Jerami x={500} y={1190} w={400} h={96} k="srj" n={150} />
       {[[300, 1150, -14], [392, 1174, 8], [640, 1172, -6], [726, 1150, 16]].map(([x, y, r], i) => <Telur key={i} x={x} y={y} s={1.15} r={r} />)}
-      <Angsa x={490} y={1172} s={1.5} bayang={false} duduk sosor={0.1 + S(t * 3) * 0.05} mangap={0.2 + 0.6 * naik(t, 0.9, 0.3)} />
+      <Angsa x={490} y={1172} s={1.5} bayang={false} duduk sosor={0.2 + S(t * 5) * 0.2} mangap={0.2 + 0.6 * naik(t, 0.9, 0.3)} />
       <g>{range(40).map((i) => <path key={i} d={`M${130 + i * 19} ${1236 + S(i) * 26}q${rnd(`sj${i}`, -30, 30)}-20 ${rnd(`sk${i}`, 40, 100)} ${rnd(`sl${i}`, -22, 8)}`} stroke={['#d9b765', '#c59d4a', '#eed590'][i % 3]} strokeWidth={8} strokeLinecap="round" fill="none" />)}</g>
     </Kam></Frame>
   );
@@ -343,8 +356,8 @@ export const Dobel: React.FC = () => {
   return (
     <Frame><Kam laju={0.09} fy={760} dx={20} goyang={u > 0 && u < 1 ? 5 : 0}>
       <rect width={1080} height={1920} fill="#7a2f22" />{range(18).map((i) => <path key={i} d="M0 0L-110-1700H110Z" transform={`translate(540 860) rotate(${i * 20 + t * 14})`} fill={i % 2 ? '#c4533a' : '#e07b3c'} />)}
-      <g transform={`translate(${540 + 210 * jepit(u)} ${730 - 150 * jepit(u)}) scale(${Math.max(0.01, u) * 2.6})`}><AngsaDepan x={0} y={420} s={1} kp={[S(t * 8) * 5, -400]} sk={1.4} mangap={0.9} bayang={false} tanpaKaki /></g>
-      <g transform={`translate(${540 - 170 * jepit(u)} 790) scale(3)`}><AngsaDepan x={0} y={420} s={1} kp={[S(t * 9 + 1) * 5, -400]} sk={1.4} mangap={0.8 + S(t * 11) * 0.2} bayang={false} tanpaKaki /></g>
+      <g transform={`translate(${540 + 210 * jepit(u)} ${672 - 150 * jepit(u)}) scale(${Math.max(0.01, u) * 2.6})`}><AngsaDepan x={0} y={420} s={1} kp={[S(t * 8) * 5, -400]} sk={1.4} mangap={0.9} bayang={false} tanpaKaki /></g>
+      <g transform={`translate(${540 - 170 * jepit(u)} 728) scale(3)`}><AngsaDepan x={0} y={420} s={1} kp={[S(t * 9 + 1) * 5, -400]} sk={1.4} mangap={0.8 + S(t * 11) * 0.2} bayang={false} tanpaKaki /></g>
     </Kam></Frame>
   );
 };
@@ -354,8 +367,8 @@ export const Selamat: React.FC = () => {
   return (
     <Frame><Kam laju={0.075} fy={760} dx={-32}>
       <GangSamping k="sl" y={1240} g={420} m="sore" mulai={4} />
-      <Orang b={SA} x={520} y={2060} s={1.86} bayang={false} basah mulut="senyum" mata={[0, 0]} r={-2} tangan={[{ tuju: [-104, -330], tgn: 'buka' }, { siku: [130, -424], tuju: [112, -500 - 40 * u], tgn: 'jempol', atas: true, tegak: true }]}>
-        <g fill="#4d5a3c" opacity={0.85}><path d="M-60-520q20-16 40 2q14 22-10 34q-34 0-30-36ZM20-420q26-12 38 10q0 26-26 22q-26-8-12-32ZM-46-380q16-10 26 6q-2 18-20 14Z" /><path d="M-40-640q14-10 24 2q4 14-12 16q-16-4-12-18ZM22-690q12-6 18 4q-2 12-14 10Z" /></g>
+      <Orang b={SA} x={520} y={2060} s={1.86} bayang={false} basah mulut="senyum" mata={[0, 0]} r={-1 + S(t * 5) * 2.6} tangan={[{ tuju: [-104, -330], tgn: 'buka' }, { siku: [130, -424], tuju: [112, -500 - 40 * u + S(t * 10) * 12], tgn: 'jempol', atas: true, tegak: true }]}>
+        <Lumpur k="la" x={-30} y={-492} s={1} /><Lumpur k="lb" x={34} y={-420} s={0.8} /><Lumpur k="lc" x={-36} y={-374} s={0.6} /><Lumpur k="ld" x={-34} y={-626} s={0.3} /><Lumpur k="le" x={36} y={-606} s={0.2} />
         <g transform="translate(12 -748) rotate(14)" stroke="#2c5e30" strokeWidth={1.500}><path d="M0 6C-36 6-52-8-46-24C-26-32-2-20 4 2Z" fill="#7fb34a" /><path d="M4 6C12-20 34-30 48-18C48 0 26 12 8 8Z" fill="#5b9440" /></g>
       </Orang>
     </Kam></Frame>
@@ -368,7 +381,7 @@ export const SandalSisa: React.FC = () => {
   return (
     <Frame><Kam laju={0.06} fx={540} fy={1100} dy={-10}>
       <Gang k="ss" h={720} m="sore" mulai={2} got={-1} />
-      <Angsa x={800} y={1170} s={1.12} flip sosor={0.12} turun={0.5} mangap={0.25 + S(t * 6) * 0.15} />
+      <Angsa x={800} y={1170} s={1.12} flip sosor={0.2 + S(t * 5) * 0.2} turun={0.5} mangap={0.25 + S(t * 10) * 0.2} />
       <ellipse cx={490} cy={1236} rx={150} ry={22} fill="url(#bay)" /><Sandal x={490} y={1206} s={1.25} r={-6} />
       <g opacity={n} transform={`translate(490 ${1010 + b})`}><path d="M0-130V70M-52 22L0 82L52 22" stroke="#7a5a10" strokeWidth={34} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M0-130V70M-52 22L0 82L52 22" stroke="#fad146" strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>
     </Kam></Frame>
@@ -379,8 +392,7 @@ export const NggakBerani: React.FC = () => {
   return (
     <Frame><Kam laju={0.055} fy={880} dx={30}>
       <GangSamping k="nb" y={960} g={1240} m="sore" mulai={2} />
-      <g transform="translate(560 330) rotate(-2)"><Papan x={0} y={0} s={0.95} r={0} /></g>
-      <Angsa x={700} y={1130} s={1.16} flip duduk sosor={0.03} mangap={0.1} kedip={kd} /><Sandal x={600} y={1196} s={1.05} r={-6} />
+      <Angsa x={700} y={1130} s={1.16} flip duduk sosor={0.1 + S(t * 5) * 0.1} mangap={0.1} kedip={kd} /><Sandal x={600} y={1196} s={1.05} r={-6} />
       <g transform={`translate(${-190 + u * 150} 0)`}><Orang b={SB} x={96} y={1190} s={1.02} r={12} bayang={false} mulut="datar" tenang mata={[0.9, 0.6]} hadap={0.7} tangan={turun} /></g>
       <g transform={`translate(${-150 + u * 150} 0)`}><Orang b={SA} x={150} y={1500} s={1.06} r={9} bayang={false} basah mulut="meringis" mata={[0.9, 0.5]} hadap={0.7} tangan={turun} copot={1} /></g>
       <path d="M-300-300H96V2300H-300Z" fill="#8ecfc0" /><path d="M58-300H96V2300H58Z" fill="#4c8a7e" /><path d="M-300 1100H96V2300H-300Z" fill="#4c8a7e" opacity={0.7} />
@@ -393,8 +405,8 @@ export const Ketemu: React.FC = () => {
   return (
     <Frame><Kam laju={0.09} fy={800} dx={-18}>
       <Gang k="kt" h={620} mulai={5} />
-      <AngsaDepan x={540} y={1130 + t * 14} s={1.05 + t * 0.08} sayap={0} kp={[S(t * 3) * 6, -420]} sk={1.1} mangap={0.05} fase={t * 6} />
-      <g transform="translate(150 455) rotate(-3) skewY(8)"><rect x={-92} y={-78} width={184} height={166} rx={8} fill="#5e3a1e" /><Logo x={0} y={4} w={134} color="#fbeecb" /></g>
+      <AngsaDepan x={540} y={1130 + t * 14} s={1.05 + t * 0.08} sayap={0} kp={[S(t * 5) * 24, -420 + S(t * 10) * 8]} sk={1.1} mangap={0.12 + S(t * 7) * 0.12} fase={t * 6} />
+      <g transform="translate(262 470) rotate(-3) skewY(8)"><rect x={-92} y={-78} width={184} height={166} rx={8} fill="#5e3a1e" /><Logo x={0} y={4} w={134} color="#fbeecb" /></g>
     </Kam></Frame>
   );
 };
@@ -405,7 +417,7 @@ export const Pilih: React.FC = () => {
       <GangSamping k="pl" y={900} g={200} mulai={0} />
       <path d="M-200-200H520L560 1920H-200Z" fill="#e8833a" opacity={0.2} /><path d="M520-200H1280V1920H560Z" fill="#2f9188" opacity={0.2} /><path d="M520-200L560 1920" stroke="#fff6dc" strokeWidth={18} />
       <g transform={`translate(270 1240) scale(${a})`}><Lari b={SA} x={0} y={0} s={0.98} flip fase={t * 13} mulut="teriak" /><Debu x={110} y={0} t={t} arah={1} /></g>
-      <g transform={`translate(812 1240) scale(${Math.max(0.001, b)})`}><Bentang x={0} y={0} s={0.94} mulut="senyum" /></g>
+      <Bentang x={796} y={1240} s={0.88 * Math.min(1, a)} u={b} mulut={b > 0.3 ? 'senyum' : 'datar'} mata={[b > 0.3 ? 0 : -0.7, 0.2]} r={S(t * 4) * 1.2} />
       <Angsa x={530} y={1290} s={0.5} sosor={0} mangap={0.1} kedip={t % 1.2 > 1.05} />
     </Kam></Frame>
   );

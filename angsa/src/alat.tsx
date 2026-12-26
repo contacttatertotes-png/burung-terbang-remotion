@@ -20,7 +20,8 @@ export const naik = (t: number, a: number, d: number) => { const u = jepit((t - 
 export const pop = (t: number, a: number) => { const u = jepit((t - a) / 0.28); return u <= 0 ? 0 : 1 + 0.35 * Math.exp(-6 * u) * S(u * 9) - Math.exp(-9 * u); };
 /** Kamera. laju = zoom per detik, dx dy = geser piksel per detik (positif: gambar ke kanan / ke bawah).
  *  Geseran dipusatkan di tengah adegan dan zoom awal dinaikkan secukupnya, jadi tepi gambar tidak pernah bocor. */
-export const Kam: React.FC<{ z?: number; laju: number; fx?: number; fy?: number; dx?: number; dy?: number; goyang?: number; children: React.ReactNode }> = ({ z = 1, laju, fx = 540, fy = 860, dx = 0, dy = 0, goyang = 0, children }) => {
+export const Kam: React.FC<{ z?: number; laju: number; fx?: number; fy?: number; dx?: number; dy?: number; goyang?: number; children: React.ReactNode }> = ({ z = 1, laju: lj, fx = 540, fy = 860, dx = 0, dy = 0, goyang = 0, children }) => {
+  const laju = lj > 0.04 ? 0.042 + (lj - 0.04) * 0.4 : lj; // setara video acuan (tengah 4-5 %/dtk)
   const t = useT(), D = useVideoConfig().durationInFrames / FPS, h = D / 2;
   const aman = 1.004 + Math.max((Math.abs(dx) * h) / Math.min(fx, 1080 - fx), (Math.abs(dy) * h) / Math.min(fy, 1920 - fy));
   const k = Math.max(aman, (laju < 0 ? Math.max(z, aman - laju * D) : Math.max(z, aman)) + laju * t), g = goyang * Math.exp(-t * 7);
