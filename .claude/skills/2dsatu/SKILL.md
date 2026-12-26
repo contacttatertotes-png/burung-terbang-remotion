@@ -23,7 +23,9 @@ Ini hasil koreksi langsung dari pemilik. Kalau pesan terbarunya bertentangan, ik
 
 ## Suara pemilik itu privat
 
-`owner_v2.wav` tidak ada di skill ini dengan sengaja. Cari di upload sesi atau di mesin pemilik. Kalau tidak ketemu, minta pemilik upload file yang sama; jangan minta rekaman baru. Jangan commit, unggah, atau membagikannya, dan jangan mengolahnya (denoise, loudnorm, limit). Hasil VO juga tidak masuk repo. Skill ini cuma untuk channel milik pemilik suara itu sendiri.
+Rekaman referensi ada di `assets/suara/owner_v2.wav` pada skill yang tersimpan di akun pemilik, atas izin pemilik supaya tidak perlu upload ulang. Salinan skill di repo sengaja tidak punya file itu. Urutan mencari: folder skill ini, lalu `find / -name owner_v2.wav -not -path '/proc/*'` (skill akun biasanya di `~/.claude/skills/`), lalu upload sesi. Kalau tetap tidak ada, minta pemilik upload file yang sama; jangan minta rekaman baru.
+
+Jangan commit, unggah, atau membagikan rekaman itu, dan jangan mengolahnya (denoise, loudnorm, limit). Hasil VO juga tidak masuk repo. Kalau membungkus ulang skill ini, ikutkan rekamannya hanya di file yang dikirim langsung ke pemilik. Skill ini cuma untuk channel milik pemilik suara itu sendiri.
 
 ## Siapkan project
 
