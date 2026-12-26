@@ -13,9 +13,9 @@ const Kampung: React.FC<{ h: number; k: string; air?: number; awan?: boolean }> 
     <g transform={BALIK.includes(k) ? 'translate(1080 0) scale(-1 1)' : undefined}><Jauh h={h} k={k} />
     {awan && <><Awan k={`${k}a`} x={260} y={h * 0.3} s={0.95} /><Awan k={`${k}b`} x={850} y={h * 0.46} s={0.7} /></>}</g>
     <path d={`M0 ${h}H1080V1920H0Z`} fill="url(#tanah)" />
-    <path d={`M360 ${h}L-60 1300H300L560 ${h}ZM700 ${h}L900 1300H1200L860 ${h}Z`} fill="#d3ec8a" opacity={0.22} />
+    <path d={`M360 ${h}L-60 1300H300L560 ${h}ZM700 ${h}L900 1300H1200L860 ${h}Z`} fill="#d3ec8a" opacity={0.12} />
     <Rumpun k={`${k}r`} n={44} x={[0, 1080]} y={[h + 60, air ? air - 30 : 1850]} h={[16, 44]} c={RUMPUT} />
-    {!['dd', 'ig', 'lr'].includes(k) && [0, 1].map((i) => <Pohon key={i} k={`${k}b${i}`} x={i ? 1080 - rnd(`${k}m`, -40, 30) : rnd(`${k}n`, -40, 30)} y={h + rnd(`${k}o${i}`, 60, 110)} s={rnd(`${k}q${i}`, 1.15, 1.55)} />)}
+    {!['dd', 'ig', 'lr'].includes(k) && [0, 1].map((i) => <Pohon key={i} k={`${k}b${i}`} x={i ? 1080 + rnd(`${k}m`, 0, 80) : -rnd(`${k}n`, 0, 80)} y={h + rnd(`${k}o${i}`, 60, 110)} s={rnd(`${k}q${i}`, 1.15, 1.55)} />)}
     {air && <Kolam y={air} k={`${k}k`} />}
   </g>
 );

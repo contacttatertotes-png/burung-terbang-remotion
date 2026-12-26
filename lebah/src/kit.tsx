@@ -25,10 +25,10 @@ export const Ruas: React.FC<{ a: P; b: P; r: [number, number]; c: string; d: str
       <clipPath id={k}><path d={p} /></clipPath>
       <g clipPath={`url(#${k})`}>
         <path d={p} fill={c} />
-        <path d={`M${-r[0] - 4} ${sisi * r[0] * 0.18}L${L + r[1] + 4} ${sisi * r[1] * 0.12}V${sisi * 90}H${-r[0] - 4}Z`} fill={d} opacity={0.75} />
+        <path d={`M${-r[0] - 4} ${sisi * r[0] * 0.18}L${L + r[1] + 4} ${sisi * r[1] * 0.12}V${sisi * 90}H${-r[0] - 4}Z`} fill={d} opacity={0.6} />
       </g>
       {/* garis tepi cuma di sisi panjang, sendi tidak digaris supaya badan nyatu */}
-      <path d={`M${r[0] * 0.5} ${-r[0]}L${L - r[1] * 0.4} ${-r[1]}M${r[0] * 0.5} ${r[0]}L${L - r[1] * 0.4} ${r[1]}`} fill="none" stroke={o} strokeWidth={1.6} opacity={0.32} />
+      <path d={`M${r[0] * 0.5} ${-r[0]}L${L - r[1] * 0.4} ${-r[1]}M${r[0] * 0.5} ${r[0]}L${L - r[1] * 0.4} ${r[1]}`} fill="none" stroke={o} strokeWidth={1.4} opacity={0.2} />
       {datar && <path d={`M${L} ${-r[1]}Q${L + 5} 0 ${L} ${r[1]}`} fill="none" stroke={o} strokeWidth={1.8} opacity={0.4} />}
     </g>
   );
@@ -43,7 +43,7 @@ export type Mulut = 'teriak' | 'ngap' | 'senyum' | 'kembung' | 'datar' | 'mering
 export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean; caping?: boolean; hadap?: number; bengkak?: boolean; rapat?: boolean }> = ({ l, mata = [0, 0], mulut, basah, caping, hadap = 0, bengkak, rapat }) => {
   const k = useKey();
   const senyum = mulut === 'senyum' || !!rapat;
-  const muka = 'M-49-44C-50-20-49 6-46 20C-41 46-31 66-20 80Q-12 89 0 89Q12 89 20 80C31 66 41 46 46 20C49 6 50-20 49-44C40-74-40-74-49-44Z';
+  const muka = 'M-49-44C-50-20-49 6-47 22C-44 46-37 63-26 77Q-15 90 0 90Q15 90 26 77C37 63 44 46 47 22C49 6 50-20 49-44C40-74-40-74-49-44Z';
   return (
     <g>
       {[-1, 1].map((s) => <g key={s} transform={`scale(${s} 1)`}><path d="M46-14C56-24 67-14 64 4C62 20 55 30 46 27Z" fill={s < 0 ? l.skin : l.skinD} stroke={l.tepi} strokeWidth={1.2} /><path d="M50-6C57-12 60-2 57 8C55 15 52 18 49 17Z" fill={s < 0 ? l.skinD : l.tepi} opacity={0.65} /></g>)}
@@ -54,7 +54,7 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean
         <path d="M-42 8L-16 6L-14 28L-34 38Z" fill={l.skinL} opacity={0.75} /><path d="M-30-48L20-50L14-30L-26-28Z" fill={l.skinL} opacity={0.45} />
         <path d="M-30 62Q0 74 30 62L20 92H-20Z" fill={l.skinD} opacity={0.35} />
       </g>
-      <path d={muka} fill="none" stroke={l.tepi} strokeWidth={1.3} opacity={0.6} />
+      <path d={muka} fill="none" stroke={l.tepi} strokeWidth={1.2} opacity={0.35} />
       {/* rambut */}
       {basah
         ? <><path d="M-53 2C-61-50-46-92 0-95C46-92 61-50 53 2L46-18L43-36L37-14L30-40L22-20L13-44L4-22L-6-45L-14-24L-23-42L-30-12L-37-38L-43-20L-46 8Z" fill={l.hair} /><path d="M-34-60C-22-78 2-84 20-76M-24-50C-14-64 6-68 18-62M30-66Q40-54 42-40" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></>
@@ -100,9 +100,9 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean
 
 /** Telapak kebuka: empat jari rapat dan jempol. Pergelangan di 0,0, jari ke atas. */
 export const Telapak: React.FC<{ x: number; y: number; r: number; l: Look; flip?: boolean }> = ({ x, y, r, l, flip }) => (
-  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -1 : 1} 1)`} stroke={l.tepi} strokeWidth={1.5} strokeLinejoin="round">
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -1 : 1} 1)`} stroke={l.tepi} strokeWidth={1.1} strokeOpacity={0.7} strokeLinejoin="round">
     <path d="M-13 4L-17-22Q-18-46-13-47Q-9-48-8-42Q-8-53-3-53Q2-53 2-45Q4-52 9-50Q12-49 11-41Q14-45 17-42Q19-38 16-20L13 4Z" fill={l.skinL} />
-    <path d="M-8-42L-8-24M2-45V-24M11-41L10-23" fill="none" strokeWidth={1.8} opacity={0.7} /><path d="M12-14Q24-26 28-22Q31-17 14 2Z" fill={l.skin} /><path d="M-13-12Q0-20 12-12" fill="none" opacity={0.45} />
+    <path d="M-8-42L-8-24M2-45V-24M11-41L10-23" fill="none" strokeWidth={1.8} opacity={0.5} /><path d="M12-14Q24-26 28-22Q31-17 14 2Z" fill={l.skin} /><path d="M-13-12Q0-20 12-12" fill="none" opacity={0.45} />
   </g>
 );
 
@@ -150,26 +150,28 @@ export const Tajuk: React.FC<{ k: string; x: number; y: number; w: number; h: nu
   const m = Math.min(w, h);
   return (
     <g>
-      <ellipse cx={x} cy={y} rx={w * 0.84} ry={h * 0.8} fill={c[0]} />
-      {range(16).map((i) => { const a = (i / 16) * 6.283; return <circle key={i} cx={x + Math.cos(a) * w * 0.76} cy={y + Math.sin(a) * h * 0.7} r={m * rnd(`${k}e${i}`, 0.18, 0.3)} fill={c[0]} />; })}
+      <ellipse cx={x} cy={y} rx={w * 0.8} ry={h * 0.72} fill={c[0]} />
+      {range(5).map((i) => <ellipse key={`g${i}`} cx={x + (i - 2) * w * 0.36} cy={y + h * (0.42 - Math.abs(i - 2) * 0.06) + rnd(`${k}g${i}`, -8, 8)} rx={w * rnd(`${k}h${i}`, 0.27, 0.36)} ry={h * rnd(`${k}j${i}`, 0.3, 0.42)} fill={c[i % 2]} />)}
+      {range(13).map((i) => { const a = 3.0 + (i / 12) * 3.42; return <circle key={i} cx={x + Math.cos(a) * w * 0.78} cy={y + Math.sin(a) * h * 0.68} r={m * rnd(`${k}e${i}`, 0.18, 0.3)} fill={c[i % 3 ? 0 : 1]} />; })}
       {range(n).map((i) => {
-        const u = i / n, a = rnd(`${k}a${i}`, 0, 6.283), q = Math.sqrt(rnd(`${k}q${i}`, 0, 1)) * (0.98 - u * 0.12);
-        const px = Math.cos(a) * q, py = Math.sin(a) * q * 0.94, terang = 0.5 - py * 0.62 - px * 0.2 + rnd(`${k}v${i}`, -0.24, 0.24);
-        if (py > 0.62 - u * 0.5) return null;
-        const t = Math.max(1, Math.min(c.length - 1, Math.round(terang * (c.length - 1) * (0.55 + u * 0.55))));
-        const r = m * rnd(`${k}r${i}`, 0.075, 0.15) * (1.15 - u * 0.45);
-        return <ellipse key={i} cx={x + px * w} cy={y + py * h} rx={r * 1.18} ry={r * 0.86} fill={c[t]} transform={`rotate(${rnd(`${k}t${i}`, -25, 25)} ${x + px * w} ${y + py * h})`} />;
+        const u = i / n, a = rnd(`${k}a${i}`, 0, 6.283), q = Math.sqrt(rnd(`${k}q${i}`, 0, 1)) * 0.96;
+        const px = Math.cos(a) * q, py = Math.sin(a) * q * 0.95;
+        if (py > 0.52 - u * 0.36) return null;
+        const terang = 0.52 - py * 0.5 - px * 0.16 + rnd(`${k}v${i}`, -0.2, 0.2);
+        const t = Math.max(1, Math.min(c.length - 1, Math.round(terang * (c.length - 1) * (0.5 + u * 0.75))));
+        const z = m * rnd(`${k}r${i}`, 0.13, 0.21) * (1.12 - u * 0.3);
+        return <ellipse key={i} cx={x + px * w} cy={y + py * h} rx={z * 1.16} ry={z * 0.88} fill={c[t]} transform={`rotate(${rnd(`${k}t${i}`, -28, 28)} ${x + px * w} ${y + py * h})`} />;
       })}
     </g>
   );
 };
-export const HIJAU = ['#24492f', '#2f5d35', '#3f763c', '#5b9444', '#82b354', '#a9cd6b'];
-export const JAUH = ['#6f9f86', '#7aab8c', '#89b893', '#9ac59b', '#acd1a3', '#bddcae'];
+export const HIJAU = ['#2a4f35', '#33603a', '#42783f', '#5b9148', '#7cab50', '#a2c661'];
+export const JAUH = ['#7f9f7f', '#89a985', '#98b78c', '#a8c595', '#b8d19c', '#c8dda6'];
 
 export const Pohon: React.FC<{ k: string; x: number; y: number; s: number; c?: string[]; batang?: [string, string]; n?: number }> = ({ k, x, y, s, c = HIJAU, batang = ['#7a5a41', '#5b412e'], n }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M-17 0Q-10-60-16-110L-60-150L-52-158L-8-128L-4-170H8L12-124L58-160L66-150L20-104Q16-50 22 0Z" fill={batang[0]} /><path d="M4 0L2-110L12-124L58-160L66-150L20-104Q16-50 22 0Z" fill={batang[1]} />
-    <Tajuk k={k} x={0} y={-235} w={160} h={112} c={c} n={n} />
+    <Tajuk k={k} x={0} y={-226} w={212} h={112} c={c} n={n} />
   </g>
 );
 
@@ -200,8 +202,8 @@ export const Rumpun: React.FC<{ k: string; n: number; x: P; y: P; h: P; c: strin
 
 export const Awan: React.FC<{ x: number; y: number; s: number; k: string }> = ({ x, y, s, k }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M-140 30Q0 46 150 30L120 0Q0-40-110 0Z" fill="#e4edf1" />{range(8).map((i) => <circle key={i} cx={-104 + i * 30} cy={12} r={24} fill="url(#bola)" />)}
-    {range(17).map((i) => { const u = i / 16, a = -140 + u * 290, puncak = Math.sin(u * 3.1) ** 0.8; return { a, b: 14 - rnd(`${k}b${i}`, 0, 62) * puncak, r: 17 + puncak * rnd(`${k}r${i}`, 10, 32) }; }).sort((p, q) => p.b - q.b).map((o, i) => <circle key={i} cx={o.a} cy={o.b} r={o.r} fill="url(#bola)" />)}
+    <ellipse cx={0} cy={6} rx={132} ry={27} fill="#eef3f5" /><ellipse cx={0} cy={27} rx={165} ry={7} fill="#eef5f7" opacity={0.45} />
+    {range(11).map((i) => { const u = i / 10, puncak = Math.sin(0.25 + u * 2.7); return { a: -146 + u * 292 + rnd(`${k}a${i}`, -12, 12), b: 12 - puncak * rnd(`${k}b${i}`, 4, 74), r: 22 + puncak * rnd(`${k}r${i}`, 14, 36) }; }).sort((p, q) => p.b - q.b).map((o, i) => <circle key={i} cx={o.a} cy={o.b} r={o.r} fill="url(#bola)" />)}
   </g>
 );
 
