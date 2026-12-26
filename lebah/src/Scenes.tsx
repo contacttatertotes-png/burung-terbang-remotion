@@ -1,177 +1,192 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { Awan, Bee, BeeKecil, Hand, Head, Kelapa, KUNING, Kuas, Limb, Look, MERAH, range, Rimbun, rnd, Rumput, Subtitle, Warung } from './kit';
+import { A, Awan, B, HIJAU, JAUH, Kelapa, Kepala, Lebah, LebahJauh, Look, Pohon, range, rnd, Ruas, Rumpun, Subtitle, Tajuk, Telapak, Warung } from './kit';
 
-const Frame: React.FC<{ id: string; en: string; children: React.ReactNode }> = ({ id, en, children }) => (
-  <AbsoluteFill style={{ background: '#5fb0c9', isolation: 'isolate' }}>
-    <svg viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-      <defs>
-        <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4c9fd0" /><stop offset=".6" stopColor="#a9d6e2" /><stop offset="1" stopColor="#f6ecc8" /></linearGradient>
-        <linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7cc0c9" /><stop offset=".35" stopColor="#3f97a8" /><stop offset="1" stopColor="#22677f" /></linearGradient>
-        <linearGradient id="tanah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a5c95b" /><stop offset="1" stopColor="#5e9a3a" /></linearGradient>
-        <radialGradient id="bay"><stop offset="0" stopColor="#21421a" stopOpacity=".6" /><stop offset="1" stopColor="#21421a" stopOpacity="0" /></radialGradient>
-        <radialGradient id="vin" cy=".45" r=".78"><stop offset=".6" stopColor="#14202a" stopOpacity="0" /><stop offset="1" stopColor="#14202a" stopOpacity=".42" /></radialGradient>
-      </defs>
-      {children}
-      <rect width={1080} height={1920} fill="url(#vin)" />
-    </svg>
-    <Kuas />
-    <Subtitle id={id} en={en} />
+/** 'gambar' dan 'teks' dipisah supaya filter cat (cat.py) tidak kena subtitle */
+export type Lapis = { lapis: 'semua' | 'gambar' | 'teks' };
+
+const Frame: React.FC<Lapis & { id: string; en: string; children: React.ReactNode }> = ({ lapis, id, en, children }) => (
+  <AbsoluteFill>
+    {lapis !== 'teks' && (
+      <svg viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+        <defs>
+          <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5fa6da" /><stop offset=".55" stopColor="#a3d0e6" /><stop offset="1" stopColor="#eaf2e2" /></linearGradient>
+          <linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7cc3e3" /><stop offset=".22" stopColor="#4b9fd0" /><stop offset="1" stopColor="#2a71ab" /></linearGradient>
+          <linearGradient id="tanah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b4d768" /><stop offset=".45" stopColor="#84bb48" /><stop offset="1" stopColor="#5b9a38" /></linearGradient>
+          <radialGradient id="bay"><stop offset="0" stopColor="#1c3a14" stopOpacity=".7" /><stop offset=".6" stopColor="#1c3a14" stopOpacity=".38" /><stop offset="1" stopColor="#1c3a14" stopOpacity="0" /></radialGradient>
+          <radialGradient id="bola" cx=".38" cy=".3" r=".75"><stop offset="0" stopColor="#ffffff" /><stop offset=".6" stopColor="#f6f8f8" /><stop offset="1" stopColor="#c3d3dd" /></radialGradient>
+          <radialGradient id="debu"><stop offset="0" stopColor="#d9bd8a" stopOpacity=".8" /><stop offset="1" stopColor="#d9bd8a" stopOpacity="0" /></radialGradient>
+          <radialGradient id="vin" cy=".45" r=".8"><stop offset=".62" stopColor="#10202c" stopOpacity="0" /><stop offset="1" stopColor="#10202c" stopOpacity=".3" /></radialGradient>
+        </defs>
+        {children}
+        <rect width={1080} height={1920} fill="url(#vin)" />
+      </svg>
+    )}
+    {lapis !== 'gambar' && <Subtitle id={id} en={en} />}
   </AbsoluteFill>
 );
 
-/** Langit sampai barisan pohon jauh. h = garis cakrawala. */
-const Jauh: React.FC<{ h: number }> = ({ h }) => (
+/** Langit, gunung, dan barisan pohon pucat. h = garis cakrawala */
+const Jauh: React.FC<{ h: number; k: string }> = ({ h, k }) => (
   <g>
     <rect width={1080} height={h + 40} fill="url(#langit)" />
-    <path d={`M-40 ${h}L250 ${h - 235}Q290 ${h - 262} 332 ${h - 236}L720 ${h}Z`} fill="#8fb4c4" />
-    <path d={`M300 ${h - 252}Q316 ${h - 250} 332 ${h - 236}L720 ${h}H400Q370 ${h - 120} 300 ${h - 252}Z`} fill="#789fb2" />
-    <path d={`M560 ${h}L860 ${h - 140}L1140 ${h}Z`} fill="#a7c6cd" />
-    {range(17).map((i) => { const r = rnd(`j${i}`, 38, 62); return <g key={i}><circle cx={i * 70 - 20} cy={h - 14} r={r} fill="#7fae8d" /><circle cx={i * 70 - 28} cy={h - 26} r={r * 0.72} fill="#99c49b" /></g>; })}
-  </g>
-);
-
-const Ombak: React.FC<{ y: [number, number]; n: number; k: string }> = ({ y, n, k }) => (
-  <g strokeLinecap="round" fill="none">
-    {range(n).map((i) => { const u = i / n, b = y[0] + (y[1] - y[0]) * u ** 1.3, a = rnd(`${k}${i}`, -60, 1040), L = rnd(`${k}l${i}`, 40, 130) * (0.6 + u); return <path key={i} d={`M${a} ${b}q${L / 2} ${-5 - u * 5} ${L} 0`} stroke={i % 3 ? '#a9dbe0' : '#1f6076'} strokeWidth={3 + u * 4} opacity={0.6} />; })}
-  </g>
-);
-
-const Orang: React.FC<{ l: Look; x: number; y: number; s: number; baju: [string, string]; celana: [string, string]; flip?: boolean; pose: 'angkat' | 'joran'; id: string }> = ({ l, x, y, s, baju, celana, flip, pose, id }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <ellipse cx={0} cy={4} rx={130} ry={24} fill="url(#bay)" />
-    <g transform={flip ? 'scale(-1 1)' : undefined}>
-      {/* kaki: celana pendek, sandal */}
-      <Limb d="M-34-250C-44-170-46-90-46-18" w={34} c={l.skin} dark={l.skinD} />
-      <Limb d="M34-250C52-180 60-90 62-18" w={34} c={l.skin} dark={l.skinD} />
-      <path d="M-74-10Q-70-24-46-22Q-26-22-26-4Q-26 6-50 6Q-76 6-74-10ZM40-10Q42-24 64-22Q90-20 92-8Q90 6 64 6Q38 6 40-10Z" fill={l.skin} />
-      <path d="M-78 4H-24M38 4H94" stroke="#3b2c28" strokeWidth={9} strokeLinecap="round" /><path d="M-66-4L-50-18L-36-4M50-4L66-18L80-4" stroke="#c23f36" strokeWidth={5} fill="none" />
-      <path d="M-66-292H62L82-130Q56-120 26-128L2-232L-18-126Q-48-118-76-128Z" fill={celana[0]} />
-      <path d="M14-292H62L82-130Q56-120 26-128L10-200Z" fill={celana[1]} />
-      {/* badan */}
-      <Limb d="M0-478V-440" w={42} c={l.skinD} dark={l.skinD} />
-      {pose === 'joran' && <><Limb d="M66-428C112-392 122-352 84-324" w={40} c={baju[0]} dark={baju[1]} /><Limb d="M108-356C98-318 60-306 24-316" w={28} c={l.skin} dark={l.skinD} /></>}
-      <path d="M-34-466Q0-446 34-466Q78-458 84-420L70-276Q0-262-70-276L-84-420Q-78-458-34-466Z" fill={baju[0]} />
-      <path d="M22-460L34-466Q78-458 84-420L70-276Q50-270 20-268Q44-360 22-460Z" fill={baju[1]} />
-      <path d="M-34-466Q0-436 34-466" stroke={baju[1]} strokeWidth={8} fill="none" />
-      <path d="M-52-300Q-30-310-20-330M-60-390Q-44-380-36-360" stroke={baju[1]} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.8} />
-      {pose === 'angkat' ? (
-        <>
-          <Limb d="M-74-506C-92-545-98-575-100-612" w={27} c={l.skin} dark={l.skinD} /><Limb d="M-68-430C-108-446-106-480-88-512" w={42} c={baju[0]} dark={baju[1]} />
-          <Limb d="M100-500C116-540 118-570 118-604" w={27} c={l.skin} dark={l.skinD} /><Limb d="M66-432C112-446 116-476 104-506" w={40} c={baju[1]} dark={baju[1]} />
-          <Hand x={-101} y={-626} r={-12} c={l.skin} d={l.skinD} /><Hand x={119} y={-618} r={12} c={l.skin} d={l.skinD} flip />
-        </>
-      ) : (
-        <>
-          <path d="M10-300L-214-640" stroke="#7a5a2c" strokeWidth={9} strokeLinecap="round" /><path d="M10-300L-44-382" stroke="#4a3216" strokeWidth={13} strokeLinecap="round" />
-          <path d="M-214-640C-250-420-262-180-236 90" stroke="#f4f6ee" strokeWidth={2.5} fill="none" />
-          <Limb d="M-66-428C-108-396-112-360-82-332" w={42} c={baju[0]} dark={baju[1]} /><Limb d="M-98-362C-88-326-44-308-6-314" w={28} c={l.skin} dark={l.skinD} />
-          <ellipse cx={4} cy={-312} rx={20} ry={17} fill={l.skin} /><path d="M-8-318q10-6 24-2M-8-309q10-6 24-2" stroke={l.skinD} strokeWidth={3} fill="none" />
-        </>
-      )}
-      <g transform="translate(0 -532) rotate(-4) scale(.87)"><Head id={id} l={l} mouth="teriak" look={[-0.75, 0.85]} jambul={pose === 'angkat'} /></g>
+    <g transform={`translate(0 ${-0.5 * h}) scale(1 1.5)`}>
+    <path d={`M-60 ${h}L236 ${h - 262}L262 ${h - 276}L300 ${h - 262}L330 ${h - 272}L720 ${h}Z`} fill="#a9c3d0" />
+    <path d={`M262 ${h - 276}L300 ${h - 262}L330 ${h - 272}L720 ${h}H470L392 ${h - 96}L352 ${h - 118}L330 ${h - 190}L292 ${h - 214}Z`} fill="#8eadbf" />
+    <path d={`M236 ${h - 262}L262 ${h - 276}L292 ${h - 214}L250 ${h - 150}L228 ${h - 196}L150 ${h - 120}Z`} fill="#bfd3da" />
+    <path d={`M600 ${h}L850 ${h - 128}L920 ${h - 104}L1140 ${h}Z`} fill="#b7ced6" />
     </g>
+    <rect y={h - 70} width={1080} height={78} fill="#a9cfae" />
+    {range(9).map((i) => <Pohon key={i} k={`${k}${i}`} x={i * 134 + rnd(`${k}x${i}`, -22, 22)} y={h + 4} s={rnd(`${k}s${i}`, 0.5, 0.64)} c={JAUH} batang={['#a3a294', '#93948a']} n={70} />)}
   </g>
 );
 
-/** Sarang lebah madu setengah lingkaran, retak, masih nempel di patahan dahan */
+/** Kilau air: garis lensa tipis terang dan gelap */
+const Kilau: React.FC<{ y: [number, number]; n: number; k: string }> = ({ y, n, k }) => (
+  <g>{range(n).map((i) => { const u = i / n, b = y[0] + (y[1] - y[0]) * u ** 1.25, a = rnd(`${k}${i}`, -60, 1080), L = rnd(`${k}l${i}`, 40, 150) * (0.6 + u), t = 1.6 + u * 4; return <ellipse key={i} cx={a} cy={b} rx={L / 2} ry={t} fill={i % 3 ? '#d9eff5' : '#1d5c94'} opacity={i % 3 ? 0.6 : 0.5} />; })}</g>
+);
+
+/** Orang berdiri menghadap depan. Kaki di y=0, puncak kepala sekitar y=-765. */
+const Orang: React.FC<{ l: Look; x: number; y: number; s: number; baju: [string, string, string, string]; celana: [string, string, string]; sepatu: string; kemeja?: boolean; caping?: boolean; joran?: boolean; mata: [number, number] }> = ({ l, x, y, s, baju: [b, bl, bd, bo], celana: [c, cd, co], sepatu, kemeja, caping, joran, mata }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <ellipse cx={10} cy={4} rx={165} ry={30} fill="url(#bay)" />
+    {[-1, 1].map((k) => <g key={k} transform={`translate(${k * 70} 0)`}><path d="M-26 0V-16Q-24-36 0-36T26-16V0Z" fill={sepatu} /><path d="M-28-8H28V4Q28 7 24 7H-24Q-28 7-28 4Z" fill="#efe9dc" /></g>)}
+    {/* celana panjang */}
+    {[-1, 1].map((k) => <g key={k}><path d={k < 0 ? 'M-74-396H6L-44-22H-98Z' : 'M-6-396H74L98-22H44Z'} fill={c} /><path d={k < 0 ? 'M-24-396H6L-44-22H-66Z' : 'M46-396H74L98-22H76Z'} fill={cd} /><path d={k < 0 ? 'M-74-396L-98-22H-44L-2-340' : 'M74-396L98-22H44L2-340'} fill="none" stroke={co} strokeWidth={1.8} opacity={0.75} /><path d={k < 0 ? 'M-97-34H-45' : 'M97-34H45'} stroke={co} strokeWidth={2.4} opacity={0.6} /></g>)}
+    {/* leher */}
+    <path d="M-24-672V-616Q0-590 24-616V-672Z" fill={l.skinD} />
+    {/* badan */}
+    <path d="M-34-634Q0-606 34-634Q74-628 82-600L74-470L76-384Q74-370 60-368Q0-362-60-368Q-74-370-76-384L-74-470L-82-600Q-74-628-34-634Z" fill={b} />
+    <path d="M26-628L34-634Q74-628 82-600L74-470L76-384Q74-370 60-368Q40-366 26-365Q46-440 34-520Q28-580 26-628Z" fill={bd} />
+    <path d="M-58-560Q-64-470-54-400L-46-400Q-54-480-48-560Z" fill={bl} opacity={0.8} /><path d="M-34-480Q-10-462 14-478M-30-430Q-6-416 20-428" stroke={bd} strokeWidth={2.6} fill="none" opacity={0.7} strokeLinecap="round" />
+    <path d="M-34-634Q0-606 34-634Q74-628 82-600L74-470L76-384Q74-370 60-368Q0-362-60-368Q-74-370-76-384L-74-470L-82-600Q-74-628-34-634Z" fill="none" stroke={bo} strokeWidth={1.8} opacity={0.75} />
+    {kemeja ? (
+      <>
+        <path d="M0-608V-366" stroke={bo} strokeWidth={3} opacity={0.8} />{range(5).map((i) => <circle key={i} cx={5} cy={-582 + i * 46} r={3.8} fill="#f4ecd8" />)}
+        <path d="M-32-640L-4-606L-26-582L-46-626Z" fill={bl} stroke={bo} strokeWidth={1.5} /><path d="M32-640L4-606L26-582L46-626Z" fill={b} stroke={bo} strokeWidth={1.5} /><path d="M-56-552H-22V-514L-39-506L-56-514Z" fill={b} stroke={bo} strokeWidth={1.8} />
+      </>
+    ) : <path d="M-36-636Q0-600 36-636L30-642Q0-614-30-642Z" fill={bd} stroke={bo} strokeWidth={1.4} />}
+    <g transform="translate(0 -712) scale(.74) rotate(-3)"><Kepala l={l} mulut="teriak" mata={mata} caping={caping} /></g>
+    {/* lengan kiri layar: naik */}
+    <Ruas a={[-150, -548]} b={[-172, -640]} r={[19, 14]} c={l.skin} d={l.skinD} o={l.tepi} /><Ruas a={[-118, -566]} b={[-150, -548]} r={[22, 19]} c={l.skin} d={l.skinD} o={l.tepi} sisi={1} />
+    <Telapak x={-174} y={-648} r={-8} l={l} />
+    <Ruas a={[-76, -594]} b={[-126, -564]} r={[36, 31]} c={b} d={bd} o={bo} sisi={-1} datar />
+    {joran ? (
+      <>
+        <path d="M92-452L170-900" stroke="#6b4a22" strokeWidth={7} strokeLinecap="round" /><path d="M78-372L108-545" stroke="#3a2412" strokeWidth={12} strokeLinecap="round" /><path d="M170-900Q214-600 176-300T150 60" stroke="#f4f6ee" strokeWidth={2} fill="none" opacity={0.9} />
+        <Ruas a={[104, -530]} b={[128, -484]} r={[24, 20]} c={l.skin} d={l.skinD} o={l.tepi} sisi={-1} /><Ruas a={[128, -484]} b={[104, -432]} r={[19, 15]} c={l.skin} d={l.skinD} o={l.tepi} sisi={-1} />
+        <g transform="translate(92 -424) rotate(18)" fill={l.skinL} stroke={l.tepi} strokeWidth={1.5}><path d="M-22-14Q-24-24-10-25H12Q22-24 21-12V12Q20 22 8 22H-12Q-23 21-22 10Z" /><path d="M-22-9H8M-22 1H8M-22 11H8" fill="none" /></g>
+        <Ruas a={[74, -592]} b={[102, -532]} r={[36, 31]} c={b} d={bd} o={bo} sisi={-1} datar />
+      </>
+    ) : (
+      <>
+        <Ruas a={[150, -548]} b={[172, -640]} r={[19, 14]} c={l.skin} d={l.skinD} o={l.tepi} /><Ruas a={[118, -566]} b={[150, -548]} r={[22, 19]} c={l.skin} d={l.skinD} o={l.tepi} />
+        <Telapak x={174} y={-648} r={8} l={l} flip /><Ruas a={[76, -594]} b={[126, -564]} r={[36, 31]} c={b} d={bd} o={bo} datar />
+      </>
+    )}
+  </g>
+);
+const ORANYE: [string, string, string, string] = ['#e07b2c', '#eb9a50', '#b85a1d', '#7a3710'];
+const TOSCA: [string, string, string, string] = ['#2f9188', '#52aba0', '#216b66', '#123f3e'];
+
+/** Sarang lebah: sisir lilin setengah lingkaran, masih nempel di dahan patah */
 const Sarang: React.FC = () => {
-  const bentuk = 'M-150-96C-60-112 70-112 152-94C176-20 120 78 20 92C-80 100-176 20-150-96Z';
+  const p = 'M-150-92C-96-104-40-98 6-102C62-106 112-98 150-90C168-34 132 44 66 78C34 96-14 98-48 84C-124 56-168-20-150-92Z';
   return (
     <g>
-      <ellipse cx={0} cy={92} rx={210} ry={34} fill="url(#bay)" />
-      <g transform="rotate(-11)">
-        <clipPath id="srg"><path d={bentuk} /></clipPath>
-        <path d={bentuk} fill="#7a4715" transform="translate(12 10)" />
+      <ellipse cx={6} cy={88} rx={220} ry={32} fill="url(#bay)" />
+      <g transform="rotate(-9)">
+        <clipPath id="srg"><path d={p} /></clipPath>
+        <path d={p} fill="#5d3710" transform="translate(13 7)" />
         <g clipPath="url(#srg)">
-          <rect x={-190} y={-130} width={380} height={250} fill="#e0a13a" />
-          {range(9).flatMap((r) => range(12).map((c) => { const x = -178 + c * 33 + (r % 2) * 16.5, y = -104 + r * 28; return <path key={`${r}-${c}`} d={`M${x} ${y - 16}l14 8v16l-14 8l-14-8v-16Z`} fill={['#b8701d', '#9c5a14', '#c98426', '#f3c45c'][Math.floor(rnd(`h${r}${c}`, 0, 3.6))]} />; }))}
-          <path d="M60-130C130-60 90 60-20 120H200V-130Z" fill="#5f330c" opacity={0.38} />
+          <rect x={-190} y={-130} width={380} height={250} fill="#c98a34" />
+          {range(16).flatMap((r) => range(22).map((c) => { const x = -180 + c * 17.4 + (r % 2) * 8.7, y = -108 + r * 15, v = rnd(`h${r}${c}`, 0, 1), t = y + 100 < 46 + Math.sin(x / 30) * 14; return <path key={`${r}-${c}`} d={`M${x} ${y - 8.5}l7.4 4.200v8.500l-7.400 4.200l-7.400-4.200v-8.500Z`} fill={t ? ['#e9c37a', '#dfb365', '#f0d194'][Math.floor(v * 3)] : v < 0.5 ? '#6d3e10' : v < 0.8 ? '#8a5317' : '#d99a3a'} />; }))}
+          <path d="M44-130C112-50 92 40-10 110H200V-130Z" fill="#3d1f06" opacity={0.36} /><path d="M-140-80Q-156-10-100 40" stroke="#fbe3ad" strokeWidth={9} fill="none" opacity={0.4} strokeLinecap="round" />
         </g>
-        <path d="M-20-108L4-66L-22-34L14 6L-2 38" stroke="#4a260a" strokeWidth={8} fill="none" strokeLinejoin="round" />
-        <path d="M-108 34C-108 66-104 82-98 92C-90 80-90 66-90 46M-40 84C-42 108-36 118-30 122C-24 112-24 100-24 86" fill="#f6b52e" />
-        <path d="M-236-104C-140-132 60-134 250-100L276-116L262-90L280-74L246-72C80-100-120-100-226-74L-250-88Z" fill="#7a5636" /><path d="M-226-74C-120-100 80-100 246-72L252-86C80-116-120-112-240-90Z" fill="#573a22" />
-        <Rimbun k="dhn" x={-206} y={-122} w={62} h={42} n={8} daun={12} c={['#2f6a35', '#4f8f3b', '#86b84c']} />
+        <path d={p} fill="none" stroke="#3d2208" strokeWidth={2.2} />
+        <path d="M-6-104L12-70L-8-44L18-10L6 22L16 40" stroke="#371c06" strokeWidth={5} fill="none" strokeLinejoin="round" />
+        <path d="M-96 42C-96 66-92 74-88 84C-82 74-82 62-83 52M-34 84C-36 104-30 112-26 118C-20 108-21 98-22 88" fill="#e8a02a" stroke="#94590f" strokeWidth={1.2} />
+        <path d="M-232-104C-150-128 60-130 246-98L272-114L260-90L280-76L246-72C90-98-110-100-222-72L-250-86Z" fill="#8a6848" /><path d="M-222-72C-110-100 90-98 246-72L251-85C90-114-120-112-236-88Z" fill="#5e432c" />
+        {range(9).map((i) => <path key={i} d={`M${-190 + i * 48} ${-103 - Math.sin(i / 2.6) * 8}q18-4 32-1`} stroke="#4c3522" strokeWidth={2} fill="none" />)}
+        {/* lebah nempel di sisir */}
+        {range(7).map((i) => <LebahJauh key={i} x={rnd(`na${i}`, -118, 104)} y={rnd(`nb${i}`, -70, 56)} s={1.05} r={rnd(`nc${i}`, 0, 360)} />)}
+        <Tajuk k="dhn" x={-196} y={-116} w={56} h={38} c={HIJAU} n={50} />
       </g>
     </g>
   );
 };
 
-export const Hook: React.FC = () => (
-  <Frame id="Sarang lebah *jatuh*" en="A beehive just *fell*">
-    <Jauh h={700} />
-    <Awan x={300} y={330} s={1} /><Awan x={900} y={410} s={0.72} />
-    {/* sawah */}
-    <path d="M0 694H1080V900H0Z" fill="#b9cf62" />
-    {range(6).map((i) => <path key={i} d={`M0 ${712 + i * 26}Q540 ${700 + i * 30} 1080 ${714 + i * 25}`} stroke={i % 2 ? '#8db04a' : '#d8e08a'} strokeWidth={7 + i} fill="none" />)}
-    <Kelapa k="k1" x={420} y={790} s={0.72} pucat /><Kelapa k="k3" x={18} y={860} s={1.2} /><Kelapa k="k4" x={700} y={775} s={0.58} pucat />
-    <path d="M0 850C300 826 760 822 1080 846V1200H0Z" fill="url(#tanah)" />
-    <Rimbun k="smk" x={985} y={800} w={150} h={110} c={['#2f6a35', '#4b8a3d', '#7fb04a']} />
-    <Warung x={620} y={905} s={0.62} />
-    <path d="M590 906C520 960 640 1010 560 1120L720 1120C730 1010 640 970 690 906Z" fill="#d6b578" opacity={0.9} />
-    <Rumput k="r1" n={60} x={[0, 1080]} y={[880, 1130]} h={[14, 34]} c={['#4f8a34', '#c3d873', '#6fa442']} />
-    {/* kolam */}
-    <path d="M0 1168C160 1138 330 1186 540 1164S900 1140 1080 1172V1920H0Z" fill="#6b4a2a" />
-    <path d="M0 1192C160 1162 330 1210 540 1188S900 1164 1080 1196V1920H0Z" fill="url(#air)" />
-    <Ombak k="om" n={34} y={[1225, 1880]} />
-    <Rumput k="r2" n={26} x={[-10, 190]} y={[1190, 1240]} h={[70, 170]} c={['#3c7a34', '#8fb84d', '#2d6230']} />
-    <Rumput k="r3" n={22} x={[930, 1090]} y={[1190, 1240]} h={[60, 150]} c={['#3c7a34', '#8fb84d', '#2d6230']} />
-    {/* orang */}
-    <Orang id="a" l={KUNING} x={222} y={1130} s={0.98} baju={['#f2b92d', '#cf8f1c']} celana={['#5b6f86', '#435468']} pose="angkat" flip />
-    <Orang id="b" l={MERAH} x={862} y={1130} s={0.98} baju={['#cf3f38', '#9e2b2a']} celana={['#6a5a48', '#4e4134']} pose="joran" />
-    {/* sarang jatuh: garis gerak, debu, lebah berhamburan */}
-    <g stroke="#fff6d8" strokeWidth={8} strokeLinecap="round" opacity={0.8}><path d="M470 640V850M548 560V830M624 660V860" /></g>
-    <g fill="#ecd6a4">{range(16).map((i) => { const a = (i / 15) * Math.PI; return <circle key={i} cx={562 - Math.cos(a) * rnd(`db${i}`, 165, 240)} cy={1130 - Math.sin(a) * rnd(`dc${i}`, 5, 60)} r={rnd(`dr${i}`, 14, 34)} opacity={0.62} />; })}</g>
-    <g transform="translate(556 1036)"><Sarang /></g>
-    {range(24).map((i) => { const x = rnd(`la${i}`, 350, 740), y = rnd(`lr${i}`, 440, 940); return x > 480 && x < 725 && y > 650 && y < 800 ? null : <BeeKecil key={i} x={x} y={y} s={rnd(`ls${i}`, 0.75, 1.25)} r={rnd(`lt${i}`, -40, 40)} />; })}
-    <Bee k="b1" x={420} y={850} s={0.95} r={14} /><Bee k="b2" x={690} y={862} s={0.9} r={-12} flip /><Bee k="b3" x={548} y={590} s={0.9} r={18} />
+const Kolam: React.FC<{ y: number; k: string }> = ({ y, k }) => (
+  <g>
+    <path d={`M0 ${y - 16}C160 ${y - 40} 330 ${y + 4} 540 ${y - 14}S900 ${y - 38} 1080 ${y - 10}V1920H0Z`} fill="#6a5230" />
+    <path d={`M0 ${y}C160 ${y - 24} 330 ${y + 20} 540 ${y + 2}S900 ${y - 22} 1080 ${y + 6}V1920H0Z`} fill="url(#air)" />
+    <path d={`M0 ${y}C160 ${y - 24} 330 ${y + 20} 540 ${y + 2}S900 ${y - 22} 1080 ${y + 6}V${y + 26}C900 ${y} 700 ${y + 2} 540 ${y + 24}S160 ${y - 4} 0 ${y + 22}Z`} fill="#1f5b8c" opacity={0.35} />
+    <Kilau k={k} n={44} y={[y + 40, 1890]} />
+  </g>
+);
+const Alang: React.FC<{ k: string; x: [number, number]; y: number; h: [number, number]; n: number }> = ({ k, x, y, h, n }) => <Rumpun k={k} n={n} x={x} y={[y - 6, y + 14]} h={h} c={['#3f7a35', '#8fb552', '#2c5e30', '#a9c768', '#4f8c3b']} />;
+
+export const Hook: React.FC<Lapis> = ({ lapis }) => (
+  <Frame lapis={lapis} id="Sarang lebah *jatuh*" en="A beehive just *fell*">
+    <Jauh h={690} k="p" />
+    <Awan k="a" x={440} y={200} s={0.95} /><Awan k="b" x={830} y={372} s={0.72} />
+    <Kelapa k="k1" x={404} y={712} s={0.74} pucat /><Kelapa k="k4" x={716} y={706} s={0.62} pucat />
+    <path d="M0 690H1080V1200H0Z" fill="url(#tanah)" />
+    {/* petak sawah dan sorot cahaya di rumput */}
+    {range(5).map((i) => <path key={i} d={`M0 ${706 + i * 17}Q540 ${698 + i * 19} 1080 ${708 + i * 16}`} stroke={i % 2 ? '#8fb84c' : '#d2e58a'} strokeWidth={4 + i} fill="none" opacity={0.75} />)}
+    <path d="M300 800L0 1000V1200H130L420 800ZM640 800L760 1200H980L770 800Z" fill="#d3ec8a" opacity={0.22} />
+    <Pohon k="t1" x={985} y={852} s={1.05} /><Kelapa k="k3" x={22} y={880} s={1.25} />
+    <path d="M596 900C520 960 650 1010 560 1190H730C740 1010 640 970 690 900Z" fill="#c9a66c" opacity={0.85} />
+    <Warung x={622} y={905} s={0.66} />
+    <Rumpun k="r1" n={46} x={[0, 1080]} y={[930, 1160]} h={[14, 34]} c={['#4f8c38', '#b9d470', '#6fa844']} />
+    <Kolam y={1200} k="om" />
+    <Orang l={A} x={214} y={1146} s={0.85} baju={ORANYE} celana={['#51698a', '#3a4f6d', '#22324a']} sepatu="#3b2a22" mata={[0.35, 0.4]} />
+    <Orang l={B} x={884} y={1146} s={0.85} baju={TOSCA} celana={['#a08a68', '#7f6b4d', '#54452f']} sepatu="#2f3438" mata={[-0.35, 0.4]} kemeja caping joran />
+    <g>{range(13).map((i) => { const a = (i / 12) * Math.PI; return <circle key={i} cx={548 - Math.cos(a) * rnd(`db${i}`, 150, 215)} cy={1136 - Math.sin(a) * rnd(`dc${i}`, 0, 40)} r={rnd(`dr${i}`, 26, 52)} fill="url(#debu)" />; })}</g>
+    <g transform="translate(548 1052)"><Sarang /></g>
+    <g fill="#7a5a30">{range(22).map((i) => { const k = i % 2 ? 1 : -1; return <ellipse key={i} cx={548 + k * rnd(`kx${i}`, 130, 235)} cy={rnd(`ky${i}`, 1040, 1150)} rx={rnd(`kr${i}`, 2, 6)} ry={3} />; })}</g>
+    {range(30).map((i) => { const x = rnd(`la${i}`, 390, 720), y = rnd(`lr${i}`, 420, 940); return x > 480 && x < 745 && y > 650 && y < 850 ? null : <LebahJauh key={i} x={x} y={y} s={rnd(`ls${i}`, 0.8, 1.35)} r={rnd(`lt${i}`, -35, 35)} flip={x > 550} />; })}
+    <Lebah k="b1" x={452} y={846} s={0.86} r={12} /><Lebah k="b2" x={640} y={470} s={0.72} r={-14} flip /><Lebah k="b3" x={500} y={590} s={0.9} r={16} />
+    <Alang k="r2" n={8} x={[-10, 90]} y={1222} h={[80, 190]} /><Alang k="r3" n={7} x={[1010, 1090]} y={1222} h={[70, 160]} />
     {/* dahan tempat sarang tadi */}
-    <path d="M1090 120C900 130 760 190 610 196L604 176L622 170L608 156C760 150 900 70 1090 40Z" fill="#6b4a2e" /><path d="M1090 120C900 130 760 190 610 196L612 184C760 176 900 116 1090 96Z" fill="#4c321d" />
-    <path d="M604 156l22 14l-16 8l18 18" fill="#e3c08a" stroke="#e3c08a" strokeWidth={6} />
-    <Rimbun k="d1" x={930} y={20} w={290} h={150} c={['#2b5f34', '#43833a', '#7cb04a']} n={16} daun={70} />
-    <Rimbun k="d2" x={90} y={-20} w={230} h={120} c={['#2b5f34', '#43833a', '#7cb04a']} daun={50} />
+    <path d="M1090 104C900 120 760 176 612 186L604 170L622 164L608 150C760 142 900 66 1090 30Z" fill="#8a6848" /><path d="M1090 104C900 120 760 176 612 186L614 174C760 166 900 106 1090 84Z" fill="#5e432c" /><path d="M604 150l22 14l-16 8l14 14" fill="#e3c792" stroke="#e3c792" strokeWidth={5} />
+    <Tajuk k="d1" x={960} y={16} w={330} h={150} c={HIJAU} n={230} /><Tajuk k="d2" x={70} y={-30} w={230} h={120} c={HIJAU} />
   </Frame>
 );
 
-export const Nongol: React.FC = () => (
-  <Frame id="Lebahnya *masih* di situ" en="The bees are *still* there">
-    <Jauh h={560} />
-    <Awan x={230} y={190} s={1.15} /><Awan x={860} y={120} s={0.8} />
-    <Kelapa k="n1" x={450} y={650} s={0.8} pucat /><Kelapa k="n2" x={70} y={760} s={1.25} />
-    <path d="M0 575C300 556 760 556 1080 572V900H0Z" fill="url(#tanah)" />
-    <Rimbun k="nn" x={1010} y={520} w={170} h={150} c={['#2f6a35', '#4b8a3d', '#7fb04a']} />
-    <Warung x={792} y={752} s={1.0} tutup>
-      <rect x={-160} y={-200} width={190} height={120} fill="#54403a" />
-      <g transform="translate(-32 -128) scale(.72)">
-        <path d="M-70 110Q-74 66-30 62H30Q74 66 70 110Z" fill="#cf3f38" /><rect x={-17} y={46} width={34} height={28} fill={MERAH.skinD} />
-        <Head id="w" l={MERAH} mouth="senyum" look={[-0.9, 0.7]} />
+export const Nongol: React.FC<Lapis> = ({ lapis }) => (
+  <Frame lapis={lapis} id="Lebahnya *masih* di situ" en="The bees are *still* there">
+    <Jauh h={540} k="q" />
+    <Awan k="c" x={330} y={120} s={1.1} /><Awan k="d" x={800} y={110} s={0.85} />
+    <Kelapa k="n1" x={470} y={566} s={0.78} pucat />
+    <path d="M0 540H1080V920H0Z" fill="url(#tanah)" /><path d="M420 600L120 900H400L560 600Z" fill="#d3ec8a" opacity={0.25} />
+    <Kelapa k="n2" x={52} y={760} s={1.45} /><Pohon k="t2" x={1030} y={740} s={1.25} />
+    <Warung x={792} y={764} s={1.02} tutup>
+      <g transform="translate(-32 -118) scale(.68)">
+        <path d="M-92 120Q-92 66-34 60H34Q92 66 92 120Z" fill={TOSCA[0]} /><path d="M20 60H34Q92 66 92 120H20Z" fill={TOSCA[2]} /><rect x={-20} y={44} width={40} height={36} fill={B.skinD} />
+        <g transform="translate(0 -14)"><Kepala l={B} mulut="senyum" mata={[-0.8, 0.6]} caping /></g>
       </g>
     </Warung>
-    <Rumput k="nr" n={70} x={[0, 1080]} y={[785, 860]} h={[18, 46]} c={['#4f8a34', '#c3d873', '#6fa442']} />
-    <path d="M0 846C200 820 380 866 560 850S900 826 1080 856V1920H0Z" fill="#6b4a2a" />
-    <path d="M0 872C200 846 380 892 560 876S900 852 1080 882V1920H0Z" fill="url(#air)" />
-    <Ombak k="no" n={40} y={[920, 1880]} />
-    <Rumput k="ns" n={30} x={[-20, 170]} y={[890, 960]} h={[100, 230]} c={['#3c7a34', '#8fb84d', '#2d6230']} />
-    <Rumput k="nt" n={18} x={[960, 1100]} y={[880, 930]} h={[70, 150]} c={['#3c7a34', '#8fb84d', '#2d6230']} />
-    {/* riak dan bayangan kepala di air */}
-    <g fill="none" stroke="#d9f2f2">{[[400, 74, 5, 0.45], [300, 54, 7, 0.65], [212, 36, 9, 0.9]].map(([a, b, w, o], i) => <ellipse key={i} cx={540} cy={1232} rx={a} ry={b} strokeWidth={w} opacity={o} />)}</g>
-    <ellipse cx={540} cy={1250} rx={190} ry={34} fill="#17495a" opacity={0.6} />
-    <clipPath id="atasair"><path d="M0 0H1080V1228Q900 1228 700 1232Q540 1262 380 1232Q200 1228 0 1228Z" /></clipPath>
-    <g clipPath="url(#atasair)">
-      <rect x={478} y={1170} width={124} height={120} fill={KUNING.skinD} /><rect x={478} y={1170} width={70} height={120} fill={KUNING.skin} />
-      <path d="M340 1290Q350 1216 470 1206Q540 1238 610 1206Q730 1216 740 1290Z" fill="#dba427" /><path d="M600 1210L610 1206Q730 1216 740 1290H610Z" fill="#b67d18" />
-      <g transform="translate(540 1042) rotate(-3) scale(2.35)">
-        <Head id="n" l={KUNING} mouth="ngap" look={[-0.35, -1]} wet />
-        {/* eceng gondok nyangkut di kepala */}
-        <g transform="translate(22 -86) rotate(12)"><path d="M0 4C-26 0-34-14-24-24C-10-30 6-14 6 2Z" fill="#8cc152" /><path d="M4 4C6-20 24-30 36-22C40-8 22 6 8 6Z" fill="#6aa53c" /><path d="M0 2L-20-18M8 3L30-16" stroke="#dff0a0" strokeWidth={2} /></g>
-        <g fill="#d5f1f5" stroke="#6fb0c0" strokeWidth={1}>{[[-36, 10, 1], [38, 24, 1.1], [-30, 46, 0.9], [30, -30, 0.8], [-6, -34, 0.8]].map(([a, b, s], i) => <path key={i} transform={`translate(${a} ${b}) scale(${s})`} d="M0-8C5-1 5 6 0 6S-5-1 0-8Z" />)}</g>
+    <Rumpun k="nr" n={40} x={[0, 1080]} y={[790, 868]} h={[20, 48]} c={['#4f8c38', '#b9d470', '#6fa844']} />
+    <Kolam y={890} k="no" />
+    <Alang k="ns" n={12} x={[-20, 130]} y={930} h={[120, 270]} /><Alang k="nt" n={7} x={[1000, 1100]} y={920} h={[80, 190]} />
+    <g fill="none" stroke="#e3f3f7">{[[420, 78, 3, 0.4], [330, 58, 4, 0.6], [246, 40, 6, 0.9]].map(([a, b, w, o], i) => <ellipse key={i} cx={540} cy={1236} rx={a} ry={b} strokeWidth={w} opacity={o} />)}</g>
+    <ellipse cx={540} cy={1244} rx={226} ry={34} fill="#184c78" opacity={0.6} />
+    <clipPath id="atas"><path d="M0 0H1080V1230Q900 1230 770 1232Q540 1276 310 1232Q200 1230 0 1230Z" /></clipPath>
+    <g clipPath="url(#atas)">
+      <path d="M494 1130V1240Q540 1262 586 1240V1130Z" fill={A.skinD} />
+      <path d="M322 1300Q324 1222 420 1204L492 1190Q540 1226 588 1190L660 1204Q756 1222 758 1300Z" fill={ORANYE[0]} /><path d="M588 1190L660 1204Q756 1222 758 1300H610Q616 1240 584 1200Z" fill={ORANYE[2]} /><path d="M322 1300Q324 1222 420 1204L492 1190Q540 1226 588 1190L660 1204Q756 1222 758 1300" fill="none" stroke={ORANYE[3]} strokeWidth={3} />
+      <path d="M414 1206Q436 1230 432 1270M664 1206Q646 1230 650 1270" stroke={ORANYE[3]} strokeWidth={3} fill="none" opacity={0.7} /><path d="M488 1190Q540 1238 592 1190L584 1180Q540 1216 496 1180Z" fill={ORANYE[2]} stroke={ORANYE[3]} strokeWidth={2} />
+      <g transform="translate(540 1006) rotate(-3) scale(2.15)">
+        <Kepala l={A} mulut="ngap" mata={[-0.4, -0.75]} basah />
+        <g transform="translate(14 -90) rotate(10)" stroke="#2c5e30" strokeWidth={1}><path d="M0 6C-30 6-44-6-38-18C-22-26-2-16 4 2Z" fill="#7fb34a" /><path d="M4 6C10-16 28-24 40-14C40 0 22 10 8 8Z" fill="#5b9440" /><path d="M0 4L-32-14M8 4L34-10" stroke="#c6e08a" strokeWidth={1.4} /></g>
+        <g fill="#d8eef4" fillOpacity={0.9} stroke="#7fb0c4" strokeWidth={0.8}>{[[-38, 6, 0.9], [36, 34, 1], [-26, 46, 0.8], [31, -34, 0.7], [-13, 82, 0.8], [-35, -28, 0.6]].map(([a, b, s], i) => <path key={i} transform={`translate(${a} ${b}) scale(${s})`} d="M0-9C4-2 5 6 0 6S-4-2 0-9Z" />)}</g>
       </g>
     </g>
-    <path d="M334 1234Q540 1282 746 1234" stroke="#eefafa" strokeWidth={9} fill="none" strokeLinecap="round" />
-    <g fill="#e4f6f7">{range(18).map((i) => { const k = i < 9 ? -1 : 1; return <circle key={i} cx={540 + k * rnd(`tx${i}`, 170, 300)} cy={rnd(`ty${i}`, 1040, 1215)} r={rnd(`tr${i}`, 4, 11)} />; })}</g>
-    {/* kawanan nunggu, semua madep ke kepala */}
-    {range(26).map((i) => { const x = rnd(`mx${i}`, 60, 1020), y = rnd(`my${i}`, 250, 690); return x > 560 && y > 360 ? null : <BeeKecil key={i} x={x} y={y} s={rnd(`ms${i}`, 0.9, 1.6)} r={rnd(`mr${i}`, -30, 30)} flip={x < 540} />; })}
-    <Bee k="B1" x={196} y={720} s={1.75} r={30} flip /><Bee k="B2" x={392} y={560} s={1.35} r={38} flip />
-    <Bee k="B3" x={566} y={748} s={1.35} r={-48} /><Bee k="B4" x={880} y={880} s={1.9} r={-24} /><Bee k="B5" x={170} y={1010} s={1.45} r={4} flip />
+    <path d="M298 1232Q540 1288 782 1232" stroke="#f3fafb" strokeWidth={6} fill="none" strokeLinecap="round" />
+    <g fill="#eaf6f9">{range(26).map((i) => { const k = i % 2 ? -1 : 1; return <ellipse key={i} cx={540 + k * rnd(`tx${i}`, 180, 330)} cy={rnd(`ty${i}`, 1060, 1225)} rx={rnd(`tr${i}`, 2.5, 7)} ry={rnd(`tr${i}`, 4, 10)} />; })}</g>
+    {range(34).map((i) => { const x = rnd(`mx${i}`, 40, 1040), y = rnd(`my${i}`, 230, 760); return x > 540 && y > 370 ? null : <LebahJauh key={i} x={x} y={y} s={rnd(`ms${i}`, 1, 1.8)} r={rnd(`mr${i}`, -25, 25)} flip={x < 540} />; })}
+    <Lebah k="B1" x={190} y={742} s={1.75} r={26} flip /><Lebah k="B2" x={410} y={606} s={1.35} r={34} flip />
+    <Lebah k="B4" x={900} y={930} s={1.85} r={-18} /><Lebah k="B5" x={176} y={1040} s={1.4} r={2} flip />
   </Frame>
 );

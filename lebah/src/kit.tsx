@@ -1,215 +1,236 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { continueRender, delayRender, random, staticFile, useCurrentFrame } from 'remotion';
 
 if (typeof document !== 'undefined') {
-  const h = delayRender('font Poppins');
-  new FontFace('PoppinsSub', `url(${staticFile('fonts/poppins-latin-800-normal.woff2')})`, { weight: '800' })
+  const h = delayRender('font Figtree');
+  new FontFace('Sub', `url(${staticFile('fonts/figtree-latin-900-normal.woff2')})`, { weight: '900' })
     .load()
     .then((x) => { (document.fonts as unknown as Set<FontFace>).add(x); continueRender(h); });
 }
 
 export const rnd = (s: string, a: number, b: number) => a + random(s) * (b - a);
 export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-
-/** Tekstur sapuan kuas di seluruh gambar. Polanya ganti tiap 2 frame, seperti lukisan tangan. */
-export const Kuas: React.FC = () => {
-  const seed = Math.floor(useCurrentFrame() / 2) + 3;
-  const lapis = (id: string, freq: string, s: number, scale: number, rot: number, op: number) => (
-    <svg viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, mixBlendMode: 'soft-light', opacity: op }}>
-      <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency={freq} numOctaves={3} seed={s} result="n" />
-        <feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves={2} seed={s + 40} result="w" />
-        <feDisplacementMap in="n" in2="w" scale={46} xChannelSelector="R" yChannelSelector="G" result="b" />
-        <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -.3" result="h" />
-        <feDiffuseLighting in="h" surfaceScale={scale} lightingColor="#fff" result="l"><feDistantLight azimuth={250} elevation={32} /></feDiffuseLighting>
-      </filter>
-      <rect x={-900} y={-500} width={2900} height={2900} filter={`url(#${id})`} transform={`rotate(${rot} 540 960)`} />
-    </svg>
-  );
-  return <>{lapis('kuasA', '.021 .17', seed, 3.2, -9, 0.4)}{lapis('kuasB', '.03 .24', seed + 90, 3, 24, 0.26)}</>;
-};
+const useKey = () => useId().replace(/:/g, '');
 
 /** Dua baris: Indonesia lalu Inggris. Kata kunci ditulis *begini* dan jadi kuning. */
 export const Subtitle: React.FC<{ id: string; en: string }> = ({ id, en }) => {
   const isi = (s: string) => s.split('*').map((p, i) => <tspan key={i} fill={i % 2 ? '#fad146' : '#fffdf6'}>{p}</tspan>);
-  const t = { x: 540, textAnchor: 'middle' as const, fontFamily: 'PoppinsSub', fontWeight: 800, stroke: '#2a1a10', strokeLinejoin: 'round' as const, paintOrder: 'stroke', xmlSpace: 'preserve' as const };
+  const t = { x: 540, textAnchor: 'middle' as const, fontFamily: 'Sub', fontWeight: 900, stroke: '#2a1a10', strokeLinejoin: 'round' as const, paintOrder: 'stroke', xmlSpace: 'preserve' as const };
   return (
-    <svg viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, filter: 'drop-shadow(0 4px 6px rgba(20,10,0,.55))' }}>
-      <text {...t} y={1390} fontSize={64} strokeWidth={13}>{isi(id)}</text>
-      <text {...t} y={1454} fontSize={41} strokeWidth={10}>{isi(en)}</text>
+    <svg viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, filter: 'drop-shadow(0 3px 7px rgba(20,10,0,.6))' }}>
+      <text {...t} y={1392} fontSize={72} strokeWidth={10}>{isi(id)}</text>
+      <text {...t} y={1455} fontSize={44} strokeWidth={8}>{isi(en)}</text>
     </svg>
   );
 };
 
-/** Anggota badan: garis tebal ujung bulat dengan satu sisi gelap */
-export const Limb: React.FC<{ d: string; w: number; c: string; dark: string; cap?: 'round' | 'butt' }> = ({ d, w, c, dark, cap = 'round' }) => (
-  <g fill="none" strokeLinecap={cap} strokeLinejoin="round">
-    <path d={d} stroke={dark} strokeWidth={w} />
-    <path d={d} stroke={c} strokeWidth={w * 0.62} transform={`translate(${-w * 0.17} ${-w * 0.05})`} />
-  </g>
-);
-
-export type Look = { skin: string; skinD: string; hair: string; hairD: string; brow?: number };
-export const KUNING: Look = { skin: '#c98d5f', skinD: '#a96d44', hair: '#2a1b16', hairD: '#1a100d' };
-export const MERAH: Look = { skin: '#a96b45', skinD: '#874f30', hair: '#1f1a1c', hairD: '#120e10' };
-
-/** Kepala tampak depan, lebar sekitar 100 unit. look = arah pupil. */
-export const Head: React.FC<{ l: Look; look?: [number, number]; mouth: 'teriak' | 'ngap' | 'senyum'; wet?: boolean; jambul?: boolean; id: string }> = ({ l, look = [0, 0], mouth, wet, jambul, id }) => (
-  <g>
-    <ellipse cx={-49} cy={6} rx={10} ry={17} fill={l.skin} /><ellipse cx={49} cy={6} rx={10} ry={17} fill={l.skinD} />
-    <path d="M-50 4q4-3 5 5" stroke={l.skinD} strokeWidth={2.5} fill="none" />
-    <clipPath id={`muka${id}`}><path d="M-47-22C-47-62-26-74 0-74S47-62 47-22L44 24C41 50 20 72 0 72S-41 50-44 24Z" /></clipPath>
-    <g clipPath={`url(#muka${id})`}>
-      <rect x={-60} y={-80} width={120} height={160} fill={l.skin} />
-      <path d="M12-80C24-40 14-8 22 14C28 40 20 60 6 80H70V-80Z" fill={l.skinD} opacity={0.62} />
-      <ellipse cx={-28} cy={26} rx={11} ry={7} fill="#d8674a" opacity={0.25} />
-    </g>
-    {/* rambut */}
-    {wet ? (
-      <>
-        <path d="M-51-8C-58-60-34-90 2-89C40-90 58-58 51-8C47-18 46-26 43-34L36-12L28-42L18-18L8-46L-2-14L-12-46L-22-20L-30-42L-37-10L-43-34C-46-26-47-18-51-8Z" fill={l.hair} />
-        <path d="M-30-66C-14-80 12-80 26-70M-20-56C-8-66 6-66 14-60" stroke="#5a4a44" strokeWidth={4} fill="none" strokeLinecap="round" />
-      </>
-    ) : (
-      <>
-        <path d={jambul ? 'M-50-12C-56-50-44-84-10-92C6-100 44-96 52-62C56-44 52-26 49-12C46-30 42-40 34-48C14-38-14-42-30-54C-40-44-45-30-50-12Z' : 'M-49-14C-54-60-34-88 0-88S54-60 49-14C46-34 42-46 32-52C10-58-12-58-32-52C-42-46-46-34-49-14Z'} fill={l.hair} />
-        <path d="M-32-68C-18-80 4-82 20-76" stroke="#5b4640" strokeWidth={5} fill="none" strokeLinecap="round" />
-      </>
-    )}
-    {/* mata */}
-    {[-20, 20].map((x) => (
-      <g key={x}>
-        <ellipse cx={x} cy={-5} rx={12.5} ry={mouth === 'senyum' ? 8 : 12} fill="#fffdf4" stroke="#33201a" strokeWidth={2} />
-        <circle cx={x + look[0] * 6} cy={-5 + look[1] * 6} r={5} fill="#24150f" />
-        <circle cx={x + look[0] * 6 - 1.6} cy={-7 + look[1] * 6} r={1.6} fill="#fff" />
-      </g>
-    ))}
-    {mouth === 'senyum'
-      ? <path d="M-34-22Q-22-30-9-24M34-24Q22-32 9-26" stroke={l.hairD} strokeWidth={5.5} fill="none" strokeLinecap="round" />
-      : <path d="M-35-22Q-24-35-9-31M35-22Q24-35 9-31" stroke={l.hairD} strokeWidth={5.5} fill="none" strokeLinecap="round" />}
-    <path d="M2-2C6 8 9 14 5 19Q0 22-6 18" stroke={l.skinD} strokeWidth={3.5} fill="none" strokeLinecap="round" />
-    {mouth === 'senyum' && <path d="M-16 38Q2 52 20 34" stroke="#4a1d16" strokeWidth={4.5} fill="none" strokeLinecap="round" />}
-    {mouth === 'teriak' && (<><path d="M-15 36Q0 27 15 36Q19 62 0 63Q-19 62-15 36Z" fill="#4a1512" /><path d="M-11 36Q0 31 11 36L10 40H-10Z" fill="#fff8ea" /><ellipse cx={0} cy={57} rx={8} ry={4.5} fill="#cf5a52" /></>)}
-    {mouth === 'ngap' && (<><ellipse cx={0} cy={45} rx={13} ry={15} fill="#4a1512" /><path d="M-9 36Q0 30 9 36L8 39H-8Z" fill="#fff8ea" /><ellipse cx={0} cy={54} rx={8} ry={5} fill="#cf5a52" /></>)}
-  </g>
-);
-
-export const Hand: React.FC<{ x: number; y: number; r: number; c: string; d: string; flip?: boolean }> = ({ x, y, r, c, d, flip }) => (
-  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -1 : 1} 1)`} strokeLinecap="round">
-    {[[-9, -30], [-2, -35], [6, -33], [13, -27]].map(([a, b], i) => <path key={i} d={`M${a * 0.8} -8L${a} ${b}`} stroke={i > 1 ? d : c} strokeWidth={7.5} />)}
-    <path d="M-10 2L-21-10" stroke={c} strokeWidth={8} />
-    <ellipse cx={1} cy={0} rx={13} ry={14} fill={c} />
-  </g>
-);
-
-/** Lebah madu tampak samping, menghadap kiri. Lebar sekitar 100 unit. */
-export const Bee: React.FC<{ x: number; y: number; s: number; r?: number; flip?: boolean; k: string }> = ({ x, y, s, r = 0, flip, k }) => {
-  const f = useCurrentFrame();
-  const kepak = f % 2 ? -14 : 8;
-  const bob = Math.sin(f / 4 + rnd(k, 0, 6)) * 7;
+type P = [number, number];
+/** Ruas badan boneka: dua lingkaran beda jari-jari yang disatukan, satu sisi gelap, garis tepi tipis */
+export const Ruas: React.FC<{ a: P; b: P; r: [number, number]; c: string; d: string; o: string; sisi?: 1 | -1; datar?: boolean }> = ({ a, b, r, c, d, o, sisi = 1, datar }) => {
+  const k = useKey();
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), t = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+  const p = datar
+    ? `M0 ${-r[0]}L${L} ${-r[1]}Q${L + 5} 0 ${L} ${r[1]}L0 ${r[0]}A${r[0]} ${r[0]} 0 0 1 0 ${-r[0]}Z`
+    : `M0 ${-r[0]}L${L} ${-r[1]}A${r[1]} ${r[1]} 0 0 1 ${L} ${r[1]}L0 ${r[0]}A${r[0]} ${r[0]} 0 0 1 0 ${-r[0]}Z`;
   return (
-    <g transform={`translate(${x} ${y + bob}) rotate(${r}) scale(${flip ? -s : s} ${s})`}>
-      <g stroke="#3a2415" strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M-18 16l-9 13l5 10M-6 19l-4 14l6 10M6 18l6 14l9 6" />
+    <g transform={`translate(${a[0]} ${a[1]}) rotate(${t})`}>
+      <clipPath id={k}><path d={p} /></clipPath>
+      <g clipPath={`url(#${k})`}>
+        <path d={p} fill={c} />
+        <path d={`M${-r[0] - 4} ${sisi * r[0] * 0.18}L${L + r[1] + 4} ${sisi * r[1] * 0.12}V${sisi * 90}H${-r[0] - 4}Z`} fill={d} opacity={0.75} />
       </g>
-      <path d="M52 9L66 14L51 17Z" fill="#2b1a10" />
-      <clipPath id={`ab${k}`}><path d="M0-14C20-24 50-16 56 12C46 26 16 26 0 16Z" /></clipPath>
-      <g clipPath={`url(#ab${k})`}>
-        <rect x={-4} y={-30} width={70} height={64} fill="#f0a92a" />
-        <path d="M-4 8C20 22 44 20 60 4V40H-4Z" fill="#b8691a" opacity={0.7} />
-        {[8, 23, 38].map((a) => <path key={a} d={`M${a}-28Q${a + 11} 0 ${a + 1} 34H${a + 8}Q${a + 19} 0 ${a + 8}-28Z`} fill="#35200f" />)}
-        <path d="M4-10Q26-20 46-7" stroke="#ffe08a" strokeWidth={4} fill="none" opacity={0.75} strokeLinecap="round" />
-      </g>
-      {/* dada berbulu */}
-      <circle cx={-9} cy={1} r={18} fill="#8a5a22" />
-      {range(26).map((i) => { const a = (i / 26) * Math.PI * 2, R = rnd(`${k}b${i}`, 19, 24); return <path key={i} d={`M${-9 + Math.cos(a) * 11} ${1 + Math.sin(a) * 11}L${-9 + Math.cos(a) * R} ${1 + Math.sin(a) * R}`} stroke={i > 1 && i < 12 ? '#75481a' : '#d99a3c'} strokeWidth={3.6} strokeLinecap="round" />; })}
-      {/* kepala */}
-      <path d="M-33-9C-38-24-46-28-53-27M-29-10C-32-25-38-32-45-35" stroke="#2b1a10" strokeWidth={3} fill="none" strokeLinecap="round" />
-      <path d="M-24-12C-40-14-47-2-43 12C-39 21-26 20-22 13Z" fill="#4a2d14" />
-      <ellipse cx={-34} cy={0} rx={7.5} ry={10.5} fill="#fffbe8" /><circle cx={-37} cy={3} r={4} fill="#170c06" />
-      <path d="M-45-9L-26-5" stroke="#20120a" strokeWidth={5} strokeLinecap="round" />
-      {/* sayap */}
-      <g transform={`rotate(${kepak} -4 -14)`} fill="#e9f6fa" fillOpacity={0.72} stroke="#6f8d99" strokeWidth={1.8}>
-        <path d="M-2-13C10-34 34-52 48-46C56-36 30-14 2-11Z" /><path d="M-6-14C-6-42 6-68 22-68C34-60 18-24 0-12Z" />
-        <path d="M0-16C8-32 14-46 20-60M4-16C18-26 32-36 42-42" fill="none" strokeWidth={1.4} />
-      </g>
+      <path d={p} fill="none" stroke={o} strokeWidth={1.8} opacity={0.75} />
     </g>
   );
 };
 
-/** Lebah jauh: cukup badan, belang, sayap */
-export const BeeKecil: React.FC<{ x: number; y: number; s: number; r: number; flip?: boolean }> = ({ x, y, s, r, flip }) => (
-  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -s : s} ${s})`}>
-    <path d="M-2-6C-2-20 8-24 13-20C16-14 8-6 2-5Z" fill="#eef8fa" opacity={0.8} />
-    <ellipse rx={14} ry={8} fill="#eda52a" /><path d="M-2-8V8M5-7.5V7.5" stroke="#35200f" strokeWidth={4} /><circle cx={-13} r={6.5} fill="#4a2d14" />
-  </g>
-);
+export type Look = { skin: string; skinL: string; skinD: string; tepi: string; hair: string; hairL: string };
+export const A: Look = { skin: '#cf9566', skinL: '#dba679', skinD: '#b0774c', tepi: '#7d4d2e', hair: '#2c1c17', hairL: '#4a332a' };
+export const B: Look = { skin: '#a66c47', skinL: '#b57b55', skinD: '#875233', tepi: '#5a321d', hair: '#1f1716', hairL: '#3b2d2a' };
 
-/** Pohon: gumpalan daun dengan sisi terang di kiri atas */
-export const Rimbun: React.FC<{ k: string; x: number; y: number; w: number; h: number; c: [string, string, string]; n?: number; daun?: number }> = ({ k, x, y, w, h, c, n = 13, daun = 40 }) => {
-  const p = range(n).map((i) => { const a = (i / n) * 6.283, q = rnd(`${k}q${i}`, 0.45, 0.78); return [x + Math.cos(a) * w * q, y + Math.sin(a) * h * q, rnd(`${k}r${i}`, 0.3, 0.42) * Math.min(w, h)]; });
+/** Kepala lonjong dewasa. Lebar muka 100, dagu y=88, puncak rambut y=-92. */
+export const Kepala: React.FC<{ l: Look; mata?: P; mulut: 'teriak' | 'ngap' | 'senyum'; basah?: boolean; caping?: boolean }> = ({ l, mata = [0, 0], mulut, basah, caping }) => {
+  const k = useKey();
+  const senyum = mulut === 'senyum';
+  const muka = 'M-49-44C-50-20-49 6-46 20C-41 46-31 66-20 80Q-12 89 0 89Q12 89 20 80C31 66 41 46 46 20C49 6 50-20 49-44C40-74-40-74-49-44Z';
   return (
     <g>
-      <ellipse cx={x} cy={y} rx={w * 0.8} ry={h * 0.78} fill={c[0]} />
-      {p.map(([a, b, r], i) => <circle key={i} cx={a} cy={b} r={r} fill={c[0]} />)}
-      {p.map(([a, b, r], i) => <circle key={i} cx={a - r * 0.18} cy={b - r * 0.25} r={r * 0.78} fill={c[1]} />)}
-      {range(daun).map((i) => { const a = rnd(`${k}a${i}`, 0, 6.283), q = Math.sqrt(rnd(`${k}d${i}`, 0, 1)) * 0.92, s = Math.min(w, h) * rnd(`${k}s${i}`, 0.05, 0.11); const px = x + Math.cos(a) * w * q, py = y + Math.sin(a) * h * q; return <ellipse key={i} cx={px} cy={py} rx={s * 1.3} ry={s * 0.8} transform={`rotate(${rnd(`${k}t${i}`, -40, 40)} ${px} ${py})`} fill={py < y + h * 0.1 ? c[2] : c[1]} opacity={0.75} />; })}
-    </g>
-  );
-};
-
-export const Kelapa: React.FC<{ x: number; y: number; s: number; pucat?: boolean; k: string }> = ({ x, y, s, pucat, k }) => {
-  const [a, b, t, td] = pucat ? ['#7fae8d', '#95c09a', '#a99a86', '#93846f'] : ['#33703f', '#5a9a45', '#8b6544', '#6b4a31'];
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-13 0C-6-120-4-240 22-352L36-350C16-230 14-110 15 0Z" fill={td} /><path d="M-13 0C-6-120-4-240 22-352L29-351C6-230 0-110 2 0Z" fill={t} />
-      {range(11).map((i) => <path key={i} d={`M${-10 + i * 3.1} ${-24 - i * 29}l${20 - i * 0.7} 5`} stroke={td} strokeWidth={3} />)}
-      {[-172, -150, -118, -88, -58, -28, -4, 18, 164].map((d, i) => {
-        const L = rnd(`${k}l${i}`, 135, 170);
+      {[-1, 1].map((s) => <g key={s} transform={`scale(${s} 1)`}><path d="M46-14C56-24 67-14 64 4C62 20 55 30 46 27Z" fill={s < 0 ? l.skin : l.skinD} stroke={l.tepi} strokeWidth={1.2} /><path d="M50-6C57-12 60-2 57 8C55 15 52 18 49 17Z" fill={s < 0 ? l.skinD : l.tepi} opacity={0.65} /></g>)}
+      <clipPath id={k}><path d={muka} /></clipPath>
+      <g clipPath={`url(#${k})`}>
+        <rect x={-60} y={-90} width={120} height={190} fill={l.skin} />
+        <path d="M22-90L30-20L26 14L38 34L16 92H70V-90Z" fill={l.skinD} opacity={0.6} />
+        <path d="M-42 8L-16 6L-14 28L-34 38Z" fill={l.skinL} opacity={0.75} /><path d="M-30-48L20-50L14-30L-26-28Z" fill={l.skinL} opacity={0.45} />
+        <path d="M-30 62Q0 74 30 62L20 92H-20Z" fill={l.skinD} opacity={0.35} />
+      </g>
+      <path d={muka} fill="none" stroke={l.tepi} strokeWidth={1.3} opacity={0.6} />
+      {/* rambut */}
+      {basah
+        ? <><path d="M-53 2C-61-50-46-92 0-95C46-92 61-50 53 2L46-18L43-36L37-14L30-40L22-20L13-44L4-22L-6-45L-14-24L-23-42L-30-12L-37-38L-43-20L-46 8Z" fill={l.hair} /><path d="M-34-60C-22-78 2-84 20-76M-24-50C-14-64 6-68 18-62M30-66Q40-54 42-40" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></>
+        : <><path d="M-51-10C-57-52-46-90 0-93C46-90 57-52 51-10L46-18C46-32 43-42 38-50C22-44 6-56-12-50C-26-46-34-50-39-46C-43-38-45-28-46-18Z" fill={l.hair} /><path d="M-34-62C-24-78-4-84 12-80M-20-60C-8-70 12-72 26-66" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></>}
+      {/* mata almond: kelopak atas tebal */}
+      {[-1, 1].map((s) => {
+        const e = senyum ? 'M-13 2Q-3-7 13-1Q4 6-5 5Z' : 'M-14 3Q-5-12 7-9Q12-7 14-2Q8 9-3 9Q-10 8-14 3Z';
+        const x = s * 21;
         return (
-          <g key={i} transform={`translate(30 -352) rotate(${d})`}>
-            <g transform={Math.abs(d) > 90 ? 'scale(1 -1)' : undefined}>
-              <path d={`M0 0Q${L * 0.55}-30 ${L} 34`} stroke={a} strokeWidth={5} fill="none" />
-              {range(17).map((j) => { const u = 0.08 + j * 0.055, px = 2 * u * (1 - u) * L * 0.55 + u * u * L, py = -60 * u * (1 - u) + u * u * 34, q = 44 * (1 - u * 0.6); return <g key={j}><path d={`M${px} ${py}l${q * 0.5} ${q * 0.85}l-10-${q * 0.75}Z`} fill={a} /><path d={`M${px} ${py}l${q * 0.8}-${q * 0.34}l-14 ${q * 0.34}Z`} fill={b} /></g>; })}
-            </g>
+          <g key={s} transform={`translate(${x} -5)`}>
+            <clipPath id={`${k}m${s + 1}`}><path d={e} transform={`scale(${-s} 1)`} /></clipPath>
+            <g clipPath={`url(#${k}m${s + 1})`}><rect x={-20} y={-20} width={40} height={40} fill="#fffaf0" />
+              <circle cx={mata[0] * 7} cy={mata[1] * 6} r={6.2} fill="#5a3218" /><circle cx={mata[0] * 7} cy={mata[1] * 6} r={3.4} fill="#170c07" /><circle cx={mata[0] * 7 - 2} cy={mata[1] * 6 - 2} r={1.4} fill="#fff" /></g>
+            <path d={senyum ? 'M-13 2Q-3-7 13-1' : 'M-14 3Q-5-12 7-9Q12-7 14-2'} transform={`scale(${-s} 1)`} stroke="#20120c" strokeWidth={3} fill="none" strokeLinecap="round" />
+            <path d={senyum ? 'M-14-12Q-2-21 14-14Q0-17-14-12Z' : 'M-15-14Q-4-30 12-25Q-2-23-15-14Z'} transform={`scale(${-s} 1)`} fill={l.hair} stroke={l.hair} strokeWidth={2} strokeLinejoin="round" />
           </g>
         );
       })}
-      {!pucat && [[18, -336], [40, -334], [30, -324]].map(([u, v], i) => <circle key={i} cx={u} cy={v} r={13} fill={i ? '#86a03c' : '#6e8a33'} />)}
+      {/* hidung: sisi gelap dan dua lubang */}
+      <path d="M8-10L13 26Q10 32 3 32Q6 14 4-8Z" fill={l.skinD} opacity={0.85} /><path d="M-10 28Q0 36 12 28" stroke={l.skinD} strokeWidth={2.2} fill="none" strokeLinecap="round" />
+      <ellipse cx={-5} cy={30} rx={3} ry={2} fill={l.tepi} /><ellipse cx={6} cy={30} rx={3} ry={2} fill={l.tepi} />
+      {senyum
+        ? <><path d="M-17 48Q2 53 21 45Q15 66 1 66Q-12 65-17 48Z" fill="#51170f" stroke="#3b130d" strokeWidth={1.6} /><path d="M-13 49.500Q2 54 17 47.500L14 56Q1 60-10 56Z" fill="#fffaf0" /></>
+        : <><path d={mulut === 'ngap' ? 'M-12 47Q0 38 12 47Q17 60 10 72Q0 80-10 72Q-17 60-12 47Z' : 'M-15 46Q0 38 15 46Q14 62 6 74Q0 79-6 74Q-14 62-15 46Z'} fill="#3d100c" stroke="#2b0b08" strokeWidth={1.6} /><path d="M-10 46Q0 41 10 46L8 50Q0 47-8 50Z" fill="#fffaf0" /><path d="M-6 71Q0 62 6 71Q0 77-6 71Z" fill="#bf4a43" /></>}
+      {caping && (
+        <g>
+          <path d="M-50-38Q0-24 50-38L44-14Q0-32-44-14Z" fill="#3a2012" opacity={0.35} />
+          <path d="M0-138L112-46Q60-26 0-26T-112-46Z" fill="#d9b36c" stroke="#8a6330" strokeWidth={2} /><path d="M0-138L112-46Q70-30 26-27Z" fill="#b58a45" opacity={0.75} />
+          {range(9).map((i) => <path key={i} d={`M0-138L${-92 + i * 23} ${-34 + Math.abs(i - 4) * -1.6}`} stroke="#8a6330" strokeWidth={1.6} opacity={0.7} />)}
+          {[0.35, 0.6, 0.82].map((u) => <path key={u} d={`M${-112 * u} ${-138 + 92 * u}Q0 ${-138 + 122 * u} ${112 * u} ${-138 + 92 * u}`} stroke="#8a6330" strokeWidth={1.8} fill="none" opacity={0.7} />)}
+        </g>
+      )}
     </g>
   );
 };
 
-export const Rumput: React.FC<{ k: string; n: number; x: [number, number]; y: [number, number]; h: [number, number]; c: string[] }> = ({ k, n, x, y, h, c }) => (
-  <g>{range(n).map((i) => { const a = rnd(`${k}x${i}`, ...x), b = rnd(`${k}y${i}`, ...y), H = rnd(`${k}h${i}`, ...h), m = rnd(`${k}m${i}`, -0.35, 0.35) * H; return <path key={i} d={`M${a - H * 0.07} ${b}Q${a + m * 0.2} ${b - H * 0.6} ${a + m} ${b - H}Q${a + m * 0.5 + H * 0.08} ${b - H * 0.5} ${a + H * 0.07} ${b}Z`} fill={c[i % c.length]} />; })}</g>
-);
-
-export const Awan: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {[[-95, 8, 34], [-48, -16, 48], [18, -34, 62], [80, -6, 44], [122, 12, 28]].map(([a, b, r], i) => <circle key={i} cx={a} cy={b + 7} r={r} fill="#d3e0e8" />)}
-    <path d="M-128 20H148Q146 46 110 46H-96Q-126 46-128 20Z" fill="#d3e0e8" />
-    {[[-95, 8, 34], [-48, -16, 48], [18, -34, 62], [80, -6, 44], [122, 12, 28]].map(([a, b, r], i) => <circle key={i} cx={a - 4} cy={b - 3} r={r * 0.9} fill="#fffdf7" />)}
+/** Telapak kebuka: empat jari rapat dan jempol. Pergelangan di 0,0, jari ke atas. */
+export const Telapak: React.FC<{ x: number; y: number; r: number; l: Look; flip?: boolean }> = ({ x, y, r, l, flip }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -1 : 1} 1)`} stroke={l.tepi} strokeWidth={1.5} strokeLinejoin="round">
+    <path d="M-13 4L-17-22Q-18-46-13-47Q-9-48-8-42Q-8-53-3-53Q2-53 2-45Q4-52 9-50Q12-49 11-41Q14-45 17-42Q19-38 16-20L13 4Z" fill={l.skinL} />
+    <path d="M-8-42L-8-24M2-45V-24M11-41L10-23" fill="none" strokeWidth={1.8} opacity={0.7} /><path d="M12-14Q24-26 28-22Q31-17 14 2Z" fill={l.skin} /><path d="M-13-12Q0-20 12-12" fill="none" opacity={0.45} />
   </g>
 );
 
-/** Warung kayu, lebar sekitar 380 unit, alas di y=0. Anak = orang di jendela. */
-export const Warung: React.FC<{ x: number; y: number; s: number; tutup?: boolean; children?: React.ReactNode }> = ({ x, y, s, tutup, children }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <ellipse cx={0} cy={4} rx={235} ry={20} fill="#2c4a1c" opacity={0.45} />
-    <rect x={-180} y={-250} width={360} height={250} fill="#c39a63" />
-    {range(9).map((i) => <path key={i} d={`M${-180 + i * 40} -250V0`} stroke="#9c7544" strokeWidth={3} />)}
-    <rect x={60} y={-250} width={120} height={250} fill="#6d4a28" opacity={0.25} />
-    <rect x={-155} y={-196} width={180} height={112} fill="#3a2a22" />
-    <clipPath id="jendela"><rect x={-155} y={-196} width={180} height={112} /></clipPath>
-    <g clipPath="url(#jendela)">{children}</g>
-    {!children && range(6).map((i) => <rect key={i} x={-146 + i * 29} y={-190} width={20} height={34} rx={3} fill={['#e2574c', '#f2c14e', '#4d9f8f'][i % 3]} />)}
-    <rect x={-155} y={-196} width={180} height={112} fill="none" stroke="#7a5430" strokeWidth={9} />
-    <rect x={-168} y={-86} width={206} height={17} fill="#8d6238" />
-    {range(children ? 2 : 4).map((i) => <g key={i}><rect x={-150 + i * 24} y={-112} width={16} height={26} rx={4} fill={['#d9efe8', '#f0dcae'][i % 2]} opacity={0.95} /><rect x={-152 + i * 24} y={-117} width={20} height={7} fill="#c23f36" /></g>)}
-    <rect x={66} y={-190} width={88} height={190} fill={tutup ? '#5f8f86' : '#33251e'} stroke="#7a5430" strokeWidth={8} />
-    {tutup && <><path d="M80-176H140V-104H80ZM80-90H140V-14H80Z" fill="none" stroke="#416d66" strokeWidth={5} /><circle cx={136} cy={-96} r={6} fill="#f2c14e" /></>}
-    <path d="M-222-244L-170-352H170L222-244Z" fill="#b3543a" /><path d="M60-352H170L222-244H90Z" fill="#8a3b29" />
-    {range(12).map((i) => <path key={i} d={`M${-160 + i * 29} -350L${-208 + i * 38} -246`} stroke="#8a3b29" strokeWidth={4} opacity={0.7} />)}
-    <g transform="rotate(-2)"><rect x={-112} y={-292} width={190} height={56} rx={5} fill="#f6e7c1" stroke="#6b4626" strokeWidth={5} /><text x={-17} y={-251} textAnchor="middle" fontFamily="PoppinsSub" fontSize={37} fill="#7b2f22">WARUNG</text></g>
+/** Lebah madu realistis tampak samping, menghadap kiri. Lebar sekitar 130 unit. */
+export const Lebah: React.FC<{ x: number; y: number; s: number; r?: number; flip?: boolean; k: string }> = ({ x, y, s, r = 0, flip, k }) => {
+  const f = useCurrentFrame(), id = useKey();
+  const kepak = f % 2 ? -12 : 6;
+  const perut = 'M4-13C22-25 52-19 68 6C72 14 74 20 72 23C62 29 26 30 6 15Z';
+  const bulu = (n: number, cx: number, cy: number, r0: number, r1: number, w: number, t: string) => range(n).map((i) => { const a = (i / n) * 6.283 + rnd(`${k}${t}a${i}`, -0.1, 0.1), q = rnd(`${k}${t}${i}`, r0, r1), v = Math.sin(a); return <path key={`${t}${i}`} d={`M${cx + Math.cos(a) * q * 0.45} ${cy + v * q * 0.45}Q${cx + Math.cos(a) * q * 0.8 + 2} ${cy + v * q * 0.8} ${cx + Math.cos(a) * q + 2} ${cy + v * q + 1}`} stroke={v > 0.3 ? ['#6b4218', '#81521f'][i % 2] : ['#c98a35', '#e0a94e', '#a86d26'][i % 3]} strokeWidth={w} strokeLinecap="round" fill="none" />; });
+  return (
+    <g transform={`translate(${x} ${y + Math.sin(f / 4 + rnd(k, 0, 6)) * 7}) rotate(${r}) scale(${flip ? -s : s} ${s})`}>
+      <g opacity={0.55} transform={`rotate(${kepak - 10} -2 -12)`}><path d="M0-14C10-44 40-66 56-58C64-46 34-18 4-11Z" fill="#cfe3e6" stroke="#54483a" strokeWidth={1.2} /></g>
+      <g stroke="#2a180d" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M-18 14L-30 24L-27 38L-33 43M-8 17L-12 32L-5 43L-9 49M4 16L14 30L10 46L15 52" strokeWidth={4.2} /><path d="M14 30L10 46" stroke="#8a5a22" strokeWidth={6} />
+      </g>
+      <path d="M69 18L84 27L68 25Z" fill="#1f120a" />
+      <clipPath id={id}><path d={perut} /></clipPath>
+      <g clipPath={`url(#${id})`}>
+        <rect y={-30} width={90} height={70} fill="#d98f27" />
+        {[13, 26, 39, 51, 62].map((a, i) => <path key={a} d={`M${a}-30Q${a + 13} ${2} ${a - 1} 40H${a + 7}Q${a + 21 - i} 2 ${a + 7}-30Z`} fill="#2a190e" />)}
+        {[13, 26, 39, 51].map((a) => <path key={a} d={`M${a - 1}-30Q${a + 12} 2 ${a - 2} 40`} stroke="#f0bf62" strokeWidth={1.8} fill="none" />)}
+        <path d="M0 10C24 20 50 22 76 12V44H0Z" fill="#40200a" opacity={0.42} /><path d="M10-10Q34-20 54-5" stroke="#ffe9b0" strokeWidth={3.4} fill="none" opacity={0.55} strokeLinecap="round" />
+      </g>
+      <path d={perut} fill="none" stroke="#1f120a" strokeWidth={1.8} />
+      <ellipse cx={-9} cy={0} rx={18} ry={17} fill="#6d431a" />{bulu(74, -9, 0, 13, 22, 2.3, 'd')}{bulu(34, -9, -3, 5, 13, 2.2, 'e')}
+      <path d="M-40-11Q-44-27-56-26L-63-20M-35-13Q-41-32-53-35L-62-31" stroke="#1f120a" strokeWidth={2.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-26-13C-38-19-49-10-48 2C-48 13-42 21-36 21C-28 19-23 11-24 0Z" fill="#3a2413" stroke="#1f120a" strokeWidth={1.5} />{bulu(18, -31, -8, 7, 12, 1.7, 'k')}
+      <path d="M-43 17L-46 27M-39 20L-40 30" stroke="#5a3617" strokeWidth={2.8} strokeLinecap="round" />
+      <ellipse cx={-36.500} cy={1} rx={6.500} ry={11.500} transform="rotate(10 -36.500 1)" fill="#120a06" /><path d="M-40-5Q-38-9-35-8" stroke="#d9c7a8" strokeWidth={2} fill="none" strokeLinecap="round" />
+      <g transform={`rotate(${kepak} -6 -14)`}><path d="M-6-13C0-46 18-76 36-76C48-66 30-26 0-11Z" fill="#e6f1ee" fillOpacity={0.72} stroke="#54483a" strokeWidth={1.4} /><path d="M-3-14C8-42 22-62 33-70M0-14C14-34 28-48 38-56M9-37L20-34M17-51L30-46M24-61L25-49" stroke="#6b5d4b" strokeWidth={1} fill="none" /></g>
+    </g>
+  );
+};
+
+export const LebahJauh: React.FC<{ x: number; y: number; s: number; r: number; flip?: boolean }> = ({ x, y, s, r, flip }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -s : s} ${s})`}>
+    <path d="M0-5C2-18 12-24 17-20C19-13 10-5 3-4ZM-3-5C-6-16 0-24 5-22C8-16 3-7 0-5Z" fill="#e6f1ee" opacity={0.75} />
+    <path d="M2-6C12-9 20-3 24 4C16 10 6 8 0 5Z" fill="#d08a28" /><path d="M8-7.500Q12 0 8 8M15-6Q18 1 14 7.500" stroke="#2a190e" strokeWidth={3} fill="none" />
+    <circle cx={-3} r={7.500} fill="#8a5820" /><ellipse cx={-12} cy={1} rx={5} ry={6} fill="#2f1c0f" /><path d="M-6 7L-9 13M0 7L0 14M4 6L9 12" stroke="#2a180d" strokeWidth={1.6} />
   </g>
 );
+
+/** Tajuk pohon dari ratusan gumpal daun: bawah gelap, kiri atas terang */
+export const Tajuk: React.FC<{ k: string; x: number; y: number; w: number; h: number; c: string[]; n?: number }> = ({ k, x, y, w, h, c, n = 150 }) => {
+  const m = Math.min(w, h);
+  return (
+    <g>
+      <ellipse cx={x} cy={y} rx={w * 0.84} ry={h * 0.8} fill={c[0]} />
+      {range(16).map((i) => { const a = (i / 16) * 6.283; return <circle key={i} cx={x + Math.cos(a) * w * 0.76} cy={y + Math.sin(a) * h * 0.7} r={m * rnd(`${k}e${i}`, 0.18, 0.3)} fill={c[0]} />; })}
+      {range(n).map((i) => {
+        const u = i / n, a = rnd(`${k}a${i}`, 0, 6.283), q = Math.sqrt(rnd(`${k}q${i}`, 0, 1)) * (0.98 - u * 0.12);
+        const px = Math.cos(a) * q, py = Math.sin(a) * q * 0.94, terang = 0.5 - py * 0.62 - px * 0.2 + rnd(`${k}v${i}`, -0.24, 0.24);
+        if (py > 0.62 - u * 0.5) return null;
+        const t = Math.max(1, Math.min(c.length - 1, Math.round(terang * (c.length - 1) * (0.55 + u * 0.55))));
+        const r = m * rnd(`${k}r${i}`, 0.075, 0.15) * (1.15 - u * 0.45);
+        return <ellipse key={i} cx={x + px * w} cy={y + py * h} rx={r * 1.18} ry={r * 0.86} fill={c[t]} transform={`rotate(${rnd(`${k}t${i}`, -25, 25)} ${x + px * w} ${y + py * h})`} />;
+      })}
+    </g>
+  );
+};
+export const HIJAU = ['#24492f', '#2f5d35', '#3f763c', '#5b9444', '#82b354', '#a9cd6b'];
+export const JAUH = ['#6f9f86', '#7aab8c', '#89b893', '#9ac59b', '#acd1a3', '#bddcae'];
+
+export const Pohon: React.FC<{ k: string; x: number; y: number; s: number; c?: string[]; batang?: [string, string]; n?: number }> = ({ k, x, y, s, c = HIJAU, batang = ['#7a5a41', '#5b412e'], n }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-17 0Q-10-60-16-110L-60-150L-52-158L-8-128L-4-170H8L12-124L58-160L66-150L20-104Q16-50 22 0Z" fill={batang[0]} /><path d="M4 0L2-110L12-124L58-160L66-150L20-104Q16-50 22 0Z" fill={batang[1]} />
+    <Tajuk k={k} x={0} y={-235} w={160} h={112} c={c} n={n} />
+  </g>
+);
+
+export const Kelapa: React.FC<{ x: number; y: number; s: number; pucat?: boolean; k: string }> = ({ x, y, s, pucat, k }) => {
+  const [a, b, t, td] = pucat ? ['#83b08f', '#a3caa0', '#a89c88', '#93866f'] : ['#2c6138', '#5f9b45', '#94775a', '#6f553d'];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M-13 0C-6-120-4-240 22-352L36-350C16-230 14-110 15 0Z" fill={td} /><path d="M-13 0C-6-120-4-240 22-352L29-351C6-230 0-110 2 0Z" fill={t} />
+      {range(18).map((i) => <path key={i} d={`M${-11 + i * 1.75} ${-14 - i * 18.500}q8 5 ${21 - i * 0.4} 2`} stroke={td} strokeWidth={2} fill="none" />)}
+      {[-176, -156, -134, -110, -84, -58, -34, -12, 8, 28, 158].map((d, i) => {
+        const L = rnd(`${k}l${i}`, 128, 172), kiri = Math.abs(d) > 90;
+        return (
+          <g key={i} transform={`translate(30 -352) rotate(${d})${kiri ? ' scale(1 -1)' : ''}`}>
+            <path d={`M0 0Q${L * 0.55}-34 ${L} 38`} stroke={a} strokeWidth={4} fill="none" />
+            {range(26).map((j) => { const u = 0.05 + j * 0.037, px = 2 * u * (1 - u) * L * 0.55 + u * u * L, py = -68 * u * (1 - u) + u * u * 38, q = 50 * (1 - u * 0.62); return <g key={j}><path d={`M${px} ${py}l${q * 0.42} ${q * 0.9}l-7-${q * 0.8}Z`} fill={a} /><path d={`M${px} ${py}l${q * 0.82}-${q * 0.3}l-11 ${q * 0.3}Z`} fill={b} /></g>; })}
+          </g>
+        );
+      })}
+      {!pucat && ([[16, -336], [42, -336], [29, -324]] as P[]).map(([u, v], i) => <g key={i}><circle cx={u} cy={v} r={13} fill="#66802f" /><circle cx={u - 3} cy={v - 4} r={7} fill="#8fa94a" /></g>)}
+    </g>
+  );
+};
+
+/** Rumpun rumput, tiga sampai enam helai melengkung per rumpun */
+export const Rumpun: React.FC<{ k: string; n: number; x: P; y: P; h: P; c: string[] }> = ({ k, n, x, y, h, c }) => (
+  <g>{range(n).map((i) => [rnd(`${k}y${i}`, ...y), i]).sort((p, q) => p[0] - q[0]).map(([b, i]) => { const a = rnd(`${k}x${i}`, ...x); return range(3 + (i % 4)).map((j) => { const H = rnd(`${k}h${i}${j}`, ...h), m = (j - 2 + rnd(`${k}m${i}${j}`, -0.6, 0.6)) * H * 0.2, z = a + (j - 2) * H * 0.1, w = 1.6 + H * 0.035; return <path key={`${i}${j}`} d={`M${z - w} ${b}Q${z + m * 0.15} ${b - H * 0.6} ${z + m} ${b - H}Q${z + m * 0.4 + w} ${b - H * 0.5} ${z + w} ${b}Z`} fill={c[(i + j) % c.length]} />; }); })}</g>
+);
+
+export const Awan: React.FC<{ x: number; y: number; s: number; k: string }> = ({ x, y, s, k }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-140 30Q0 46 150 30L120 0Q0-40-110 0Z" fill="#e4edf1" />{range(8).map((i) => <circle key={i} cx={-104 + i * 30} cy={12} r={24} fill="url(#bola)" />)}
+    {range(17).map((i) => { const u = i / 16, a = -140 + u * 290, puncak = Math.sin(u * 3.1) ** 0.8; return { a, b: 14 - rnd(`${k}b${i}`, 0, 62) * puncak, r: 17 + puncak * rnd(`${k}r${i}`, 10, 32) }; }).sort((p, q) => p.b - q.b).map((o, i) => <circle key={i} cx={o.a} cy={o.b} r={o.r} fill="url(#bola)" />)}
+  </g>
+);
+
+/** Warung papan, lebar sekitar 380 unit, alas di y=0. children = orang di jendela. */
+export const Warung: React.FC<{ x: number; y: number; s: number; tutup?: boolean; children?: React.ReactNode }> = ({ x, y, s, tutup, children }) => {
+  const k = useKey();
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={14} cy={2} rx={250} ry={22} fill="url(#bay)" />
+      {range(12).map((i) => <rect key={i} x={-180} y={-250 + i * 21} width={360} height={21} fill={['#c9a878', '#bf9c6b', '#c4a271'][i % 3]} />)}
+      {range(12).map((i) => <path key={i} d={`M-180 ${-250 + i * 21}H180`} stroke="#8d6b43" strokeWidth={1.6} />)}
+      <path d="M-180-250H180V-226Q0-214-180-226Z" fill="#4b3018" opacity={0.4} /><rect x={92} y={-250} width={88} height={250} fill="#5a3a1c" opacity={0.2} />
+      <rect x={-155} y={-196} width={186} height={112} fill="#33261f" />
+      <clipPath id={k}><rect x={-155} y={-196} width={186} height={112} /></clipPath>
+      <g clipPath={`url(#${k})`}>
+        <rect x={-155} y={-160} width={186} height={6} fill="#6b4c30" />{range(9).map((i) => <rect key={i} x={-150 + i * 20} y={-182 + (i % 2) * 4} width={13} height={22 - (i % 2) * 4} rx={2} fill={['#a4473c', '#c99c47', '#4d8176', '#8a6b9c'][i % 4]} />)}
+        {children}
+      </g>
+      <rect x={-155} y={-196} width={186} height={112} fill="none" stroke="#7a5836" strokeWidth={8} />
+      <path d="M-170-88H46V-74H-170Z" fill="#94703f" stroke="#5e4224" strokeWidth={1.5} />
+      {range(children ? 2 : 5).map((i) => <g key={i}><rect x={-150 + i * 22} y={-112} width={15} height={24} rx={3} fill={['#d5e3dc', '#e3cf9f'][i % 2]} stroke="#6b5a44" strokeWidth={1} /><rect x={-152 + i * 22} y={-117} width={19} height={7} rx={2} fill="#a8382f" /></g>)}
+      <rect x={70} y={-190} width={84} height={190} fill={tutup ? '#6c9389' : '#2b201a'} stroke="#7a5836" strokeWidth={8} />
+      {tutup && <><path d="M84-176H140V-106H84ZM84-92H140V-14H84Z" fill="#5d847b" stroke="#466a62" strokeWidth={3} /><circle cx={142} cy={-98} r={4.500} fill="#e0b64c" /></>}
+      <path d="M-222-240L-176-346H176L222-240Z" fill="#a9573f" />
+      {range(5).flatMap((r) => range(16).map((c) => { const a = r / 5, L = 176 + 46 * a, w = (2 * L) / 16; return <path key={`${r}${c}`} d={`M${-L + c * w} ${-346 + r * 21}h${w}v17q${-w / 2} 9 ${-w} 0Z`} fill={['#b8634a', '#a9573f', '#9c4d37', '#c07054'][Math.floor(rnd(`g${r}${c}`, 0, 4))]} stroke="#7d3b2a" strokeWidth={1} />; }))}
+      <path d="M80-346H176L222-240H108Z" fill="#4a1f14" opacity={0.25} />
+      <rect x={-104} y={-282} width={178} height={46} rx={3} fill="#efe0b8" stroke="#6b4626" strokeWidth={4} /><text x={-15} y={-246} textAnchor="middle" fontFamily="Sub" fontWeight={900} fontSize={36} fill="#7b2f22">WARUNG</text>
+    </g>
+  );
+};
