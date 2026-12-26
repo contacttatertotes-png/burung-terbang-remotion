@@ -15,7 +15,7 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 ## Tahap 2
 - [x] SFX variatif, semua klip dicek bunyinya (185 bunyi, 141 jenis)
 - [x] Render dan mix selesai
-- [x] Kamera diukur dan masuk target (zoom 5, geser 2, gerak 4,2; rata-rata gambar 1,5 dtk karena efek bahaya)
+- [x] Kamera diukur dan masuk target (zoom 5, geser 2, gerak 4,2; 28 potongan asli, rata-rata 1,72 dtk; ukur_gerak ikut menghitung merah mendadak)
 - [x] Lembar gambar video jadi dilihat sendiri
 - [x] Video, cover, dan caption dikirim bersama
 
