@@ -5,6 +5,7 @@ import { Bust, Hand, ManFull, ManHead } from './Man';
 import { Shadow, Tint } from './ShotsA';
 import { bodyPts, SnakeBody, SnakeHead } from './Snake';
 import { Bambu, Dapur, Hutan, Klinik, Lab, PosDamkar, RuangTamu, Sawah, Warung } from './Loc';
+import { Kalender, PapanGantung, Pigura } from './Watermark';
 import { Foreground, Layer, Vignette, Yard } from './Yard';
 
 const push = (f: number, n: number, a = 1, b = 1.07) => iv(f, [0, n], [a, b], Easing.linear);
@@ -56,6 +57,7 @@ export const S2: React.FC = () => {
   return (
     <AbsoluteFill>
       <Warung f={f} cam={{ x: 0, y: 0, z: cam.z * 1.08 }} blur={7} />
+      <Layer cam={cam} depth={0.8} blur={1}><PapanGantung f={f} /></Layer>
       <Layer cam={cam} depth={1}>
         <g transform="translate(440 1240)"><Bust /></g>
         <g transform={`translate(440 ${850 + nod}) rotate(${-4 + nod * 0.6}) scale(1.02)`}><ManHead px={0.7} py={-0.6} lid={Math.max(0.42, blink(f, [30]))} /></g>
@@ -205,6 +207,7 @@ export const S7: React.FC = () => {
   return (
     <AbsoluteFill>
       <Klinik f={f} cam={{ x: 0, y: 0, z: cam.z * 1.05 }} blur={9} />
+      <Layer cam={cam} depth={0.6} blur={1}><Kalender /></Layer>
       <Layer cam={cam} depth={1}>
         <Shadow x={520} y={1180} rx={430} ry={34} />
         <g transform="translate(560 1080) rotate(-5)" strokeLinejoin="round" strokeLinecap="round">
@@ -361,6 +364,7 @@ export const S11b: React.FC = () => {
   return (
     <AbsoluteFill>
       <RuangTamu f={f} cam={{ x: 0, y: 0, z: cam.z * 1.06 }} blur={7} />
+      <Layer cam={cam} depth={0.6} blur={1}><Pigura /></Layer>
       <Layer cam={cam} depth={1}>
         <g transform="translate(500 1220)"><Bust /></g>
         <g transform={`translate(500 800) rotate(${4 + Math.sin(f * 0.2)}) scale(1.1)`}><ManHead panic={talk} px={0.3} py={0} f={f} /></g>

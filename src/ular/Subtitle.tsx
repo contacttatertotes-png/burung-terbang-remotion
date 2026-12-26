@@ -8,8 +8,12 @@ if (typeof document !== 'undefined') {
     .then((x) => { (document.fonts as unknown as Set<FontFace>).add(x); continueRender(h); });
 }
 
+/** hapus tanda baca; tanda hubung (berjam-jam) dan apostrof (don't) tetap karena bagian dari ejaan */
+export const tanpaTandaBaca = (s: string) => s.replace(/[.,?!:;"“”…]/g, '');
+
 /** Dua baris: atas Indonesia (putih), bawah Inggris (kuning pucat). Posisi & ukuran diukur dari foto acuan. */
-export const Subtitle: React.FC<{ id: string; en: string; opacity?: number }> = ({ id, en, opacity = 1 }) => {
+export const Subtitle: React.FC<{ id: string; en: string; opacity?: number }> = ({ id: rawId, en: rawEn, opacity = 1 }) => {
+  const [id, en] = [rawId, rawEn].map(tanpaTandaBaca);
   const t = { x: 540, textAnchor: 'middle' as const, fontFamily: 'InterSub', fontWeight: 700 };
   return (
     <svg viewBox="0 0 1080 1920" style={{ position: 'absolute', opacity, filter: 'drop-shadow(0 2px 5px rgba(0,0,0,.65))' }}>

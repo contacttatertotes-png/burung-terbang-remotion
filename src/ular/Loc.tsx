@@ -24,10 +24,6 @@ const Floor: React.FC<{ y?: number; a: string; b: string; tile?: boolean }> = ({
   </g>
 );
 
-const Frame: React.FC<{ x: number; y: number; w: number; h: number; c?: string }> = ({ x, y, w, h, c = '#a9cdd0' }) => (
-  <g><rect x={x} y={y} width={w} height={h} fill="#7a4a26" {...S} /><rect x={x + 18} y={y + 18} width={w - 36} height={h - 36} fill={c} {...S} strokeWidth={5} /><path d={`M${x + 18} ${y + h - 40}L${x + w * 0.4} ${y + h * 0.45}L${x + w * 0.65} ${y + h * 0.7}L${x + w - 18} ${y + h * 0.5}V${y + h - 18}H${x + 18}Z`} fill="#6f9a45" /></g>
-);
-
 const Window: React.FC<{ x: number; y: number; w: number; h: number; curtain?: string }> = ({ x, y, w, h, curtain }) => (
   <g>
     <rect x={x} y={y} width={w} height={h} fill="#a9d4e4" {...S} strokeWidth={14} />
@@ -107,7 +103,6 @@ export const Klinik: React.FC<LocProps> = ({ cam, blur }) => (
     <Layer cam={cam} depth={0.6}>
       <rect x={-300} y={-200} width={1700} height={1300} fill="#cfe6dd" />
       <rect x={-300} y={620} width={1700} height={500} fill="#8fc3b3" /><path d="M-300 620H1400" {...S} />
-      <g><rect x={90} y={120} width={250} height={380} fill="#fffdf4" {...S} />{['E', 'F P', 'T O Z', 'L P E D'].map((t, i) => (<text key={t} x={215} y={210 + i * 78} textAnchor="middle" fontFamily="InterSub" fontWeight={700} fontSize={88 - i * 17} fill={INK}>{t}</text>))}</g>
       <path d="M440 60H1300" {...S} strokeWidth={14} />
       {range(8).map((i) => (<path key={i} d={`M${480 + i * 96} 66q48 26 96 0V880q-48 26 -96 0Z`} fill={i % 2 ? '#5fa7c4' : '#78bbd4'} {...S} strokeWidth={7} />))}
       <g transform="translate(200 900)"><rect x={-90} y={-170} width={180} height={170} rx={14} fill="#f6f1e2" {...S} /><rect x={-60} y={-206} width={120} height={40} rx={8} fill="#c93a2a" {...S} /><path d="M-50 -90H50M-50 -50H30" stroke={INK} strokeWidth={9} opacity={0.5} /></g>
@@ -128,7 +123,7 @@ export const RuangTamu: React.FC<LocProps> = ({ cam, blur }) => (
       <rect x={-300} y={-200} width={1700} height={1300} fill="#8fb39a" />
       {range(24).map((i) => (<path key={i} d={`M${-300 + i * 74} -200V1040`} stroke="#7ea189" strokeWidth={22} />))}
       <Window x={20} y={240} w={330} h={400} curtain="#c9553f" />
-      <Frame x={690} y={170} w={260} h={190} /><Frame x={980} y={230} w={170} h={220} c="#f3d9a0" />
+      
       <rect x={-300} y={990} width={1700} height={52} fill="#f3ead2" {...S} />
       <Floor a="#b9793f" b="#a3672f" />
       <g><path d="M560 760Q560 690 640 690H1180Q1260 690 1260 760V1000H560Z" fill="#3f6f9a" {...S} /><path d="M910 700V900" {...S} /><rect x={520} y={860} width={760} height={190} rx={40} fill="#4d83b3" {...S} /><rect x={490} y={800} width={110} height={270} rx={46} fill="#3f6f9a" {...S} /></g>
