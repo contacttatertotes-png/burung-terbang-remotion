@@ -6,3 +6,5 @@
 - **Gambar:** semua orisinal, digambar dari kode. Jangan ambil aset dari video referensi.
 - **Alur:** kirim storyboard, VO, dan daftar kekurangan dulu. Tunggu persetujuan sebelum membenahi atau render penuh.
 - **Suara pemilik:** privat. Jangan commit atau unggah rekaman referensi. Jangan jalankan VoxCPM2 bersamaan dengan Remotion.
+- **Cover:** composition `UlarCover` (`src/ular/Cover.tsx`). Logo putih kiri atas, tiga baris judul Poppins 800 di tengah (baris 2 kuning), subjek besar di bawahnya. Tanda baca boleh di cover.
+- **Caption:** 50 sampai 100 kata di luar hashtag, plus 5 hashtag.
