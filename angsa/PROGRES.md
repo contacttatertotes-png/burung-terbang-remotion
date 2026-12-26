@@ -13,11 +13,11 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Disetujui pemilik ("Oke lanjut produksi videonya", VO pembuka P1=57)
 
 ## Tahap 2
-- x] SFX variatif, semua klip dicek bunyinya
-- x] Render dan mix selesai
-- x] Kamera diukur dan masuk target
-- x] Lembar gambar video jadi dilihat sendiri
-- x] Video, cover, dan caption dikirim bersama
+- [x] SFX variatif, semua klip dicek bunyinya
+- [x] Render dan mix selesai
+- [x] Kamera diukur dan masuk target
+- [x] Lembar gambar video jadi dilihat sendiri
+- [x] Video, cover, dan caption dikirim bersama (menunggu tanggapan pemilik)
 
 ## Koreksi pemilik
 Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).

@@ -33,7 +33,7 @@ amb('forest-4', '5A', -35); put('swish-medium', p['5A'] + .05, L, -.6); put('swi
 # 9 angsanya di belakang
 amb('wind-4', '5B', -35); put('creak2', p['5B'] + .12, L, -.7, .7); put('riser-1s-soft', p['5B'] + .3, L, .3); telapak('5B', .3, L, .2, .7, .5); put('hiss-4', p['5B'] + 1.0, M, .5); put('gasp-2', w('5B', 'belakang', 1.82) + .1, M, -.4); put('heartbeat-1', p['5B'] + 1.5, M, 0, .5); put('sting-3', p['5B'] + 2.05, L, .3, .55)
 # 10 pantat disosor
-t = w('6A', 'disosor', .56); amb('forest-1', '6A', -36); put('whoosh-fast-medium', t - .2, M, -.4); put('eat-2', t, K, .2, .3, peak=True); put('slap-1', t + .01, K, .2); put('088-boing', t + .1, M, .4, .9); put('scream-1', t + .16, L, .4, .6); put('wing_flap-2', p['6A'] + .1, M, -.5); put('leaves-3', t + .4, L, -.5); honk(p['6A'] + 1.05, M, -.4, .3)
+t = w('6A', 'disosor', .56); amb('forest-1', '6A', -36); put('whoosh-fast-medium', t - .2, M, -.4); put('eat-2', t, K, .2, .3, peak=True); put('slap-1', t + .01, K, .2); put('087-boing', t + .1, M, .4); put('scream-1', t + .14, L, .4, .6, off=.38); put('wing_flap-2', p['6A'] + .1, M, -.5); put('leaves-3', t + .4, L, -.5); honk(p['6A'] + 1.05, M, -.4, .3)
 # 11 sandal mental
 c = w('6B', 'copot', .4); amb('wind-1', '6B', -36, 3); put('pop-large-out', p['6B'] + .04, M, -.2); put('091-slide-whistle', p['6B'] + .08, L, -.2, .6); put('whoosh-5', p['6B'] + .25, L, -.3); put('dropLeather', c + .02, M, -.2)
 for i in range(4): put(f'footstep_carpet_00{i}', p['6B'] + .05 + i * .25, M, .3)
@@ -42,10 +42,10 @@ telapak('6B', .17, L, .1, -.6, -.4)
 t = p['6C']; amb('water_flow-1', '6C', -35); put('faller-1s-strong', t - .12, L, 0, .22); put('splash-5', t + .03, K); put('impactSoft_heavy_002', t + .02, K); put('props-splash', t + .14, M, .3); put('bubbles-2', t + .5, M, -.2, .8); put('splash-3', t + .72, L, .4, .5); put('drip-4', t + 1.05, L, -.5, .25)
 # 13 masih nyosor, dari mata korban
 t = p['7']; amb('water_flow-3', '7', -36)
-for i, d in enumerate((.18, .66, 1.15, 1.62)): put('swipe-fast-firm', t + d, L, -.2 + i * .15); put(('chop_food-2', 'chop_food-4', 'chop_food-1', 'chop_food-6')[i], t + d + .06, M, -.1 + i * .1, .2, peak=True)
+for i, d in enumerate((.18, .66, 1.15, 1.62)): put('swipe-fast-firm', t + d, L, -.2 + i * .15); put(('chop_food-2', 'chop_food-4', 'chop_food-1', 'chop_food-6')[i], t + d + .06, M, -.1 + i * .1, .2, off=(.98, 0, 0, 0)[i], peak=True)
 honk(t + .36, M, .2, .32); put('chicken-3', t + 1.35, L, -.2, .45, off=1.1); put('hiss-2', t + .85, L, .4); put('drip-2', t + .5, L, -.7, .3); put('breath-1', t + 1.72, L, -.1, .3)
 # 14 temennya nyamperin
-t = p['8A']; amb('crickets-4', '8A', -37); langkah('8A', 'concrete', .52, M, .15, .1, .1); put('shimmer-medium-soft', t + .1, L, 0, 1.4); put('cloth4', t + .6, L, -.5); put('cloth2', t + 1.7, L, .5); put('hiss-3', t + .95, L, -.6); put('foley-fabric-slide', w('8A', 'dilebarin', 1.9), M, .2); put('bass-808-short', t + .02, M); put('bird-5', t + 2.2, -32, .8, .6)
+t = p['8A']; amb('crickets-4', '8A', -37); langkah('8A', 'concrete', .52, M, .15, .1, .1); put('shimmer-medium-soft', t + .1, L, 0, 1.4); put('cloth4', t + .6, L, -.5); put('cloth2', t + 1.7, L, .5); put('hiss-3', t + .95, L, -.6); put('foley-fabric-slide', w('8A', 'dilebarin', 1.9), M, .2); put('bass-808-short', t + .02, M); put('bird-5', t + 2.2, -32, .8, .6, off=1.8)
 # 15 angsa mundur
 t = p['8B']; amb('crickets-4', '8B', -37, 3); telapak('8B', .33, M, .15, .4, .7); langkah('8B', 'concrete', .62, L, .3, -.4, -.4); put('duck-1', t + .3, M, .5); put('transform-deflate', w('8B', 'mundur', .8), L, .5, .7); put('leaves-5', t + 1.2, L, .8, .5); put('cloth3', t + 1.45, L, -.4)
 # 16 jadi gini: malam
@@ -71,11 +71,11 @@ t = p['13A']; amb('forest-2', '13A', -35, 3); put('leaves-2', t + .05, M, -.4, .
 # 25 dobel
 t = w('13B', 'dobel', .54); put('bass-rumble-medium', p['13B'], M, 0, nxt['13B'] - p['13B'], .02, .06); put('hiss-4', p['13B'] + .05, M, -.4); honk(p['13B'] + .3, L, -.5, .25); put('pop-medium-in', t - .06, M, .4); put('impact-heavy-soft', t, K); honk(t + .3, K, .4, .36); put('chicken-3', t + .36, M, -.4, .3, off=1.1)
 # 26 selamat, belepotan
-t = p['14A']; amb('crickets-4', '14A', -36); put('drip-1', t + .1, M, -.4, .3); put('slime_001', t + .3, L, .3, .4); put('drip-3', t + .62, L, .4, .3); put('038-ding', w('14A', 'selamat', .92) + .06, M, .3); put('squish-2', t + .45, L, -.2); put('props-drip', t + 1.2, L, -.5); put('cloth2', t + .14, L, .3)
+t = p['14A']; amb('crickets-4', '14A', -36); put('drip-1', t + .1, M, -.4, .4, off=4.3); put('slime_001', t + .3, L, .3, .4); put('drip-3', t + .62, L, .4, .4, off=3.6); put('038-ding', w('14A', 'selamat', .92) + .06, M, .3); put('squish-2', t + .45, L, -.2); put('props-drip', t + 1.2, L, -.5); put('cloth2', t + .14, L, .3)
 # 27 sandal masih di gang
-t = p['14B']; amb('wind-2', '14B', -35, 3); put('dropLeather', w('14B', 'sandalnya', .16) + .02, M, -.1); put('arrow-2', t + .36, L, -.1, .5); put('impactWood_light_003', t + .56, L, -.1); put('move-bounce', t + .7, L, -.1, .5); telapak('14B', .5, L, .5, .5, .5); honk(t + 1.3, L, .5, .28)
+t = p['14B']; amb('wind-2', '14B', -35, 3); put('dropLeather', w('14B', 'sandalnya', .16) + .02, M, -.1); put('arrow-2', t + .36, L, -.1, .5, off=.55); put('impactWood_light_003', t + .56, L, -.1); put('move-bounce', t + .7, L, -.1, .5); telapak('14B', .5, L, .5, .5, .5); honk(t + 1.3, L, .5, .28)
 # 28 nggak ada yang berani
-t = p['14C']; amb('crickets-4', '14C', -36, 3); put('swish-soft', t + .12, M, -.7); put('footstep_wood_002', t + .2, L, -.6); put('footstep_wood_004', t + .42, L, -.6); put('ice-2', t + .6, -31, -.5, .4); put('duck-1', w('14C', 'ngambil', .6) + .35, M, .4); put('gasp-3', t + .74, L, -.6, .4)
+t = p['14C']; amb('crickets-4', '14C', -36, 3); put('swish-soft', t + .12, M, -.7); put('footstep_wood_002', t + .2, L, -.6); put('footstep_wood_004', t + .42, L, -.6); put('foley-fabric-touch', t + .6, L, -.5); put('duck-1', w('14C', 'ngambil', .6) + .35, M, .4); put('gasp-3', t + .74, L, -.6, .4)
 # 29-30 pertanyaan penutup: sepi, biar pertanyaannya jelas
 amb('forest-4', '15A', -36, 3); telapak('15A', .5, -30, .2); put('whoosh-slow-soft', p['15A'], L, 0, .6)
 amb('forest-4', '15B', -36, 1); put('swipe-medium-soft', p['15B'] + .02, L, -.4); put('cloth1', w('15B', 'apa', .82) + .02, -29, .5); honk(T - .42, L, 0, .3)
