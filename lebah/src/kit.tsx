@@ -12,19 +12,7 @@ export const rnd = (s: string, a: number, b: number) => a + random(s) * (b - a);
 export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const useKey = () => useId().replace(/:/g, '');
 
-/** Dua baris: Indonesia lalu Inggris. Kata kunci ditulis *begini* dan jadi kuning. */
-export const Subtitle: React.FC<{ id: string; en: string }> = ({ id, en }) => {
-  const isi = (s: string) => s.split('*').map((p, i) => <tspan key={i} fill={i % 2 ? '#fad146' : '#fffdf6'}>{p}</tspan>);
-  const t = { x: 540, textAnchor: 'middle' as const, fontFamily: 'Sub', fontWeight: 900, stroke: '#2a1a10', strokeLinejoin: 'round' as const, paintOrder: 'stroke', xmlSpace: 'preserve' as const };
-  return (
-    <svg viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, filter: 'drop-shadow(0 3px 7px rgba(20,10,0,.6))' }}>
-      <text {...t} y={1392} fontSize={72} strokeWidth={10}>{isi(id)}</text>
-      <text {...t} y={1455} fontSize={44} strokeWidth={8}>{isi(en)}</text>
-    </svg>
-  );
-};
-
-type P = [number, number];
+export type P = [number, number];
 /** Ruas badan boneka: dua lingkaran beda jari-jari yang disatukan, satu sisi gelap, garis tepi tipis */
 export const Ruas: React.FC<{ a: P; b: P; r: [number, number]; c: string; d: string; o: string; sisi?: 1 | -1; datar?: boolean }> = ({ a, b, r, c, d, o, sisi = 1, datar }) => {
   const k = useKey();
@@ -48,10 +36,11 @@ export type Look = { skin: string; skinL: string; skinD: string; tepi: string; h
 export const A: Look = { skin: '#cf9566', skinL: '#dba679', skinD: '#b0774c', tepi: '#7d4d2e', hair: '#2c1c17', hairL: '#4a332a' };
 export const B: Look = { skin: '#a66c47', skinL: '#b57b55', skinD: '#875233', tepi: '#5a321d', hair: '#1f1716', hairL: '#3b2d2a' };
 
+export type Mulut = 'teriak' | 'ngap' | 'senyum' | 'kembung' | 'datar' | 'meringis';
 /** Kepala lonjong dewasa. Lebar muka 100, dagu y=88, puncak rambut y=-92. */
-export const Kepala: React.FC<{ l: Look; mata?: P; mulut: 'teriak' | 'ngap' | 'senyum'; basah?: boolean; caping?: boolean }> = ({ l, mata = [0, 0], mulut, basah, caping }) => {
+export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean; caping?: boolean; hadap?: number; bengkak?: boolean; rapat?: boolean }> = ({ l, mata = [0, 0], mulut, basah, caping, hadap = 0, bengkak, rapat }) => {
   const k = useKey();
-  const senyum = mulut === 'senyum';
+  const senyum = mulut === 'senyum' || !!rapat;
   const muka = 'M-49-44C-50-20-49 6-46 20C-41 46-31 66-20 80Q-12 89 0 89Q12 89 20 80C31 66 41 46 46 20C49 6 50-20 49-44C40-74-40-74-49-44Z';
   return (
     <g>
@@ -68,6 +57,7 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: 'teriak' | 'ngap' | 's
       {basah
         ? <><path d="M-53 2C-61-50-46-92 0-95C46-92 61-50 53 2L46-18L43-36L37-14L30-40L22-20L13-44L4-22L-6-45L-14-24L-23-42L-30-12L-37-38L-43-20L-46 8Z" fill={l.hair} /><path d="M-34-60C-22-78 2-84 20-76M-24-50C-14-64 6-68 18-62M30-66Q40-54 42-40" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></>
         : <><path d="M-51-10C-57-52-46-90 0-93C46-90 57-52 51-10L46-18C46-32 43-42 38-50C22-44 6-56-12-50C-26-46-34-50-39-46C-43-38-45-28-46-18Z" fill={l.hair} /><path d="M-34-62C-24-78-4-84 12-80M-20-60C-8-70 12-72 26-66" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></>}
+      <g transform={`translate(${hadap * 9} 0)`}>
       {/* mata almond: kelopak atas tebal */}
       {[-1, 1].map((s) => {
         const e = senyum ? 'M-13 2Q-3-7 13-1Q4 6-5 5Z' : 'M-14 3Q-5-12 7-9Q12-7 14-2Q8 9-3 9Q-10 8-14 3Z';
@@ -82,12 +72,18 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: 'teriak' | 'ngap' | 's
           </g>
         );
       })}
+      {l === B && <path d="M-22 41Q-10 33 1 38Q12 33 24 40Q12 45 1 43Q-10 46-22 41Z" fill={l.hair} />}
       {/* hidung: sisi gelap dan dua lubang */}
       <path d="M8-10L13 26Q10 32 3 32Q6 14 4-8Z" fill={l.skinD} opacity={0.85} /><path d="M-10 28Q0 36 12 28" stroke={l.skinD} strokeWidth={2.2} fill="none" strokeLinecap="round" />
       <ellipse cx={-5} cy={30} rx={3} ry={2} fill={l.tepi} /><ellipse cx={6} cy={30} rx={3} ry={2} fill={l.tepi} />
-      {senyum
+      {mulut === 'kembung' && <><ellipse cx={-31} cy={42} rx={17} ry={19} fill={l.skinL} stroke={l.tepi} strokeWidth={1.3} /><ellipse cx={32} cy={42} rx={17} ry={19} fill={l.skin} stroke={l.tepi} strokeWidth={1.3} /><path d="M-7 52Q0 47 8 52Q1 58-7 52Z" fill="#8a4136" stroke="#3b130d" strokeWidth={1.6} /></>}
+      {mulut === 'datar' && <path d="M-13 53Q2 49 16 53" stroke="#3b130d" strokeWidth={3} fill="none" strokeLinecap="round" />}
+      {mulut === 'meringis' && <><path d="M-20 46Q0 40 20 46Q23 60 17 64Q0 69-17 64Q-23 60-20 46Z" fill="#fffaf0" stroke="#3b130d" strokeWidth={2.4} /><path d="M-20 55H21M-11 44V65M-1 43V67M9 44V65" stroke="#6d5a50" strokeWidth={1.4} /></>}
+      {bengkak && <g fill="#d9694e" stroke="#a33f2c" strokeWidth={1}><ellipse cx={-26} cy={24} rx={15} ry={12} opacity={0.9} /><ellipse cx={3} cy={25} rx={11} ry={10} /><ellipse cx={27} cy={-30} rx={12} ry={9} opacity={0.9} /></g>}
+      {mulut === 'senyum'
         ? <><path d="M-17 48Q2 53 21 45Q15 66 1 66Q-12 65-17 48Z" fill="#51170f" stroke="#3b130d" strokeWidth={1.6} /><path d="M-13 49.500Q2 54 17 47.500L14 56Q1 60-10 56Z" fill="#fffaf0" /></>
-        : <><path d={mulut === 'ngap' ? 'M-12 47Q0 38 12 47Q17 60 10 72Q0 80-10 72Q-17 60-12 47Z' : 'M-15 46Q0 38 15 46Q14 62 6 74Q0 79-6 74Q-14 62-15 46Z'} fill="#3d100c" stroke="#2b0b08" strokeWidth={1.6} /><path d="M-10 46Q0 41 10 46L8 50Q0 47-8 50Z" fill="#fffaf0" /><path d="M-6 71Q0 62 6 71Q0 77-6 71Z" fill="#bf4a43" /></>}
+        : (mulut === 'teriak' || mulut === 'ngap') && <><path d={mulut === 'ngap' ? 'M-12 47Q0 38 12 47Q17 60 10 72Q0 80-10 72Q-17 60-12 47Z' : 'M-15 46Q0 38 15 46Q14 62 6 74Q0 79-6 74Q-14 62-15 46Z'} fill="#3d100c" stroke="#2b0b08" strokeWidth={1.6} /><path d="M-10 46Q0 41 10 46L8 50Q0 47-8 50Z" fill="#fffaf0" /><path d="M-6 71Q0 62 6 71Q0 77-6 71Z" fill="#bf4a43" /></>}
+      </g>
       {caping && (
         <g>
           <path d="M-50-38Q0-24 50-38L44-14Q0-32-44-14Z" fill="#3a2012" opacity={0.35} />
@@ -204,6 +200,26 @@ export const Awan: React.FC<{ x: number; y: number; s: number; k: string }> = ({
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M-140 30Q0 46 150 30L120 0Q0-40-110 0Z" fill="#e4edf1" />{range(8).map((i) => <circle key={i} cx={-104 + i * 30} cy={12} r={24} fill="url(#bola)" />)}
     {range(17).map((i) => { const u = i / 16, a = -140 + u * 290, puncak = Math.sin(u * 3.1) ** 0.8; return { a, b: 14 - rnd(`${k}b${i}`, 0, 62) * puncak, r: 17 + puncak * rnd(`${k}r${i}`, 10, 32) }; }).sort((p, q) => p.b - q.b).map((o, i) => <circle key={i} cx={o.a} cy={o.b} r={o.r} fill="url(#bola)" />)}
+  </g>
+);
+
+/** Logo channel sebagai bentuk berwarna */
+export const Logo: React.FC<{ x: number; y: number; w: number; color: string }> = ({ x, y, w, color }) => {
+  const id = useKey();
+  return (
+    <g transform={`translate(${x} ${y}) scale(${w / 803}) translate(-736.5 -697)`}>
+      <mask id={id} maskUnits="userSpaceOnUse" x={335} y={288} width={803} height={818}><image href={staticFile('brand/logo-sato.jpg')} width={1408} height={1408} /></mask>
+      <rect x={335} y={288} width={803} height={818} fill={color} mask={`url(#${id})`} />
+    </g>
+  );
+};
+/** Papan kayu gantung, tengah atas di 0,0 */
+export const Papan: React.FC<{ x: number; y: number; s: number; r?: number }> = ({ x, y, s, r = 1.5 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s}) rotate(${r})`}>
+    <path d="M-62 0V44M62 0V44" stroke="#5b4a35" strokeWidth={5} />
+    <rect x={-100} y={40} width={200} height={206} rx={9} fill="#5e3a1e" /><rect x={-91} y={49} width={182} height={188} rx={5} fill="#7d5130" />
+    {range(5).map((i) => <path key={i} d={`M-91 ${84 + i * 34}Q0 ${80 + (i % 2) * 9 + i * 34} 91 ${84 + i * 34}`} stroke="#694223" strokeWidth={2} fill="none" />)}
+    <Logo x={0} y={143} w={156} color="#fbeecb" />
   </g>
 );
 
