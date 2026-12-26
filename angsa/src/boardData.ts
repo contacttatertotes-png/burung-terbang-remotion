@@ -3,7 +3,7 @@ import * as S from './Adegan';
 
 export type Panel = { no: string; lokasi: string; line: number; early?: boolean; shot: React.FC; rep: number; subs: [string, string][]; show: number; kamera: string; gerak: string; transisi: string; sfx: string };
 /** frame yang dipotret buat storyboard */
-const REP: Record<string, number> = { '1A': 20, '1B': 24, '2': 16, '3B': 16, '4B': 34, '5B': 34, '6A': 17, '6B': 12, '6C': 10, '7': 6, '8B': 24, '9A': 26, '9B': 40, '10': 18, '12B': 18, '12C': 24, '13A': 34, '13B': 32, '14A': 18, '14C': 26, '15B': 40 };
+const REP: Record<string, number> = { '1A': 20, '1B': 24, '2': 16, '3B': 16, '4B': 34, '5B': 34, '6A': 17, '6B': 12, '6C': 10, '7': 6, '8B': 24, '9A': 26, '9B': 40, '10': 18, '11B': 32, '12B': 18, '12C': 24, '13A': 34, '13B': 32, '14A': 18, '14C': 26, '15B': 40 };
 const p = (no: string, line: number, shot: React.FC, lokasi: string, subs: [string, string][], show: number, kamera: string, gerak: string, sfx: string, transisi = 'Hard cut'): Panel => ({ no, line, shot, lokasi, subs, show, kamera, gerak, sfx, transisi, rep: REP[no] ?? 14 });
 
 export const BOARD: Panel[] = [
@@ -26,7 +26,7 @@ export const BOARD: Panel[] = [
   p('9B', 9, S.Ngembang, 'Gang malam', [['ngembangin sayap', 'it opens its wings'], ['biar keliatan gede', 'to look bigger']], 1, 'Depan, dari bawah', 'Sayap kebuka, panah ukuran', 'Sayap ngembang'),
   p('10', 10, S.Niru, 'Dua sisi', [['Temennya cuma niru', 'His friend just copied it']], 0, 'Layar dibagi dua', 'Ngembang barengan', 'Dua kibasan'),
   p('11A', 11, S.LariAtas, 'Gang dari atas', [['Kalau kamu lari', 'If you run']], 0, 'Tegak lurus dari atas', 'Dikejar dari belakang', 'Langkah, kepak'),
-  p('11B', 11, S.SelaKaki, 'Gang, sela kaki', [['angsanya malah makin semangat ngejar', 'it just chases you harder']], 0, 'Kamera di tanah', 'Angsa ngebut di sela kaki', 'Kaki angsa cepat, honk'),
+  p('11B', 11, S.SelaKaki, 'Gang, sela kaki', [['angsanya malah makin', 'the goose just gets'], ['semangat ngejar', 'more eager to chase']], 1, 'Kamera di tanah', 'Angsa ngebut di sela kaki', 'Kaki angsa cepat, honk'),
   p('12A', 12, S.Hadapin, 'Gang pagi', [['Jadi hadapin dia', 'So face it']], 0, 'Dari balik bahu', 'Saling tatap', 'Angin, burung pagi'),
   p('12B', 12, S.LebarTangan, 'Gang pagi', [['lebarin tangan', 'spread your arms']], 0, 'Medium depan', 'Tangan ngebuka', 'Kain baju'),
   p('12C', 12, S.MundurPelan, 'Gang pagi', [['terus mundur pelan-pelan', 'and back away slowly']], 0, 'Samping', 'Mundur, panah putus-putus', 'Langkah pelan'),

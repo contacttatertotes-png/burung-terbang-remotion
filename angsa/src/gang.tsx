@@ -25,7 +25,7 @@ export const Gang: React.FC<{ k: string; h?: number; vx?: number; m?: Suasana; m
       {range(26).map((i) => { const d = rnd(`${k}bt${i}`, 0.7, 3.4), a = rnd(`${k}bu${i}`, -430, 430); return <ellipse key={i} cx={vx + a / d} cy={h + H / d} rx={rnd(`${k}bv${i}`, 12, 46) / d} ry={rnd(`${k}bw${i}`, 3, 9) / d} fill={i % 2 ? '#a69e8a' : '#ebe6d8'} opacity={0.7} />; })}
       <path d={`M${P(got, 9, 0, 470)}L${P(got, 9, 0, 590)}L${P(got, 0.6, 0, 590)}L${P(got, 0.6, 0, 470)}Z`} fill="#2f3f3a" /><path d={`M${P(got, 9, 0, 505)}L${P(got, 9, 0, 580)}L${P(got, 0.6, 0, 580)}L${P(got, 0.6, 0, 505)}Z`} fill="#5d7f74" /><path d={`M${P(got, 9, 0, 462)}L${P(got, 0.6, 0, 462)}`} stroke="#efe9da" strokeWidth={6} />
       {([-1, 1] as const).map((z) => range(6).map((j) => {
-        const i = 5 - j, a = DS[i], b = DS[i + 1], c = CAT[(i * 2 + (z > 0 ? 3 : 0) + mulai) % CAT.length], T = 1750 + rnd(`${k}h${z}${i}`, 0, 330), e = (u: number) => 1 / (1 / a + (1 / b - 1 / a) * u);
+        const i = 5 - j, a = DS[i], b = DS[i + 1], c = CAT[(i * 2 + (z > 0 ? 3 : 0) + mulai) % CAT.length], T = 1800 + rnd(`${k}h${z}${i}`, 0, 110), e = (u: number) => 1 / (1 / a + (1 / b - 1 / a) * u);
         return (
           <g key={`${z}${i}`}>
             <path d={Q(z, a, b, 0, T)} fill={z < 0 ? c[0] : c[1]} /><path d={Q(z, a, b, 0, 260)} fill={c[2]} opacity={0.75} /><path d={Q(z, e(0.9), b, 0, T)} fill={c[2]} opacity={0.35} />

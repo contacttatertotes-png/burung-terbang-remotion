@@ -73,12 +73,12 @@ export const Lengan: React.FC<{ b: Baju; bahu: P2; g: Lgn; sisi: 1 | -1; bagian?
     : <>{tangan}<Badan t={t} r={R} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{lengan}</>;
 };
 
-const Muka: React.FC<{ b: Baju; mulut: Mulut; mata: P2; hadap?: number; bengkak?: boolean; basah?: boolean; x?: number; y?: number; r?: number; punggung?: boolean }> = ({ b, mulut, mata, hadap, bengkak, basah, punggung, x = 0, y = -660, r = -2 }) => (
-  <g transform={`translate(${x} ${y}) scale(.9) rotate(${r})`}><Kepala l={b.l} mulut={mulut} mata={mata} caping={b.caping} peci={b.peci} hadap={hadap} bengkak={bengkak} basah={basah} punggung={punggung} /></g>
+const Muka: React.FC<{ b: Baju; mulut: Mulut; mata: P2; hadap?: number; bengkak?: boolean; basah?: boolean; x?: number; y?: number; r?: number; punggung?: boolean; tenang?: boolean }> = ({ tenang, b, mulut, mata, hadap, bengkak, basah, punggung, x = 0, y = -660, r = -2 }) => (
+  <g transform={`translate(${x} ${y}) scale(.9) rotate(${r})`}><Kepala rapat={tenang} l={b.l} mulut={mulut} mata={mata} caping={b.caping} peci={b.peci} hadap={hadap} bengkak={bengkak} basah={basah} punggung={punggung} /></g>
 );
 
 /** Orang menghadap depan. Telapak kaki di y=0, puncak kepala sekitar -770. langkah = fase lari ke arah kamera */
-export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: number; mulut?: Mulut; mata?: P2; hadap?: number; miring?: number; bengkak?: boolean; basah?: boolean; tangan: [Lgn, Lgn]; kaki?: [P2, P2] | null; langkah?: number; kangkang?: number; copot?: 0 | 1; bayang?: boolean; tarik?: number; punggung?: boolean; alat?: React.ReactNode; children?: React.ReactNode }> = ({ b, x, y, s, r = 0, mulut = 'datar', mata = [0, 0], hadap, miring = -2, bengkak, basah, tangan, kaki, langkah, kangkang: kk = 0, copot, bayang = true, tarik = 0, punggung, alat, children }) => {
+export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: number; mulut?: Mulut; mata?: P2; hadap?: number; miring?: number; bengkak?: boolean; basah?: boolean; tangan: [Lgn, Lgn]; kaki?: [P2, P2] | null; langkah?: number; kangkang?: number; copot?: 0 | 1; tenang?: boolean; bayang?: boolean; tarik?: number; punggung?: boolean; alat?: React.ReactNode; children?: React.ReactNode }> = ({ b, x, y, s, r = 0, mulut = 'datar', mata = [0, 0], hadap, miring = -2, bengkak, basah, tangan, kaki, langkah, kangkang: kk = 0, copot, tenang, bayang = true, tarik = 0, punggung, alat, children }) => {
   const { l, baju: [c, cl, cd, co], celana: [k, kd, ko], sepatu, kemeja } = b;
   const naik = langkah === undefined ? 0 : Math.abs(Math.sin(langkah)) * -14;
   const lgn = (i: 0 | 1, bagian?: 'pangkal' | 'ujung') => <Lengan bagian={bagian} b={b} bahu={[i ? 58 : -58, -528]} g={tangan[i]} sisi={i ? 1 : -1} />;
@@ -110,7 +110,7 @@ export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: num
           <><path d="M0-566V-318" stroke={co} strokeWidth={2.400} opacity={0.6} />{range(5).map((i) => <circle key={i} cx={5} cy={-540 + i * 46} r={3.600} fill="#f4ecd8" />)}<path d="M-32-598L-3-562L-26-540L-46-584Z" fill={cl} /><path d="M32-598L3-562L26-540L46-584Z" fill={c} stroke={co} strokeWidth={1} strokeOpacity={0.5} /><path d="M-56-508H-24V-472L-40-465L-56-472Z" fill="none" stroke={co} strokeWidth={1.600} opacity={0.55} /></>
         ) : tarik ? null : <path d="M-35-593Q0-556 35-593L30-600Q0-572-30-600Z" fill={cd} />}
         </g>
-        <Muka b={b} mulut={mulut} mata={mata} hadap={hadap} bengkak={bengkak} basah={basah} punggung={punggung} r={miring} />
+        <Muka b={b} mulut={mulut} mata={mata} hadap={hadap} bengkak={bengkak} basah={basah} punggung={punggung} r={miring} tenang={tenang} />
         {tarik > 0 && <g transform={`translate(0 ${46 + (1 - tarik) * 60})`}><path d={`M-54-690Q0-674 54-690L${66} -606Q40-566 0-564T-66-606Z`} fill={c} /><path d="M18-681Q40-684 54-690L66-606Q46-574 20-567Q34-622 18-681Z" fill={cd} opacity={0.7} /><path d="M-54-690Q0-674 54-690" stroke={cl} strokeWidth={7} fill="none" /><path d="M-34-672L-20-600M-4-670L-3-592M32-674L18-598" stroke={co} strokeWidth={2.200} opacity={0.5} /></g>}
         {alat}{tangan[0].atas && lgn(0, 'ujung')}{tangan[1].atas && lgn(1, 'ujung')}
         {children}

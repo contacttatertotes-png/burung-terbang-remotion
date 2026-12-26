@@ -10,7 +10,7 @@ const SampulLatar: React.FC = () => (
   <Frame>
     <Gang k="cv" h={760} jemur={false} />
     <rect width={1080} height={1920} fill="#0d2338" opacity={0.3} />
-    <AngsaDepan x={540} y={1600} s={1.75} sayap={1} kp={[0, -270]} sk={1.6} mangap={1} />
+    <AngsaDepan x={540} y={1660} s={1.75} sayap={1} kp={[0, -262]} sk={1.6} mangap={1} />
   </Frame>
 );
 

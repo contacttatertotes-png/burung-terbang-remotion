@@ -76,12 +76,12 @@ export const MukaAngsa: React.FC<{ mangap?: number; lirik?: number }> = ({ manga
 );
 
 /** Angsa dari depan, telapak y=0. sayap 0..1. kp = posisi muka (tegak: 0,-400; nyosor ke kamera: 0,-150). */
-export const AngsaDepan: React.FC<{ x: number; y: number; s: number; sayap?: number; kp?: P2; sk?: number; mangap?: number; fase?: number; lirik?: number; bayang?: boolean }> = ({ x, y, s, sayap = 0, kp = [0, -400], sk = 1, mangap = 1, fase, lirik, bayang = true }) => {
+export const AngsaDepan: React.FC<{ x: number; y: number; s: number; sayap?: number; kp?: P2; sk?: number; mangap?: number; fase?: number; lirik?: number; bayang?: boolean; tanpaKaki?: boolean }> = ({ tanpaKaki, x, y, s, sayap = 0, kp = [0, -400], sk = 1, mangap = 1, fase, lirik, bayang = true }) => {
   const f = useCurrentFrame(), g = Math.sin(f / 3) * 4 * sayap, L = kubik([0, -190], [kp[0] * 0.2 + 34, -290], [kp[0] * 0.7 - 26, kp[1] + 60], [kp[0], kp[1] + 14]);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       {bayang && <ellipse cy={4} rx={150 + sayap * 80} ry={24} fill="url(#bay)" />}
-      {[-1, 1].map((z) => { const u = fase === undefined ? 0 : Math.max(0, Math.sin(fase + (z > 0 ? Math.PI : 0))) * 34; return <g key={z} transform={`translate(${z * 40} ${-u})`}><path d="M0-110V-10" stroke={JT} strokeWidth={19} /><path d="M0-110V-10" stroke={z > 0 ? JD : JG} strokeWidth={15} /><path d="M0-16C-12-10-26 2-34 12L-14 8L0 14L14 8L34 12C26 2 12-10 0-16Z" fill={z > 0 ? JD : JG} stroke={JT} strokeWidth={2} strokeLinejoin="round" /></g>; })}
+      {!tanpaKaki && [-1, 1].map((z) => { const u = fase === undefined ? 0 : Math.max(0, Math.sin(fase + (z > 0 ? Math.PI : 0))) * 34; return <g key={z} transform={`translate(${z * 40} ${-u})`}><path d="M0-110V-10" stroke={JT} strokeWidth={19} /><path d="M0-110V-10" stroke={z > 0 ? JD : JG} strokeWidth={15} /><path d="M0-16C-12-10-26 2-34 12L-14 8L0 14L14 8L34 12C26 2 12-10 0-16Z" fill={z > 0 ? JD : JG} stroke={JT} strokeWidth={2} strokeLinejoin="round" /></g>; })}
       {sayap > 0.05 && [-1, 1].map((z) => <g key={z} transform={`translate(${z * 66} -236) scale(${z} 1) rotate(${-4 + g})`}><Sayap b={sayap} L={370} dari={-86} sampai={40} /></g>)}
       <path d="M-112-170C-116-250-60-286 0-286S116-250 112-170C106-108 60-84 0-84S-106-108-112-170Z" fill={PU} /><path d="M20-285C78-278 116-240 112-170C106-108 60-84 10-84C62-140 60-230 20-285Z" fill={PT} /><path d="M-92-122C-40-104 40-104 92-122C70-94 40-84 0-84S-70-94-92-122Z" fill={PG} opacity={0.7} /><path d="M-112-170C-116-250-60-286 0-286S116-250 112-170C106-108 60-84 0-84S-106-108-112-170Z" fill="none" stroke={TP} strokeWidth={2} opacity={0.5} />
       {sayap <= 0.05 && [-1, 1].map((z) => <path key={z} d={`M${z * 70}-262C${z * 130}-240 ${z * 138}-150 ${z * 96}-104C${z * 84}-150 ${z * 70}-200 ${z * 70}-262Z`} fill={z > 0 ? PT : '#fdfcf6'} stroke={TP} strokeWidth={2} strokeOpacity={0.5} />)}
@@ -107,8 +107,8 @@ export const AngsaAtas: React.FC<{ x: number; y: number; s: number; r?: number; 
 
 /** Sarung kotak-kotak dibentangkan seperti sayap. Digambar di koordinat Orang. t1/t2 = tangan kiri/kanan, u = seberapa turun. */
 export const Sarung: React.FC<{ t1: P2; t2: P2; u?: number; tinggi?: number; leher?: number }> = ({ t1, t2, u = 1, tinggi = 430, leher = -566 }) => {
-  const f = useCurrentFrame(), id = useId().replace(/:/g, ''), b = Math.sin(f / 5) * 10, H = tinggi * u, x1 = t1[0] - 26, x2 = t2[0] + 26, n = 6;
-  const bawah = range(n).map((i) => { const a = x2 + ((x1 - x2) * i) / n, c = x2 + ((x1 - x2) * (i + 1)) / n, m = (i + 0.5) / n, y = leher + H + Math.sin(m * Math.PI) * 46; return `Q${(a + c) / 2 + b} ${y + 34 + (i % 2) * 12} ${c + b * 0.5} ${i === n - 1 ? t1[1] + H * 0.94 : y - 10}`; }).join('');
+  const f = useCurrentFrame(), id = useId().replace(/:/g, ''), b = Math.sin(f / 5) * 10, H = tinggi * u, x1 = t1[0] - 26, x2 = t2[0] + 26;
+  const bawah = range(25).map((i) => { const m = i / 24, dasar = t2[1] + (t1[1] - t2[1]) * m + H * 0.94; return `L${x2 + (x1 - x2) * m + b * 0.6} ${dasar + Math.sin(m * Math.PI) * 62 + Math.sin(m * Math.PI * 7 + f / 6) * 9}`; }).join('');
   const p = `M${x1} ${t1[1] - 10}Q${(x1 + 0) / 2} ${(t1[1] + leher) / 2 + 22} 0 ${leher}Q${x2 / 2} ${(t2[1] + leher) / 2 + 22} ${x2} ${t2[1] - 10}L${x2 + b * 0.5} ${t2[1] + H * 0.94}${bawah}Z`;
   return (
     <g>

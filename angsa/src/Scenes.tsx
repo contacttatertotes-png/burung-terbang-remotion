@@ -13,7 +13,7 @@ export const Frame: React.FC<{ children: React.ReactNode }> = ({ children }) => 
           <radialGradient id="bay"><stop offset="0" stopColor="#1c3a14" stopOpacity=".7" /><stop offset=".6" stopColor="#1c3a14" stopOpacity=".38" /><stop offset="1" stopColor="#1c3a14" stopOpacity="0" /></radialGradient>
           <radialGradient id="bola" cx=".38" cy=".3" r=".75"><stop offset="0" stopColor="#ffffff" /><stop offset=".6" stopColor="#f6f8f8" /><stop offset="1" stopColor="#c3d3dd" /></radialGradient>
           <radialGradient id="debu"><stop offset="0" stopColor="#d9bd8a" stopOpacity=".8" /><stop offset="1" stopColor="#d9bd8a" stopOpacity="0" /></radialGradient>
-          <radialGradient id="vin" cy=".45" r=".8"><stop offset=".62" stopColor="#10202c" stopOpacity="0" /><stop offset="1" stopColor="#10202c" stopOpacity=".3" /></radialGradient>
+          <radialGradient id="sorot"><stop offset="0" stopColor="#ffe9a8" stopOpacity=".5" /><stop offset=".55" stopColor="#ffe9a8" stopOpacity=".22" /><stop offset="1" stopColor="#ffe9a8" stopOpacity="0" /></radialGradient><radialGradient id="vin" cy=".45" r=".8"><stop offset=".62" stopColor="#10202c" stopOpacity="0" /><stop offset="1" stopColor="#10202c" stopOpacity=".3" /></radialGradient>
         </defs>
         {children}
         <rect width={1080} height={1920} fill="url(#vin)" />
