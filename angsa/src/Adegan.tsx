@@ -88,7 +88,6 @@ export const Lebarin: React.FC = () => {
   return (
     <Frame><Kam laju={0.06} fy={900} dy={-26} dx={14}>
       <Gang k="lb" h={980} mulai={1} jemur={false} />
-      <g transform="translate(170 130) rotate(3)"><Papan x={0} y={0} s={1} r={0} /></g>
       <Bentang x={560} y={1285} s={1.12} u={u} mulut="datar" mata={[0, 0.5]} />
       {t < 0.55 && <Teriak o={1 - t * 1.6} d="M150 700L90 660M132 860H62M960 700L1016 660M980 860H1044" />}
     </Kam></Frame>
