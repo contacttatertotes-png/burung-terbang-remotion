@@ -1,13 +1,15 @@
 """Gabung VO + kunci panel dan subtitle ke waktu kata.
 Pakai: python join_vo.py <kerja> <src/<episode>/filmData.ts>
 <kerja>/pick.json: {"default":"s42","04":"s5","jeda":{"04":0.4}}. Keluar: vo.wav, hits.json, timing.json, filmData.ts"""
-import sys, json, numpy as np, soundfile as sf
+import sys, os, json, numpy as np, soundfile as sf
 W, OUT = sys.argv[1:]; pick = json.load(open(W + "/pick.json")); B = json.load(open(W + "/board.json")); gap = pick.get("jeda", {}); FPS = 30
+# VO per paragraf (ada para.json): jeda di dalam paragraf sudah ada di rekamannya, jadi cuma antar paragraf yang ditambah
+AKHIR = {p["baris"][-1] for p in json.load(open(W + "/para.json")).values()} if os.path.exists(W + "/para.json") else None
 ids = [l.split("\t")[0] for l in open(W + "/lines.txt", encoding="utf8") if l.strip()]; t = 0.; out = []; st = {}; w4 = {}
 for n, i in enumerate(ids):
     sd = pick.get(i, pick["default"]); w, sr = sf.read(f"{W}/clean/{sd}/{i}.wav", dtype="float32"); r = json.load(open(f"{W}/clean/{sd}/r.json"))[i]
     if r.get("beda") or r.get("diff"): print("CEK KATA", i, sd, r.get("beda") or r["diff"])
-    st[int(i)] = t; w4[int(i)] = r["words"]; g = 0 if i == ids[-1] else gap.get(i, .5 if n == 0 else .25)
+    st[int(i)] = t; w4[int(i)] = r["words"]; g = 0 if i == ids[-1] else gap.get(i, (.5 if n == 0 else .25) if AKHIR is None else (.3 if i in AKHIR else 0))
     print(i, sd, "mulai %.2f dur %.2f" % (t, len(w) / sr), "f0", r.get("f0")); out += [w, np.zeros(int(g * sr), "float32")]; t += len(w) / sr + g
 sf.write(W + "/vo.wav", np.concatenate(out), sr, subtype="PCM_16")
 F = lambda x: int(round(x * FPS)); pos = {}; ps = []; subs = []; hits = {}

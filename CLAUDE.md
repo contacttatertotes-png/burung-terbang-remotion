@@ -10,3 +10,7 @@ Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu
 - **Suara pemilik:** privat. Jangan commit atau unggah rekaman referensi. Rekamannya cuma ada di skill `2dsatu` di akun pemilik, bukan di repo. Jangan jalankan VoxCPM2 bersamaan dengan Remotion.
 - **Cover:** composition `UlarCover` (`src/ular/Cover.tsx`). Logo putih kiri atas, tiga baris judul Poppins 800 di tengah (baris 2 kuning), subjek besar di bawahnya. Tanda baca boleh di cover.
 - **Caption:** 50 sampai 100 karakter di luar hashtag, plus 5 hashtag. Tanpa emoji.
+- **Sebelum mulai:** baca `references/kesalahan.md` dan `references/referensi.md` di skill `2dsatu`. Koreksi baru dari pemilik langsung ditulis di file ini.
+- **VO:** rekam per paragraf dengan arahan akting, bukan per kalimat.
+- **Kamera dan badan:** kamera harus terasa hidup, sudut beragam, dan tangan atau badan orang tidak boleh terpotong.
+- **Bahan pribadi:** video referensi, panduan VO, dan contoh jadi cuma ada di skill akun pemilik. Jangan commit.

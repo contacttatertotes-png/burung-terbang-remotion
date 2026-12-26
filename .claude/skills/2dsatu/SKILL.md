@@ -7,6 +7,15 @@ description: 2Dsatu, alur produksi lengkap video animasi 2D vertikal channel "Sa
 
 Bikin video 2D vertikal 1080x1920, 30 fps, sekitar 45–60 detik. Contoh jadi yang sudah disetujui gayanya ada di `assets/template/src/ular/` (episode ular). Balas pemilik pakai bahasa Indonesia santai (gw/lu), singkat, dan tanpa istilah teknis yang tidak perlu.
 
+## Sebelum mulai
+
+Baca ini di setiap episode, walaupun yang diminta cuma satu bagian. Pemilik minta hasilnya konsisten dan kesalahan lama tidak terulang.
+1. `references/kesalahan.md`: semua koreksi pemilik dan kesalahan yang pernah terjadi.
+2. `references/referensi.md`: gaya tiga video referensi beserta angkanya. Lalu lihat `assets/referensi/lembar-*.jpg` dan `assets/contoh-jadi/lembar-ular.jpg` dengan mata sendiri.
+3. `CLAUDE.md` project, yang bisa berisi koreksi lebih baru dari skill ini.
+
+Setelah episode selesai, catat koreksi baru dengan cara di akhir `kesalahan.md`.
+
 ## Aturan pemilik
 
 Ini hasil koreksi langsung dari pemilik. Kalau pesan terbarunya bertentangan, ikuti pesan terbaru dan catat perubahannya di `CLAUDE.md` project.
@@ -17,13 +26,16 @@ Ini hasil koreksi langsung dari pemilik. Kalau pesan terbarunya bertentangan, ik
 - **Watermark jadi bagian adegan:** papan gantung, kalender, pigura, tulisan di baju, dan sejenisnya. Bukan tempelan di pojok, tidak harus selalu muncul. Taruh di 2–3 adegan yang tampil minimal 2 detik.
 - **Subtitle dua baris:** atas Indonesia, bawah Inggris, tanpa tanda baca. Tanda hubung kata ulang dan apostrof Inggris tetap, karena itu ejaan.
 - **Cover:** logo putih kiri atas, tiga baris judul di tengah (baris 2 kuning), subjek besar di bawahnya. Tanda baca boleh.
-- **Caption:** 50–100 karakter di luar hashtag, tanpa emoji, plus 5 hashtag relevan. Hitung karakternya pakai kode, jangan dikira-kira.
+- **Caption:** 50–100 karakter di luar hashtag, tanpa emoji, plus 5 hashtag tentang isi video (bukan shorts, reels, atau nama channel). Hitung karakternya pakai kode, jangan dikira-kira.
+- **Badan karakter utuh:** tangan, siku, dan alat yang dipegang kelihatan wajar.
 - **Tanpa musik**, kecuali pemilik minta.
 - **SFX variatif**, mengikuti gerakan, dan VO tetap paling depan.
 
 ## Suara pemilik itu privat
 
 Rekaman referensi ada di `assets/suara/owner_v2.wav` pada skill yang tersimpan di akun pemilik, atas izin pemilik supaya tidak perlu upload ulang. Salinan skill di repo sengaja tidak punya file itu. Urutan mencari: folder skill ini, lalu `find / -name '*owner_v2.wav' -not -path '/proc/*'` (skill akun biasanya di `~/.claude/skills/`), lalu upload sesi. Kalau tetap tidak ada, minta pemilik upload file yang sama; jangan minta rekaman baru.
+
+`assets/referensi/` dan `assets/contoh-jadi/` juga cuma ada di skill akun pemilik: isinya video orang lain, bahan pribadi, dan suara pemilik. Jangan masuk repo.
 
 Jangan commit, unggah, atau membagikan rekaman itu, dan jangan mengolahnya (denoise, loudnorm, limit). Hasil VO juga tidak masuk repo. Kalau membungkus ulang skill ini, ikutkan rekamannya hanya di file yang dikirim langsung ke pemilik. Skill ini cuma untuk channel milik pemilik suara itu sendiri.
 
@@ -41,7 +53,7 @@ Semua script dijalankan dari folder project. `<py>` = `<alat>/env/bin/python`, d
 VO dan gambar bisa dikerjakan berselang, tapi **jangan jalankan VoxCPM2 bersamaan dengan Remotion atau Chrome**: VoxCPM2 makan sekitar 12 GB RAM dan mesin bisa mati. Selama VO jalan, tulis kode gambar.
 
 1. **Naskah.** Pakai teks pemilik persis, satu baris per kalimat: `kerja/<ep>/lines.txt` berisi `01<TAB>teks`. Kalau ada fakta yang berisiko salah (medis, keselamatan), bilang ke pemilik, jangan diam-diam diubah.
-2. **VO.** Baca `references/vo.md`, lalu `gen_vo.py`, `qa_vo.py`, isi `pick.json`.
+2. **VO.** Baca `references/vo.md`. Rekam per paragraf.
 3. **Adegan.** Baca `references/gambar.md`. Buat `src/<ep>/` berisi `boardData.ts`, `Shots*.tsx`, `Board.tsx`, `Film.tsx`, `Cover.tsx` dengan mencontoh `src/ular/`, dan daftarkan komposisinya di `src/Root.tsx`. Pakai ulang perlengkapan dari `src/ular/` (`lib`, `Man`, `Loc`, `Yard`, `Subtitle`, `Watermark`).
 4. **Kunci waktu ke kata.** `bash <skill>/scripts/dump_board.sh src/<ep>/boardData.ts kerja/<ep>` lalu `<py> <skill>/scripts/join_vo.py kerja/<ep> src/<ep>/filmData.ts`. Cek tiap potongan subtitle cocok dengan kata di kanannya.
 5. **Render panel dan PDF.** `bash <skill>/scripts/storyboard.sh kerja/<ep> <CompStoryboard> "<Judul>" out/storyboard-<ep>.pdf`. Lihat sendiri `kerja/<ep>/hal*.jpg` dan perbaiki yang jelas rusak.
@@ -53,7 +65,7 @@ VO dan gambar bisa dikerjakan berselang, tapi **jangan jalankan VoxCPM2 bersamaa
 2. Kunci gerakan penting ke kata lewat `HIT` di `filmData.ts` (contoh: gigitan jatuh di kata "nyaplok").
 3. Susun SFX. Baca `references/suara.md`, tulis `audio/cues_<ep>.py` mencontoh `audio/cues_ular.py`.
 4. `bash <skill>/scripts/final.sh kerja/<ep> <Comp> audio/cues_<ep>.py out/<ep>-final.mp4 <alat>` di background. Kalau cuma audio yang berubah, awali dengan `REMIX=1`.
-5. Cek: lihat `kerja/<ep>/cek*.jpg`, pastikan tidak ada frame hitam, beku, atau senyap, lalu jalankan `cek_audio.py` untuk memastikan semua kata masih terdengar di atas SFX.
+5. Cek: jalankan `<py> <skill>/scripts/ukur_gerak.py out/<ep>-final.mp4` dan bandingkan dengan tabel di `references/referensi.md`, lihat `kerja/<ep>/cek*.jpg`, pastikan tidak ada frame hitam, beku, atau senyap, lalu jalankan `cek_audio.py` untuk memastikan semua kata masih terdengar di atas SFX.
 6. Kirim videonya. Sebut detik yang perlu didengar pemilik, karena lu cuma bisa mengukur suara, tidak bisa mendengarnya.
 7. Buat cover (`npx remotion still src/index.ts <CompCover> out/cover-<ep>.png`) dan caption.
 8. Commit kode kalau project pakai git. Video, VO, dan folder kerja tidak ikut.
@@ -65,4 +77,6 @@ VO dan gambar bisa dikerjakan berselang, tapi **jangan jalankan VoxCPM2 bersamaa
 - Subtitle tidak muncul satu frame lebih awal dari gambarnya.
 - Rambut tidak menembus kerudung, helm, atau peci. Tangan yang memegang alat kelihatan.
 - Karakter beda benar-benar beda muka. Yang jalan, kakinya melangkah.
+- Semua adegan yang ada orangnya sudah di-zoom: tidak ada tangan buntung atau siku patah.
+- Isi gambar cocok dengan katanya, termasuk jumlah orang.
 - Sudut frame tidak bocor di shot miring.

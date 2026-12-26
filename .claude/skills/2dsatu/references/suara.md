@@ -18,4 +18,4 @@ Hanya klip CC0 dari tiga paket di `setup.sh`. Jangan membuat noise sintetis; set
 
 ## Mix
 `mix.py` mengatur VO (potong nada rendah 70 Hz, kompresor 2.5:1, sedikit kejernihan) dan menurunkan SFX otomatis saat ada suara. Target sekitar -8,5 LUFS dengan puncak di bawah -1,5 dBTP, hasil permintaan pemilik supaya VO lebih kencang. Panduan awalnya -9,5.
-Kalau VO kurang maju, ubah `FXREL` (makin besar makin pelan SFX-nya) sebelum menaikkan `TARGET`. Lewat dari -8,5 limiter mulai merusak suara.
+Kalau VO kurang maju, ubah `FXREL` (makin besar makin pelan SFX-nya) sebelum menaikkan `TARGET`. Lewat dari -8,5 limiter mulai merusak suara. Di episode lebah, -8,5 dengan VO per paragraf terdengar tertekan dan dipakai -14 (`TARGET, FXREL = -14.0, 7.5`). Kalau gejala itu muncul, turunkan `TARGET` dan sampaikan ke pemilik.
