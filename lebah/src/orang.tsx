@@ -59,24 +59,26 @@ export type Lgn = { tuju: P2; arah?: 1 | -1; tgn?: Tangan; putar?: number; tegak
 const L1 = 106, L2 = 100;
 /** ayunan tangan orang lari ke arah kamera: siku keluar, kepalan naik turun di depan badan */
 export const ayunDepan = (f: number): [Lgn, Lgn] => ([-1, 1] as const).map((z) => { const a = Math.sin(f) * z; return { siku: [z * (118 + a * 3), -418 - a * 14], tuju: [z * (74 - a * 14), -492 - a * 44], tgn: 'kepal', atas: true } as Lgn; }) as [Lgn, Lgn];
+/** ayunan tangan dilihat dari belakang: kepalan ada di balik badan */
+export const ayunBelakang = (f: number): [Lgn, Lgn] => ([-1, 1] as const).map((z) => { const a = Math.sin(f) * z; return { siku: [z * (132 + a * 4), -420 - a * 16], tuju: [z * (92 - a * 12), -480 - a * 60], tgn: 'kepal' } as Lgn; }) as [Lgn, Lgn];
 /** Satu lengan: bahu ke target. Panjang selalu sama, tangan ikut arah lengan bawah. */
 export const Lengan: React.FC<{ b: Baju; bahu: P2; g: Lgn; sisi: 1 | -1; bagian?: 'pangkal' | 'ujung' }> = ({ b: { l, baju: [c, , d, o] }, bahu, g, sisi, bagian }) => {
   const [e, w] = g.siku ? [g.siku, g.tuju] : tekuk(bahu, g.tuju, L1, L2, g.arah ?? sisi);
-  const t = jalur(bahu, e, w, 30), sd = (Math.atan2(w[1] - e[1], w[0] - e[0]) * 180) / Math.PI + 90, n = 11, R = (u: number) => 21 - u * 8.5;
+  const t = jalur(bahu, e, w, g.atas ? 46 : 30), sd = (Math.atan2(w[1] - e[1], w[0] - e[0]) * 180) / Math.PI + 90, n = 11, R = (u: number) => 21 - u * 8.5;
   const tangan = <g transform={`translate(${w[0]} ${w[1]}) rotate(${(g.tegak ? 0 : sd) + (g.putar ?? 0)})`}><Tgn jenis={g.tgn ?? 'buka'} l={l} cermin={g.cermin ?? sisi > 0} /></g>;
   const lengan = <Badan t={jalur(bahu, e, w, 30).slice(0, n)} r={(u) => 31 - u * 4.5} c={c} d={d} o={o} sisi={-sisi} />;
   // lengan yang nekuk ke depan: lengan bawah dan tangan ada di atas lengan baju, bukan ketutup
   return g.atas
-    ? <>{bagian !== 'ujung' && <><Badan t={t.slice(0, 18)} r={(u) => R(u * 0.65)} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{lengan}</>}{bagian !== 'pangkal' && <><Badan t={t.slice(n + 1)} r={(u) => R(0.45 + u * 0.55)} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{tangan}</>}</>
+    ? <>{bagian !== 'ujung' && <><Badan t={t.slice(0, 18)} r={(u) => R(u * 0.65)} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{lengan}</>}{bagian !== 'pangkal' && <><circle cx={t[n + 1][0]} cy={t[n + 1][1]} r={R(0.45)} fill={l.skin} /><Badan t={t.slice(n + 1)} r={(u) => R(0.45 + u * 0.55)} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{tangan}</>}</>
     : <>{tangan}<Badan t={t} r={R} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{lengan}</>;
 };
 
-const Muka: React.FC<{ b: Baju; mulut: Mulut; mata: P2; hadap?: number; bengkak?: boolean; basah?: boolean; x?: number; y?: number; r?: number }> = ({ b, mulut, mata, hadap, bengkak, basah, x = 0, y = -660, r = -2 }) => (
-  <g transform={`translate(${x} ${y}) scale(.9) rotate(${r})`}><Kepala l={b.l} mulut={mulut} mata={mata} caping={b.caping} hadap={hadap} bengkak={bengkak} basah={basah} /></g>
+const Muka: React.FC<{ b: Baju; mulut: Mulut; mata: P2; hadap?: number; bengkak?: boolean; basah?: boolean; x?: number; y?: number; r?: number; punggung?: boolean }> = ({ b, mulut, mata, hadap, bengkak, basah, punggung, x = 0, y = -660, r = -2 }) => (
+  <g transform={`translate(${x} ${y}) scale(.9) rotate(${r})`}><Kepala l={b.l} mulut={mulut} mata={mata} caping={b.caping} hadap={hadap} bengkak={bengkak} basah={basah} punggung={punggung} /></g>
 );
 
 /** Orang menghadap depan. Telapak kaki di y=0, puncak kepala sekitar -770. langkah = fase lari ke arah kamera */
-export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: number; mulut?: Mulut; mata?: P2; hadap?: number; miring?: number; bengkak?: boolean; basah?: boolean; tangan: [Lgn, Lgn]; kaki?: [P2, P2] | null; langkah?: number; bayang?: boolean; tarik?: number; alat?: React.ReactNode; children?: React.ReactNode }> = ({ b, x, y, s, r = 0, mulut = 'datar', mata = [0, 0], hadap, miring = -2, bengkak, basah, tangan, kaki, langkah, bayang = true, tarik = 0, alat, children }) => {
+export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: number; mulut?: Mulut; mata?: P2; hadap?: number; miring?: number; bengkak?: boolean; basah?: boolean; tangan: [Lgn, Lgn]; kaki?: [P2, P2] | null; langkah?: number; kangkang?: number; bayang?: boolean; tarik?: number; punggung?: boolean; alat?: React.ReactNode; children?: React.ReactNode }> = ({ b, x, y, s, r = 0, mulut = 'datar', mata = [0, 0], hadap, miring = -2, bengkak, basah, tangan, kaki, langkah, kangkang: kk = 0, bayang = true, tarik = 0, punggung, alat, children }) => {
   const { l, baju: [c, cl, cd, co], celana: [k, kd, ko], sepatu, kemeja } = b;
   const naik = langkah === undefined ? 0 : Math.abs(Math.sin(langkah)) * -14;
   const lgn = (i: 0 | 1, bagian?: 'pangkal' | 'ujung') => <Lengan bagian={bagian} b={b} bahu={[i ? 58 : -58, -528]} g={tangan[i]} sisi={i ? 1 : -1} />;
@@ -88,7 +90,7 @@ export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: num
           const z = i ? 1 : -1, h: P2 = [z * 33, -330];
           let lt: P2 = [z * 41, -172], m: P2 = [z * 49, -16];
           if (kaki) [lt, m] = tekuk(h, kaki[i], 160, 156, i ? -1 : 1);
-          else if (langkah !== undefined) { const u = Math.max(0, Math.sin(langkah + (i ? Math.PI : 0))); lt = [z * (41 + u * 10), -172 - u * 46]; m = [z * (46 - u * 8), -16 - u * 138]; }
+          else if (langkah !== undefined) { const u = Math.max(0, Math.sin(langkah + (i ? Math.PI : 0))); lt = [z * (41 + kk * 0.6 + u * 10), -172 - u * 46]; m = [z * (46 + kk - u * 8), -16 - u * 138]; }
           const a = kaki ? (Math.atan2(m[1] - lt[1], m[0] - lt[0]) * 180) / Math.PI - 90 : 0;
           return (
             <g key={i}>
@@ -104,11 +106,11 @@ export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: num
         <path d="M31-590C56-585 74-576 84-556C88-510 72-440 76-326Q52-320 26-318C44-410 30-500 24-582Z" fill={cd} opacity={0.62} />
         <path d="M-60-530C-66-470-56-420-56-360L-46-358C-46-420-56-480-48-534Z" fill={cl} opacity={0.75} /><path d="M-36-440Q-10-424 14-438M-28-386Q-6-374 18-384" stroke={cd} strokeWidth={2.600} fill="none" opacity={0.6} strokeLinecap="round" />
         <path d="M-31-590Q0-566 31-590C56-585 74-576 84-556C88-510 72-440 76-326Q0-308-76-326C-72-440-88-510-84-556C-74-576-56-585-31-590Z" fill="none" stroke={co} strokeWidth={1.300} opacity={0.28} />
-        {kemeja ? (
+        {punggung ? <path d="M-40-588Q0-560 40-588L34-604Q0-584-34-604Z" fill={cl} stroke={co} strokeWidth={1} strokeOpacity={0.5} /> : kemeja ? (
           <><path d="M0-566V-318" stroke={co} strokeWidth={2.400} opacity={0.6} />{range(5).map((i) => <circle key={i} cx={5} cy={-540 + i * 46} r={3.600} fill="#f4ecd8" />)}<path d="M-32-598L-3-562L-26-540L-46-584Z" fill={cl} /><path d="M32-598L3-562L26-540L46-584Z" fill={c} stroke={co} strokeWidth={1} strokeOpacity={0.5} /><path d="M-56-508H-24V-472L-40-465L-56-472Z" fill="none" stroke={co} strokeWidth={1.600} opacity={0.55} /></>
         ) : tarik ? null : <path d="M-35-593Q0-556 35-593L30-600Q0-572-30-600Z" fill={cd} />}
         </g>
-        <Muka b={b} mulut={mulut} mata={mata} hadap={hadap} bengkak={bengkak} basah={basah} r={miring} />
+        <Muka b={b} mulut={mulut} mata={mata} hadap={hadap} bengkak={bengkak} basah={basah} punggung={punggung} r={miring} />
         {tarik > 0 && <g transform={`translate(0 ${46 + (1 - tarik) * 60})`}><path d={`M-54-690Q0-674 54-690L${66} -606Q40-566 0-564T-66-606Z`} fill={c} /><path d="M18-681Q40-684 54-690L66-606Q46-574 20-567Q34-622 18-681Z" fill={cd} opacity={0.7} /><path d="M-54-690Q0-674 54-690" stroke={cl} strokeWidth={7} fill="none" /><path d="M-34-672L-20-600M-4-670L-3-592M32-674L18-598" stroke={co} strokeWidth={2.200} opacity={0.5} /></g>}
         {alat}{tangan[0].atas && lgn(0, 'ujung')}{tangan[1].atas && lgn(1, 'ujung')}
         {children}

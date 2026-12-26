@@ -40,7 +40,7 @@ export const B: Look = { skin: '#a66c47', skinL: '#b57b55', skinD: '#875233', te
 
 export type Mulut = 'teriak' | 'ngap' | 'senyum' | 'kembung' | 'datar' | 'meringis';
 /** Kepala lonjong dewasa. Lebar muka 100, dagu y=88, puncak rambut y=-92. */
-export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean; caping?: boolean; hadap?: number; bengkak?: boolean; rapat?: boolean }> = ({ l, mata = [0, 0], mulut, basah, caping, hadap = 0, bengkak, rapat }) => {
+export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean; caping?: boolean; hadap?: number; bengkak?: boolean; rapat?: boolean; punggung?: boolean }> = ({ l, mata = [0, 0], mulut, basah, caping, hadap = 0, bengkak, rapat, punggung }) => {
   const k = useKey();
   const senyum = mulut === 'senyum' || !!rapat;
   const muka = 'M-49-44C-50-20-49 6-47 22C-44 46-37 63-26 77Q-15 90 0 90Q15 90 26 77C37 63 44 46 47 22C49 6 50-20 49-44C40-74-40-74-49-44Z';
@@ -59,6 +59,7 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean
       {basah
         ? <><path d="M-53 2C-61-50-46-92 0-95C46-92 61-50 53 2L46-18L43-36L37-14L30-40L22-20L13-44L4-22L-6-45L-14-24L-23-42L-30-12L-37-38L-43-20L-46 8Z" fill={l.hair} /><path d="M-34-60C-22-78 2-84 20-76M-24-50C-14-64 6-68 18-62M30-66Q40-54 42-40" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></>
         : <><path d="M-51-10C-57-52-46-90 0-93C46-90 57-52 51-10L46-18C46-32 43-42 38-50C22-44 6-56-12-50C-26-46-34-50-39-46C-43-38-45-28-46-18Z" fill={l.hair} /><path d="M-34-62C-24-78-4-84 12-80M-20-60C-8-70 12-72 26-66" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></>}
+      {punggung ? <><path d="M-52-10C-59-52-46-92 0-95C46-92 59-52 52-10C51 22 44 44 30 56Q22 50 15 60Q6 52-1 61Q-9 52-17 59Q-23 50-31 55C-44 44-51 22-52-10Z" fill={l.hair} /><path d="M-34-58C-22-76 0-82 18-76M-38-24C-30-44-14-52 2-52M8-44C24-40 34-26 38-6M-30 14C-26 28-20 36-14 42M10 12C14 24 14 34 10 44" stroke={l.hairL} strokeWidth={4} fill="none" strokeLinecap="round" /></> :
       <g transform={`translate(${hadap * 9} 0)`}>
       {/* mata almond: kelopak atas tebal */}
       {[-1, 1].map((s) => {
@@ -85,7 +86,7 @@ export const Kepala: React.FC<{ l: Look; mata?: P; mulut: Mulut; basah?: boolean
       {mulut === 'senyum'
         ? <><path d="M-17 48Q2 53 21 45Q15 66 1 66Q-12 65-17 48Z" fill="#51170f" stroke="#3b130d" strokeWidth={1.6} /><path d="M-13 49.500Q2 54 17 47.500L14 56Q1 60-10 56Z" fill="#fffaf0" /></>
         : (mulut === 'teriak' || mulut === 'ngap') && <><path d={mulut === 'ngap' ? 'M-12 47Q0 38 12 47Q17 60 10 72Q0 80-10 72Q-17 60-12 47Z' : 'M-15 46Q0 38 15 46Q14 62 6 74Q0 79-6 74Q-14 62-15 46Z'} fill="#3d100c" stroke="#2b0b08" strokeWidth={1.6} /><path d="M-10 46Q0 41 10 46L8 50Q0 47-8 50Z" fill="#fffaf0" /><path d="M-6 71Q0 62 6 71Q0 77-6 71Z" fill="#bf4a43" /></>}
-      </g>
+      </g>}
       {caping && (
         <g>
           <path d="M-50-38Q0-24 50-38L44-14Q0-32-44-14Z" fill="#3a2012" opacity={0.35} />
