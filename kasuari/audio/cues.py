@@ -20,7 +20,7 @@ def teriak(t, db, pan=0., d=.45, off=.38, nada=1.):
 # 1 jalan sendirian, mata muncul di pakis
 amb('forest-1', '1A', -33); langkah('1A', 'grass', .46, M, .05, -.2, -.1); put('bird-2', .3, -31, .8, .6); put('leaves-2', .72, M, .6, .6); put('twig_snap-1', 1.0, M, .6); put('cloth3', .5, L, -.2); put('riser-1s-soft', 1.35, L, .4)
 # 2 kasuari keluar dari pakis, muka panik (bahaya)
-t = p['1B']; g = w('1B', 'ada', .66) - .04; amb('forest-1', '1B', -34, 3); put('leaves-1', g - .3, K, .6, .5); put('reverse-whoosh-short-strong', g, M, .4, peak=True); put('impact-deep-soft', g, M); teriak(g + .03, -30, -.3); put('roar-2', g + .1, L, .6, .5, off=.2); put('wing_flap-1', g + .3, L, .6); put('foley-fabric-touch', g + .14, L, -.3)
+t = p['1B']; g = w('1B', 'ada', .66) - .04; amb('forest-1', '1B', -34, 3); put('leaves-1', g - .3, K, .6, .5); put('reverse-whoosh-short-strong', g, M, .4, peak=True); put('impact-deep-soft', g, M); teriak(g + .03, -24, -.2, .55); put('roar-2', g + .5, -30, .6, .4, off=.2); put('wing_flap-1', g + .3, L, .6); put('foley-fabric-touch', g + .14, L, -.3)
 # 3 dikejar
 t = p['1C']; amb('wind-1', '1C', -35, 1); put('whoosh-fast-hard', t, M, -.3); derap('1C', .262, M, .05, -.5); langkah('1C', 'grass', .273, L, .1, .5, .6); put('breath-2', t + .3, M, .5); put('roar-5', t + .62, M, -.6); put('leaves-3', t + .85, L, -.7, .4)
 # 4 air terjun, kenalan
@@ -66,7 +66,7 @@ t = p['10A']; amb('crickets-2', '10A', -35, 4); derap('10A', .34, M, .05, -.2); 
 # 22 nagih, orangnya panik (bahaya)
 t = p['10B']; g = w('10B', 'nagih', .16) + .1; amb('crickets-2', '10B', -35, 6); put('whoosh-medium-medium', t + .02, L, -.6)
 for i in range(4): put(('impactWood_light_000', 'impactWood_light_003', 'click-clap-firm', 'click-clap-medium')[i], t + .12 + i * .42, L, -.5)
-put('impact-medium-hard', g, M, 0, .4); teriak(g + .04, -30, .4, nada=.8); put('roar-3', t + .75, L, -.5, .5); put('swish-soft', g + .1, L, .4); put('pig-2', t + 1.4, L, -.6, .4)
+put('impact-medium-hard', g, M, 0, .4); teriak(g + .04, -24, .3, .55, nada=.8); put('roar-3', t + 1.0, L, -.5, .5); put('swish-soft', g + .1, L, .4); put('pig-2', t + 1.4, L, -.6, .4)
 # 23 jangan lempar
 t = p['11A']; g = w('11A', 'lempar', .88); amb('forest-4', '11A', -35, 4); put('swish-soft', t + .05, L, .3); put('foley-plastic-slide', t + .3, L, .2); put('029-stamp', g - .02, M); put('error_004', g + .3, L, 0, .4); put('chicken-1', t + 1.25, L, -.5, .4); put('squish-1', t + .55, L, .3)
 # 24 masuk tas
