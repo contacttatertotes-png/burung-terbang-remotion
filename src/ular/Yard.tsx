@@ -2,12 +2,13 @@ import React from 'react';
 import { AbsoluteFill, random } from 'remotion';
 import { INK, Puff } from './lib';
 
-export type Mood = 'day' | 'dusk';
+export type Mood = 'day' | 'dusk' | 'night';
 export type Cam = { x: number; y: number; z: number };
 
 const P = {
   day: { sky: ['#5f9fc4', '#a9cdd0', '#f3e2ad'], cloud: ['#d8cfb8', '#f8f1de'], mt: ['#7f9f9c', '#6b8f7a'], leaf: ['#41692f', '#6f9a45'], dirt: ['#d3a75f', '#a97a3c'], wall: '#e4cf9f', roof: '#b4532f' },
   dusk: { sky: ['#3a2148', '#a03f45', '#f08a3c'], cloud: ['#a3505a', '#e08a68'], mt: ['#7a3d50', '#5d3040'], leaf: ['#3b3a2a', '#5d5a35'], dirt: ['#a4683d', '#64381f'], wall: '#b98058', roof: '#7e3427' },
+  night: { sky: ['#0b1430', '#1c2f5c', '#48659a'], cloud: ['#2b3c66', '#40568a'], mt: ['#22345a', '#1b2b4a'], leaf: ['#14283a', '#234450'], dirt: ['#4f5f7c', '#232c44'], wall: '#5c6a86', roof: '#39324e' },
 } as const;
 
 /** satu lapisan parallax: depth 0 = jauh, 1 = bidang karakter, >1 = depan */
@@ -65,7 +66,8 @@ export const Yard: React.FC<{ f: number; cam: Cam; mood?: Mood; blur?: number; h
           <radialGradient id="sun"><stop offset="0" stopColor="#fff6cf" stopOpacity=".95" /><stop offset=".25" stopColor="#ffe9a0" stopOpacity=".55" /><stop offset="1" stopColor="#ffe9a0" stopOpacity="0" /></radialGradient>
         </defs>
         <rect x={-300} y={-300} width={1700} height={1500} fill={`url(#${id})`} />
-        <circle cx={760} cy={650} r={420} fill="url(#sun)" />
+        <circle cx={760} cy={650} r={420} fill="url(#sun)" opacity={mood === 'night' ? 0.25 : 1} />
+        {mood === 'night' && <g><circle cx={250} cy={330} r={260} fill="url(#sun)" opacity={0.4} /><circle cx={250} cy={330} r={82} fill="#f4f0d6" /><circle cx={222} cy={310} r={16} fill="#d8d3b4" /><circle cx={276} cy={356} r={22} fill="#d8d3b4" />{[...Array(26)].map((_, i) => <circle key={i} cx={random(`sx${i}`) * 1080} cy={random(`sy${i}`) * 700} r={2 + random(`sr${i}`) * 3} fill="#fff" opacity={0.7} />)}</g>}
         {[[130, 330, 1.1], [760, 190, 1.35], [560, 520, 0.7]].map(([x, y, s], i) => (
           <g key={i} transform={`translate(${x + f * 0.35 * s} ${y}) scale(${s})`}>
             <Puff c={[[0, 0, 54], [70, -34, 70], [150, -8, 60], [214, 10, 40], [-54, 14, 34]]} base={c.cloud[0]} light={c.cloud[1]} sw={0} />

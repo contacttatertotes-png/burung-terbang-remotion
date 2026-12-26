@@ -25,7 +25,11 @@ export const SnakeHead: React.FC<{
   lid?: number;
   tongue?: number;
   inMouth?: React.ReactNode;
-}> = ({ open = 0, pupil = 1, lookX = 0, lid = 0, tongue = 0, inMouth }) => {
+  /** false = leher utuh (ular masih hidup) */
+  cut?: boolean;
+  /** gambar tambahan yang ikut gerak tengkorak (kantong bisa, saraf) */
+  overlay?: React.ReactNode;
+}> = ({ open = 0, pupil = 1, lookX = 0, lid = 0, tongue = 0, inMouth, cut = true, overlay }) => {
   const up = -open * 40;
   const lo = open * 30;
   const U = rot([330, 4], up);
@@ -54,9 +58,11 @@ export const SnakeHead: React.FC<{
         <Scales x0={-260} x1={-90} y0={-60} y1={26} c={G.dark} />
         <path d="M-150 -140C-190 -50 -170 40 -120 110H40V-140Z" fill="#1c3312" opacity={0.28} />
       </g>
+      {cut && (<>
       <ellipse cx={-264} cy={3} rx={25} ry={60} fill="#a52a22" stroke={INK} strokeWidth={11} />
       <ellipse cx={-266} cy={3} rx={14} ry={42} fill="#d1564a" />
       <ellipse cx={-267} cy={-8} rx={8} ry={14} fill="#f3e6cb" stroke={INK} strokeWidth={4} />
+      </>)}
 
       {/* rongga mulut */}
       {open > 0.02 && (
@@ -111,18 +117,23 @@ export const SnakeHead: React.FC<{
           {lid > 0 && <path clipPath="url(#eye)" d={`M92 -128H192V${-128 + 88 * lid}Q142 ${-116 + 88 * lid} 92 ${-128 + 88 * lid}Z`} fill={G.dark} stroke={INK} strokeWidth={6} />}
           <path d="M78 -118C108 -142 168 -132 206 -90C166 -108 122 -112 78 -118Z" fill={G.dark} stroke={INK} strokeWidth={9} />
         </g>
+        {overlay}
       </g>
     </g>
   );
 };
 
-/** Badan ular tanpa kepala, menggeliat. Titik potong = (0,0), ekor ke kanan. */
-export const SnakeBody: React.FC<{ f: number }> = ({ f }) => {
-  const pts: Pt[] = [...Array(61)].map((_, i) => {
+/** titik tengah badan yang menggeliat */
+export const bodyPts = (f: number): Pt[] =>
+  [...Array(61)].map((_, i) => {
     const t = i / 60;
     const s = Math.sin(t * 9.5 - f * 0.17);
     return [t * 430 + Math.sin(t * 6 + f * 0.1) * 12, s * (18 + 62 * t) - t * 70 - 8 * Math.sin(f * 0.17)];
   });
+
+/** Badan ular tanpa kepala, menggeliat. Titik potong = (0,0), ekor ke kanan. */
+export const SnakeBody: React.FC<{ f: number }> = ({ f }) => {
+  const pts = bodyPts(f);
   const w = (t: number) => (t < 0.72 ? 46 - t * 13 : 36.6 * (1 - (t - 0.72) / 0.28) + 3);
   const cut = Math.round(pts.length * 0.78);
   const bands = [...Array(17)].map((_, i) => 3 + i * 3).filter((i) => i < cut);

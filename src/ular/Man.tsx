@@ -37,12 +37,14 @@ export const Hand: React.FC<{ curl?: number; arm?: boolean }> = ({ curl = 0, arm
 const FACE = 'M-196 -140C-204 -300 204 -300 196 -140L206 70C210 214 126 322 0 324C-126 322 -210 214 -206 70Z';
 
 /** Kepala bapak-bapak tampak depan; pusat wajah = (0,0). panic 0..1 */
-export const ManHead: React.FC<{ panic?: number; lid?: number; px?: number; py?: number; f?: number }> = ({
+export const ManHead: React.FC<{ stache?: boolean; hat?: React.ReactNode; panic?: number; lid?: number; px?: number; py?: number; f?: number }> = ({
   panic = 0,
   lid = 0,
   px = 0,
   py = 0,
   f = 0,
+  stache = true,
+  hat,
 }) => {
   const rx = 56 + 12 * panic;
   const ry = 44 + 26 * panic;
@@ -116,10 +118,11 @@ export const ManHead: React.FC<{ panic?: number; lid?: number; px?: number; py?:
         <path d="M-62 190Q0 178 66 196M-20 220Q4 226 26 220" stroke={INK} strokeWidth={9} fill="none" />
       )}
       {/* kumis + hidung */}
-      <path d="M0 122C-40 106 -96 128 -118 172C-80 158 -40 166 0 156C40 166 80 158 118 172C96 128 40 106 0 122Z" fill="#2b2420" stroke={INK} strokeWidth={8} />
+      {stache && <path d="M0 122C-40 106 -96 128 -118 172C-80 158 -40 166 0 156C40 166 80 158 118 172C96 128 40 106 0 122Z" fill="#2b2420" stroke={INK} strokeWidth={8} />}
       <path d="M-22 -10C-30 40 -62 62 -56 92C-50 122 -20 116 0 124C20 116 50 122 56 92C60 70 36 56 28 34" fill={S.base} stroke={INK} strokeWidth={10} />
       <path d="M-30 98q10 -10 20 2M14 100q10 -12 20 -2" stroke={INK} strokeWidth={7} fill="none" />
       <ellipse cx={-14} cy={64} rx={13} ry={9} fill={S.light} />
+      {hat}
       {/* keringat */}
       {panic > 0.3 &&
         [[-168, -150, 0], [172, -130, 9], [-186, 40, 15], [186, 60, 5]].map(([x, y, o], i) => {
@@ -143,7 +146,7 @@ const Plaid = () => (
 );
 
 /** Badan penuh, telapak kaki di y=0 */
-export const ManFull: React.FC<{ f: number; lid: number }> = ({ f, lid }) => {
+export const ManFull: React.FC<{ f: number; lid: number; panic?: number; golok?: boolean; armL?: number; armR?: number; px?: number; bandage?: boolean }> = ({ f, lid, panic = 0, golok = true, armL = 0, armR = 0, px = -0.75, bandage = false }) => {
   const br = Math.sin(f * 0.11) * 4;
   const arm = Math.sin(f * 0.09) * 3;
   return (
@@ -162,12 +165,12 @@ export const ManFull: React.FC<{ f: number; lid: number }> = ({ f, lid }) => {
       <path d="M-10 -388C-30 -280 -26 -160 -14 -50" stroke={INK} strokeWidth={6} fill="none" />
       <g transform={`translate(0 ${br})`}>
         {/* golok + lengan kanan */}
-        <g transform={`rotate(${-arm} 150 -600)`}>
-          <g transform="translate(212 -300) rotate(10)">
+        <g transform={`rotate(${-arm + armR} 150 -600)`}>
+          {golok && <g transform="translate(212 -300) rotate(10)">
             <path d="M-14 24L-22 270C10 262 38 220 40 180L22 24Z" fill="#c4ccd0" stroke={INK} strokeWidth={8} />
             <path d="M-8 40L-14 250" stroke="#eef3f5" strokeWidth={9} />
             <rect x={-18} y={-54} width={42} height={84} rx={12} fill="#6b3f22" stroke={INK} strokeWidth={8} />
-          </g>
+          </g>}
           <Merged sw={5} fill={S.base} d={['M110 -632C170 -640 206 -590 218 -500L236 -340H180L160 -470L112 -540Z', 'M174 -344C166 -290 186 -262 214 -264C244 -266 252 -300 240 -346Z']} />
           <path d="M192 -300h48M192 -282h44" stroke={INK} strokeWidth={5} />
         </g>
@@ -178,16 +181,17 @@ export const ManFull: React.FC<{ f: number; lid: number }> = ({ f, lid }) => {
         <path d="M40 -596C80 -520 88 -440 80 -366L136 -372L128 -540C108 -560 92 -590 88 -640Z" fill="#cfc6b2" />
         <path d="M-60 -420q40 12 70 -4M-100 -470q14 40 4 70" stroke="#a89d86" strokeWidth={6} fill="none" />
         {/* lengan kiri nunjuk ke kepala ular */}
-        <g transform={`rotate(${arm * 1.6} -110 -600)`}>
+        <g transform={`rotate(${arm * 1.6 + armL} -110 -600)`}>
           <Merged sw={5} fill={S.base} d={['M-104 -640C-164 -640 -196 -590 -212 -520L-262 -392L-208 -366L-150 -480L-100 -540Z']} />
           <g transform="translate(-342 -216) rotate(-60) scale(.34)">
             <Hand arm={false} />
             {/* nutup garis sambungan pergelangan */}
             <ellipse cx={632} cy={16} rx={62} ry={66} fill={S.base} />
+            {bandage && <path d="M-14 -40H250V66H-14Q-34 12 -14 -40ZM40 -40V66M100 -40V66M160 -40V66" fill="#fffdf4" stroke={INK} strokeWidth={14} />}
           </g>
         </g>
         <g transform={`translate(-6 -800) rotate(${-5 + Math.sin(f * 0.08) * 2}) scale(.44)`}>
-          <ManHead px={-0.75} py={0.75} lid={lid} />
+          <ManHead px={px} py={0.75 * (1 - panic * 0.6)} lid={lid} panic={panic} f={f} />
         </g>
       </g>
     </g>
@@ -195,7 +199,15 @@ export const ManFull: React.FC<{ f: number; lid: number }> = ({ f, lid }) => {
 };
 
 /** Bahu dan dada untuk close-up, leher di (0,0) */
-export const Bust: React.FC = () => (
+export const Bust: React.FC<{ cloth?: string; children?: React.ReactNode }> = ({ cloth, children }) => cloth ? (
+  <g strokeLinejoin="round">
+    <Merged sw={6} fill={S.base} d={['M-120 -120H120V120H-120Z']} />
+    <path d="M-120 -40Q0 100 120 -40V-120H-120Z" fill={S.dark} />
+    <path d="M-124 46Q0 120 124 46C300 90 470 130 520 330L590 1100H-590L-520 330C-470 130 -300 90 -124 46Z" fill={cloth} stroke={INK} strokeWidth={12} />
+    <path d="M150 130C280 240 330 420 340 1100H590L520 330C470 130 300 90 124 46Z" fill="#1a0d10" opacity={0.22} />
+    {children}
+  </g>
+) : (
   <g strokeLinejoin="round">
     <Merged sw={6} fill={S.base} d={['M-120 -120H120V120H-120Z', 'M-120 60C-300 90 -470 130 -520 330L-560 1100H760V330C600 170 320 90 120 60Z']} />
     <path d="M-120 -40Q0 100 120 -40V-120H-120Z" fill={S.dark} />

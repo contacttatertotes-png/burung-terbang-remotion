@@ -32,4 +32,5 @@ Bisa diperpanjang sampai 60 detik dengan menambah detail otot, bulu, atau geraka
 ## Tes ular (2 scene)
 - `src/ular/` — composition `UlarTest` (1080x1920, 30fps, tanpa audio). Semua gambar SVG orisinal dari kode.
 - Render: `npm run build:ular` → `out/ular-test.mp4`
-- Font caption: Baloo 2 (SIL OFL, lihat `public/fonts/OFL.txt`)
+- `UlarStoryboard` — 20 panel storyboard, render dengan `--sequence --frames=0-19`
+- Font: Inter (SIL OFL, lihat `public/fonts/`)

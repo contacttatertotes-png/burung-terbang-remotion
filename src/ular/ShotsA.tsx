@@ -1,19 +1,19 @@
 import React from 'react';
-import { AbsoluteFill, Easing, Sequence, useCurrentFrame } from 'remotion';
-import { Caption } from './Caption';
+import { AbsoluteFill, Easing, useCurrentFrame } from 'remotion';
 import { blink, iv, shake } from './lib';
 import { Bust, Hand, ManFull, ManHead } from './Man';
 import { SnakeBody, SnakeHead } from './Snake';
+import { Bambu } from './Loc';
 import { Foreground, Layer, Vignette, Yard } from './Yard';
 
-const Shadow: React.FC<{ x: number; y: number; rx: number; ry: number; o?: number }> = ({ x, y, rx, ry, o = 0.34 }) => (
+export const Shadow: React.FC<{ x: number; y: number; rx: number; ry: number; o?: number }> = ({ x, y, rx, ry, o = 0.34 }) => (
   <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#1c0e05" opacity={o} style={{ filter: 'blur(9px)' }} />
 );
 
-const Tint = () => <AbsoluteFill style={{ background: 'linear-gradient(#e9b3a8, #ffb679)', mixBlendMode: 'multiply', opacity: 0.55 }} />;
+export const Tint = () => <AbsoluteFill style={{ background: 'linear-gradient(#e9b3a8, #ffb679)', mixBlendMode: 'multiply', opacity: 0.55 }} />;
 
 /** Baris 1a: wide, kepala ular di depan */
-const Shot1: React.FC = () => {
+export const Shot1: React.FC = () => {
   const f = useCurrentFrame();
   const cam = { x: iv(f, [0, 60], [0, -60], Easing.linear), y: iv(f, [0, 60], [0, 60], Easing.linear), z: iv(f, [0, 60], [1, 1.09], Easing.linear) };
   const tw = Math.sin(f * 0.9) * iv(f, [20, 24, 36], [0, 2.2, 0]);
@@ -39,7 +39,7 @@ const Shot1: React.FC = () => {
 };
 
 /** Baris 1b: close-up, tangan turun lalu kaget mundur */
-const Shot2: React.FC = () => {
+export const Shot2: React.FC = () => {
   const f = useCurrentFrame();
   const z = iv(f, [0, 84], [1, 1.08], Easing.linear);
   const cam = { x: 0, y: 0, z };
@@ -71,7 +71,7 @@ const Shot2: React.FC = () => {
 
 const BITE = 80;
 /** Baris 4a: jari nyentuh, lalu disambar */
-const Shot3: React.FC = () => {
+export const Shot3: React.FC = () => {
   const f = useCurrentFrame();
   const hit = f >= BITE;
   const sh = shake(f, BITE, 34);
@@ -86,7 +86,7 @@ const Shot3: React.FC = () => {
   const y = 1080;
   return (
     <AbsoluteFill>
-      <Yard f={f} cam={{ x: 60 + follow - sh.x, y: 190, z: z * 1.55 }} mood="dusk" blur={12} house={false} />
+      <Bambu f={f} cam={{ x: 60 + follow - sh.x, y: 190, z: z * 1.4 }} blur={10} />
       <Layer cam={cam} depth={1}>
         <Shadow x={sx + 100} y={1212} rx={520} ry={38} />
         <g transform={`translate(${sx} ${y + (hit ? -16 : 0)}) scale(${s})`}>
@@ -125,7 +125,7 @@ const Shot3: React.FC = () => {
 };
 
 /** Baris 4b: reaksi */
-const Shot4: React.FC = () => {
+export const Shot4: React.FC = () => {
   const f = useCurrentFrame();
   const z = iv(f, [0, 7], [1.28, 1], Easing.out(Easing.cubic)) + iv(f, [7, 52], [0, 0.05], Easing.linear);
   const cam = { x: Math.sin(f * 1.9) * 5, y: Math.cos(f * 2.3) * 4, z };
@@ -133,7 +133,7 @@ const Shot4: React.FC = () => {
   const w = Math.sin(f * 0.95);
   return (
     <AbsoluteFill style={{ filter: f < 4 ? `blur(${10 - f * 3}px)` : undefined, transform: f < 4 ? 'scale(1.04)' : undefined }}>
-      <Yard f={f + 140} cam={{ x: -90, y: 0, z: z * 1.35 }} mood="dusk" blur={12} />
+      <Bambu f={f + 140} cam={{ x: -90, y: 60, z: z * 1.25 }} blur={11} />
       <Layer cam={cam} depth={1}>
         <g transform="translate(540 1120)"><Bust /></g>
         <g transform={`translate(${540 + w * 5} 690) rotate(${w * 2.2}) scale(1.22)`}><ManHead panic={p} px={-0.1} py={0.75} f={f} /></g>
@@ -148,27 +148,3 @@ const Shot4: React.FC = () => {
   );
 };
 
-export const ULAR_TEST_FRAMES = 290;
-
-export const UlarTest: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
-      <Sequence durationInFrames={56}><Shot1 /></Sequence>
-      <Sequence from={56} durationInFrames={84}><Shot2 /></Sequence>
-      <Sequence from={140} durationInFrames={98}><Shot3 /></Sequence>
-      <Sequence from={238} durationInFrames={52}><Shot4 /></Sequence>
-      <Caption
-        f={f}
-        list={[
-          { from: 0, to: 54, text: '*KEPALA ULAR* UDAH PUTUS,' },
-          { from: 57, to: 137, text: 'TAPI *JANGAN* KAMU PEGANG.' },
-          { from: 141, to: 168, text: 'JADI BEGITU *JARI* KAMU' },
-          { from: 169, to: 194, text: 'NYENTUH *MULUTNYA*,' },
-          { from: 195, to: 217, text: 'DIA BISA LANGSUNG' },
-          { from: 218, to: 236, text: '*NYAPLOK.*' },
-        ]}
-      />
-    </AbsoluteFill>
-  );
-};
