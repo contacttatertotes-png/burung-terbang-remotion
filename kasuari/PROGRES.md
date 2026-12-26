@@ -1,0 +1,25 @@
+# Progres: kasuari
+
+Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
+
+## Tahap 1
+- [x] Naskah dikunci, fakta dicek, ditutup pertanyaan
+- [x] VO suara pemilik dipilih dan dirakit (P1=7 P2=42 P3=42 P4=42 P5=7 P6=42)
+- [x] Semua adegan digambar, minimal lima angle, watermark di 3 adegan (9, 20, 28)
+- [x] Dibandingkan berdampingan dengan referensi beruang (rumput dibenahi sesudahnya)
+- [x] Semua orang di-zoom di frame storyboard (frame lain dicek sebelum render video)
+- [x] Terjemahan Inggris dibaca ulang
+- [ ] Storyboard bernomor dan VO dikirim
+- [ ] Disetujui pemilik
+
+## Tahap 2
+- [ ] SFX variatif, semua klip dicek bunyinya
+- [ ] Render dan mix selesai
+- [ ] Kamera diukur dan masuk target
+- [ ] Lembar gambar video jadi dilihat sendiri
+- [ ] Video, cover, dan caption dikirim bersama
+
+## Koreksi pemilik
+Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
+
+- Naskah 13 baris dari pemilik, dipakai persis. Pemilik minta "story board dan vo dulu seperti biasa", jangan render video dulu.
