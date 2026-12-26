@@ -158,3 +158,28 @@ export const SnakeBody: React.FC<{ f: number }> = ({ f }) => {
     </g>
   );
 };
+
+const ATAS = 'M0 -330C64 -326 98 -250 112 -160C130 -90 190 -20 190 70C190 150 110 190 78 214V390H-78V214C-110 190 -190 150 -190 70C-190 -20 -130 -90 -112 -160C-98 -250 -64 -326 0 -330Z';
+/** Kepala ular dari atas, moncong ke atas. */
+export const KepalaAtas: React.FC<{ pupil?: number }> = ({ pupil = 0.4 }) => (
+  <g strokeLinejoin="round" strokeLinecap="round">
+    <path d={ATAS} transform="translate(16 26)" fill="#1c0e05" opacity={0.35} style={{ filter: 'blur(10px)' }} />
+    <path d={ATAS} fill={G.base} stroke={INK} strokeWidth={13} />
+    <clipPath id="atas"><path d={ATAS} /></clipPath>
+    <g clipPath="url(#atas)">
+      <path d="M-34 -340C-60 -160 -90 0 -60 400H-20C-40 40 -20 -160 0 -340Z" fill={G.light} opacity={0.9} />
+      <path d="M200 -200C120 -60 150 160 60 420H220Z" fill={G.dark} opacity={0.55} />
+      <Scales x0={-190} x1={190} y0={-110} y1={390} c={G.dark} />
+      <path d="M0 -250C30 -200 30 -150 0 -110C-30 -150 -30 -200 0 -250ZM-104 -20C-60 40 -40 110 -44 200M104 -20C60 40 40 110 44 200" fill="none" stroke={G.dark} strokeWidth={12} />
+    </g>
+    {[-1, 1].map((s) => (
+      <g key={s} transform={`translate(${s * 94} -128) rotate(${s * 16})`}>
+        <ellipse rx={34} ry={48} fill={INK} /><ellipse rx={25} ry={39} fill="url(#irisA)" /><ellipse rx={3 + 9 * pupil} ry={35} fill="#130b06" /><ellipse cx={-8} cy={-16} rx={6} ry={8} fill="#fff" />
+        <path d={`M${-s * 34} -56C${-s * 46} -10 ${-s * 40} 30 ${-s * 20} 54C${-s * 12} 20 ${-s * 10} -20 ${-s * 6} -52Z`} fill={G.dark} stroke={INK} strokeWidth={8} />
+        <ellipse cx={-s * 40} cy={-140} rx={8} ry={12} fill={INK} />
+      </g>
+    ))}
+    <radialGradient id="irisA"><stop offset="0" stopColor="#ffe873" /><stop offset="1" stopColor="#e09a14" /></radialGradient>
+    <ellipse cx={0} cy={392} rx={80} ry={26} fill="#a52a22" stroke={INK} strokeWidth={11} /><ellipse cx={0} cy={394} rx={54} ry={15} fill="#d1564a" /><ellipse cx={0} cy={394} rx={16} ry={8} fill="#f3e6cb" stroke={INK} strokeWidth={4} />
+  </g>
+);

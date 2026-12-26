@@ -3,7 +3,7 @@ import * as A from './ShotsA';
 import * as B from './ShotsB';
 
 export type Panel = {
-  no: string; lokasi: string; line: number; shot: React.FC; rep: number;
+  no: string; lokasi: string; line: number; shot: React.FC<any>; rep: number;
   /** potongan subtitle yang tampil di shot ini: [Indonesia, English] */
   subs: [string, string][]; show: number;
   kamera: string; gerak: string; transisi: string; sfx: string;
@@ -12,7 +12,7 @@ export type Panel = {
 export const BOARD: Panel[] = [
   { no: '1A', lokasi: 'Halaman kampung, siang', line: 1, shot: A.Shot1, rep: 28, show: 0, subs: [['Kepala ular udah putus', "The snake's head is cut off"]], kamera: 'Wide, zoom masuk pelan ke kepala', gerak: 'Bapak nunjuk, badan ular menggeliat, mulut berkedut', transisi: 'Buka langsung (hook)', sfx: 'Jangkrik, geliat di tanah' },
   { no: '1B', lokasi: 'Halaman kampung, siang', line: 1, shot: A.Shot2, rep: 50, show: 0, subs: [['tapi jangan kamu pegang', "but don't you touch it"]], kamera: 'Close-up, background blur', gerak: 'Tangan turun, pupil mengecil, tangan mundur', transisi: 'Hard cut', sfx: 'Desis pendek' },
-  { no: '2', lokasi: 'Warung kopi', line: 2, shot: B.S2, rep: 40, show: 0, subs: [['Banyak orang ngira', 'Many people think'], ['ular tanpa badan', 'a snake with no body'], ['udah pasti aman', 'is definitely safe']], kamera: 'Medium, zoom pelan', gerak: 'Bapak manggut, balon pikiran muncul mantul', transisi: 'Hard cut', sfx: 'Pop balon, ting centang' },
+  { no: '2', lokasi: 'Warung kopi', line: 2, shot: B.S2, rep: 40, show: 0, subs: [['Banyak orang ngira', 'Many people think'], ['ular tanpa badan', 'a snake with no body'], ['udah pasti aman', 'is definitely safe']], kamera: 'Medium, zoom pelan', gerak: 'Tiga orang manggut, balon pikiran muncul mantul', transisi: 'Hard cut', sfx: 'Pop balon, ting centang' },
   { no: '3A', lokasi: 'Dunia X-ray', line: 3, shot: B.S3a, rep: 19, show: 1, subs: [['Tapi refleks gigitnya', 'But its bite reflex'], ['masih bisa jalan', 'can still work']], kamera: 'X-ray close-up', gerak: 'Sinyal saraf mengalir, rahang berkedut', transisi: 'Hard cut ke dunia biru', sfx: 'Zap listrik kecil' },
   { no: '3B', lokasi: 'Sawah, siang ke malam', line: 3, shot: B.S3b, rep: 40, show: 0, subs: [['bahkan sampai berjam-jam', 'even for hours']], kamera: 'Medium wide, time-lapse', gerak: 'Jarum jam muter, siang jadi malam', transisi: 'Hard cut', sfx: 'Tik-tok jam makin cepat' },
   { no: '4A', lokasi: 'Kebun bambu, senja', line: 4, shot: A.Shot3, rep: 76, show: 2, subs: [['Jadi begitu jari kamu', 'So the moment your finger'], ['nyentuh mulutnya', 'touches its mouth'], ['dia bisa langsung nyaplok', 'it can snap right at you']], kamera: 'Close-up, geser ngikutin sambaran, guncang', gerak: 'Jari nyentuh, mulut nganga, nyaplok 3 frame', transisi: 'Kilat putih + merah', sfx: 'Sambaran + gigitan' },
@@ -23,7 +23,7 @@ export const BOARD: Panel[] = [
   { no: '8', lokasi: 'Sawah, siang', line: 8, shot: B.S8, rep: 32, show: 0, subs: [['Tapi badannya juga', 'But the body can also'], ['bisa bikin kaget', 'give you a scare'], ['masih bisa menggeliat', 'it can still squirm']], kamera: 'Wide, zoom ke badan ular', gerak: 'Badan menggeliat cepat, bapak loncat kaget', transisi: 'Hard cut', sfx: 'Geliat, boing kecil' },
   { no: '9', lokasi: 'Dunia X-ray', line: 9, shot: B.S9, rep: 20, show: 0, subs: [['Itu karena sarafnya', "That's because its nerves"], ['belum langsung berhenti kerja', "don't shut down right away"]], kamera: 'X-ray badan, zoom pelan', gerak: 'Titik sinyal jalan sepanjang badan', transisi: 'Match cut dari shot 8', sfx: 'Zap berulang' },
   { no: '10A', lokasi: 'Hutan', line: 10, shot: B.S10a, rep: 30, show: 0, subs: [['Jadi jangan penggal ular', "So don't behead a snake"]], kamera: 'Medium', gerak: 'Ular hidup goyang, golok terangkat, X merah nimpa', transisi: 'Hard cut', sfx: 'Buzzer salah' },
-  { no: '10B', lokasi: 'Hutan', line: 10, shot: B.S10b, rep: 34, show: 0, subs: [['apalagi mungut kepalanya', 'let alone pick up its head'], ['pakai tangan', 'with your hands']], kamera: 'Close-up', gerak: 'Tangan mendekat, X merah nimpa', transisi: 'Hard cut', sfx: 'Buzzer salah' },
+  { no: '10B', lokasi: 'Hutan', line: 10, shot: B.S10b, rep: 34, show: 0, subs: [['apalagi mungut kepalanya', 'let alone pick up its head'], ['pakai tangan', 'with your hands']], kamera: 'Dari atas, zoom pelan', gerak: 'Tangan mendekat, X merah nimpa', transisi: 'Hard cut', sfx: 'Buzzer salah' },
   { no: '11A', lokasi: 'Halaman kampung', line: 11, shot: B.S11a, rep: 34, show: 0, subs: [['Mending jaga jarak', 'Better keep your distance']], kamera: 'Wide, zoom out', gerak: 'Bapak mundur, garis jarak memanjang', transisi: 'Hard cut', sfx: 'Langkah kaki, whoosh' },
   { no: '11B', lokasi: 'Ruang tamu', line: 11, shot: B.S11b, rep: 22, show: 0, subs: [['lalu panggil damkar', 'then call the fire department']], kamera: 'Medium', gerak: 'Bapak nelpon, gelombang sinyal', transisi: 'Hard cut', sfx: 'Nada sambung' },
   { no: '11C', lokasi: 'Pos damkar', line: 11, shot: B.S11c, rep: 12, show: 0, subs: [['atau orang yang ahli', 'or a trained handler']], kamera: 'Medium, zoom pelan', gerak: 'Petugas pegang penjepit, kepala ular berkedut', transisi: 'Hard cut', sfx: 'Klik penjepit' },

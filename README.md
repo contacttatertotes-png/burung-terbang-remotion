@@ -34,3 +34,6 @@ Bisa diperpanjang sampai 60 detik dengan menambah detail otot, bulu, atau geraka
 - Render: `npm run build:ular` → `out/ular-test.mp4`
 - `UlarStoryboard` — 20 panel storyboard, render dengan `--sequence --frames=0-19`
 - Font: Inter (SIL OFL, lihat `public/fonts/`)
+- `Ular`: episode penuh (1398 frame). Waktu panel dan subtitle ada di `src/ular/filmData.ts`, diambil dari waktu kata di VO.
+- Audio digabung setelah render gambar: `python audio/mix.py <vo.wav> <hits.json> <folder sfx> <video.mp4> <out.mp4>`
+- SFX semuanya CC0, dari paket npm `game-sound-effects` (Kenney, OpenGameArt, Freesound) dan `sfx-brain-kit`. VO tidak disimpan di repo.

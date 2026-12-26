@@ -228,3 +228,15 @@ export const Hutan: React.FC<LocProps> = ({ f, cam, blur }) => (
     </Layer>
   </Wrap>
 );
+
+/** 10B: lantai hutan dilihat dari atas */
+export const TanahAtas: React.FC<{ cam: Cam }> = ({ cam }) => (
+  <Layer cam={cam} depth={1}>
+    <defs><radialGradient id="ta"><stop offset="0" stopColor="#7c7440" /><stop offset="1" stopColor="#4a4526" /></radialGradient></defs>
+    <rect x={-300} y={-300} width={1700} height={2600} fill="url(#ta)" />
+    {range(26).map((i) => (<ellipse key={i} cx={random(`ex${i}`) * 1200 - 60} cy={random(`ey${i}`) * 2000} rx={60 + random(`er${i}`) * 90} ry={34 + random(`es${i}`) * 40} fill={i % 2 ? '#5b6a34' : '#8a7c46'} opacity={0.5} />))}
+    <path d="M-100 330C240 390 420 210 700 260S1040 120 1240 170" fill="none" stroke={INK} strokeWidth={54} /><path d="M-100 330C240 390 420 210 700 260S1040 120 1240 170" fill="none" stroke="#6d4e34" strokeWidth={38} /><path d="M-100 322C240 382 420 202 700 252S1040 112 1240 162" fill="none" stroke="#8d6a48" strokeWidth={9} />
+    {range(110).map((i) => (<g key={i} transform={`translate(${random(`tx${i}`) * 1240 - 80} ${random(`ty${i}`) * 2060 - 60}) rotate(${random(`tr${i}`) * 360}) scale(${0.8 + random(`ts${i}`) * 0.9})`}><path d="M-46 0Q-10 -30 50 0Q-10 26 -46 0Z" fill={['#a9783a', '#7a8a3c', '#c08a40', '#4f6a30', '#8a5a2c'][i % 5]} stroke={INK} strokeWidth={5} /><path d="M-42 0H40" stroke={INK} strokeWidth={3} opacity={0.5} /></g>))}
+    {[[60, 1780, 0], [1040, 1700, 200], [1020, 90, 120], [40, 60, 40]].map(([x, y, r]) => (<g key={`${x}${y}`} transform={`translate(${x} ${y}) rotate(${r})`}>{range(7).map((k) => (<path key={k} transform={`rotate(${k * 51})`} d="M0 0C60 -40 170 -36 230 0C170 36 60 40 0 0Z" fill={k % 2 ? '#3f7a3c' : '#5c9a44'} {...S} strokeWidth={7} />))}</g>))}
+  </Layer>
+);

@@ -3,8 +3,8 @@ import { AbsoluteFill, Easing, useCurrentFrame } from 'remotion';
 import { blink, INK, iv, Puff, Pt, ribbon } from './lib';
 import { Bust, Hand, ManFull, ManHead } from './Man';
 import { Shadow, Tint } from './ShotsA';
-import { bodyPts, SnakeBody, SnakeHead } from './Snake';
-import { Bambu, Dapur, Hutan, Klinik, Lab, PosDamkar, RuangTamu, Sawah, Warung } from './Loc';
+import { bodyPts, KepalaAtas, SnakeBody, SnakeHead } from './Snake';
+import { Bambu, Dapur, TanahAtas, Hutan, Klinik, Lab, PosDamkar, RuangTamu, Sawah, Warung } from './Loc';
 import { Kalender, PapanGantung, Pigura } from './Watermark';
 import { Foreground, Layer, Vignette, Yard } from './Yard';
 
@@ -28,6 +28,14 @@ const Kerudung = (
   </g>
 );
 
+const Peci = (
+  <g strokeLinejoin="round">
+    <path d="M-206 -60L-204 -190H-170L-184 -70ZM206 -60L204 -190H170L184 -70Z" fill="#2b2420" stroke={INK} strokeWidth={8} />
+    <path d="M-210 -168L-186 -366Q0 -404 186 -366L210 -168Q0 -222 -210 -168Z" fill="#25282c" stroke={INK} strokeWidth={12} />
+    <path d="M-150 -340Q-60 -362 20 -362" stroke="#5b626a" strokeWidth={12} fill="none" strokeLinecap="round" />
+  </g>
+);
+
 const Helm = (
   <g strokeLinejoin="round">
     <path d="M-236 -150C-250 -420 250 -420 236 -150Z" fill="#d8321f" stroke={INK} strokeWidth={12} />
@@ -48,28 +56,35 @@ const HeadOnGround: React.FC<{ x: number; y: number; s: number } & React.Compone
   </g>
 );
 
-/** 2: orang ngira aman */
+/** 2: banyak orang ngira aman */
 export const S2: React.FC = () => {
   const f = useCurrentFrame();
-  const cam = { x: 0, y: 0, z: push(f, 90) };
-  const nod = Math.sin(f * 0.18) * 3;
-  const k = pop(f, 12);
+  const cam = { x: 0, y: 0, z: push(f, 100) };
+  const nod = (o: number) => Math.sin(f * 0.18 + o) * 4;
+  const k = pop(f, 14);
+  const orang = (x: number, y: number, o: number, bust: React.ReactNode, head: React.ReactNode) => (
+    <g transform={`translate(${x} ${y}) scale(.7)`}>
+      <g transform="translate(0 390)">{bust}</g>
+      <g transform={`translate(0 ${nod(o)}) rotate(${nod(o + 1)})`}>{head}</g>
+    </g>
+  );
   return (
     <AbsoluteFill>
       <Warung f={f} cam={{ x: 0, y: 0, z: cam.z * 1.08 }} blur={7} />
       <Layer cam={cam} depth={0.8} blur={1}><PapanGantung f={f} /></Layer>
       <Layer cam={cam} depth={1}>
-        <g transform="translate(440 1240)"><Bust /></g>
-        <g transform={`translate(440 ${850 + nod}) rotate(${-4 + nod * 0.6}) scale(1.02)`}><ManHead px={0.7} py={-0.6} lid={Math.max(0.42, blink(f, [30]))} /></g>
-        <g transform={`translate(740 380) scale(${k})`}>
+        {orang(196, 880, 0, <Bust cloth="#8c3f5c" />, <ManHead ibu stache={false} hat={Kerudung} px={0.7} py={-0.5} lid={blink(f, [40])} />)}
+        {orang(888, 860, 2, <Bust cloth="#3d6b4a" />, <ManHead muda stache={false} hat={Peci} px={-0.7} py={-0.5} lid={blink(f, [26, 70])} />)}
+        {orang(540, 960, 4, <Bust />, <ManHead px={0.3} py={-0.6} lid={Math.max(0.42, blink(f, [30]))} />)}
+        <g transform={`translate(700 330) scale(${k * 0.92})`}>
           <Puff sw={10} base="#e3e7ea" light="#ffffff" c={[[-190, 0, 110], [-90, -80, 130], [70, -90, 140], [190, -20, 120], [100, 70, 130], [-70, 80, 130]]} />
           <rect x={-190} y={-110} width={370} height={210} rx={90} fill="#fff" />
           <g transform="translate(-46 6) scale(.46)"><SnakeHead lid={1} /></g>
           <path d="M80 70L122 116L210 6" stroke={INK} strokeWidth={46} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M80 70L122 116L210 6" stroke="#43b04a" strokeWidth={28} fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
-        <circle cx={640} cy={640} r={32 * k} fill="#fff" stroke={INK} strokeWidth={9} />
-        <circle cx={590} cy={710} r={19 * k} fill="#fff" stroke={INK} strokeWidth={8} />
+        <circle cx={620} cy={580} r={27 * k} fill="#fff" stroke={INK} strokeWidth={9} />
+        <circle cx={580} cy={640} r={16 * k} fill="#fff" stroke={INK} strokeWidth={8} />
       </Layer>
       <Vignette />
     </AbsoluteFill>
@@ -117,7 +132,7 @@ export const S3a: React.FC = () => {
 export const S3b: React.FC = () => {
   const f = useCurrentFrame();
   const cam = { x: 0, y: 60, z: push(f, 70, 1.05, 1.14) };
-  const n = iv(f, [8, 48], [0, 1]);
+  const n = iv(f, [4, 32], [0, 1]);
   return (
     <AbsoluteFill>
       <Sawah f={f * 5} cam={cam} n={n} />
@@ -148,7 +163,7 @@ export const S5: React.FC = () => {
       <Dapur f={f} cam={{ x: 0, y: 0, z: cam.z * 1.08 }} blur={7} />
       <Layer cam={cam} depth={1}>
         <g transform="translate(540 1220)"><Bust cloth="#c65a78">{[...Array(16)].map((_, i) => (<circle key={i} cx={-420 + (i % 8) * 120} cy={360 + Math.floor(i / 8) * 170 + (i % 2) * 70} r={20} fill="#f3c5a8" opacity={0.8} />))}</Bust></g>
-        <g transform={`translate(540 800) rotate(${5 + Math.sin(f * 0.12) * 2}) scale(1.06)`}><ManHead stache={false} hat={Kerudung} panic={talk} px={-0.5} py={0.3} lid={blink(f, [22, 60])} /></g>
+        <g transform={`translate(540 800) rotate(${5 + Math.sin(f * 0.12) * 2}) scale(1.06)`}><ManHead ibu stache={false} hat={Kerudung} panic={talk} px={-0.5} py={0.3} lid={blink(f, [22, 60])} /></g>
         {[[190, 420, -16, 8], [900, 330, 14, 14], [960, 640, 22, 20]].map(([x, y, r, at], i) => (
           <text key={i} transform={`translate(${x} ${y}) rotate(${r}) scale(${pop(f, at)})`} textAnchor="middle" fontFamily="InterSub" fontWeight={700} fontSize={220 - i * 40} fill="#f7c948" stroke={INK} strokeWidth={26} strokeLinejoin="round" style={{ paintOrder: 'stroke' }}>?</text>
         ))}
@@ -168,7 +183,7 @@ const Label: React.FC<{ x: number; y: number; w: number; t: string; to: Pt; k: n
 );
 
 /** 6: kantong bisa + taring */
-export const S6: React.FC = () => {
+export const S6: React.FC<{ k1?: number; k2?: number }> = ({ k1 = 18, k2 = 28 }) => {
   const f = useCurrentFrame();
   const cam = { x: 0, y: 0, z: push(f, 100, 1, 1.08) };
   const open = iv(f, [0, 16], [0.1, 0.72], Easing.out(Easing.back(1.4)));
@@ -191,8 +206,8 @@ export const S6: React.FC = () => {
             </g>} />
           <path transform={`translate(330 ${-58 + drop * drop * 330}) scale(${0.7 + drop * 0.5})`} d="M0 -24C16 0 18 20 0 22C-18 20 -16 0 0 -24Z" fill="#c8f04a" stroke={INK} strokeWidth={6} opacity={drop < 0.85 ? 1 : 0} />
         </g>
-        <Label x={290} y={560} w={330} t="Kantong bisa" to={[306, 868]} k={iv(f, [18, 24], [0, 1])} />
-        <Label x={850} y={420} w={200} t="Taring" to={[812, 760]} k={iv(f, [28, 34], [0, 1])} />
+        <Label x={290} y={560} w={330} t="Kantong bisa" to={[306, 868]} k={iv(f, [k1, k1 + 6], [0, 1])} />
+        <Label x={850} y={420} w={200} t="Taring" to={[812, 760]} k={iv(f, [k2, k2 + 6], [0, 1])} />
       </Layer>
       <Vignette k={1.2} />
     </AbsoluteFill>
@@ -236,17 +251,17 @@ export const S8: React.FC = () => {
   const cam = { x: 0, y: iv(f, [0, 80], [0, 70], Easing.linear), z: push(f, 80, 1.02, 1.12) };
   const j = f < 26 ? Math.abs(Math.sin((f / 13) * Math.PI)) * 90 * (1 - f / 40) : 0;
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ transform: 'rotate(-5deg) scale(1.2)' }}>
       <Sawah f={f} cam={cam} />
       <Layer cam={cam} depth={1}>
         <Shadow x={770} y={1246} rx={220 - j} ry={24} />
         <g transform={`translate(770 ${1240 - j}) scale(.94)`}><ManFull f={f} lid={0} panic={iv(f, [2, 8], [0, 1])} golok={false} armL={62 + Math.sin(f * 0.9) * 9} armR={-74 - Math.sin(f * 0.9) * 9} px={-0.6} /></g>
-        <Shadow x={400} y={1660} rx={400} ry={34} />
-        <ellipse cx={120} cy={1640} rx={90} ry={20} fill="#8f2219" />
-        <g transform="translate(130 1590) scale(1.55)"><SnakeBody f={f * 1.7} /></g>
-        {[0, 1, 2].map((i) => (<path key={i} d={`M${250 + i * 190} ${1470 - i * 26}q34 -30 68 0`} stroke="#fff3cf" strokeWidth={9} fill="none" strokeLinecap="round" opacity={0.4 + 0.5 * Math.sin(f * 0.5 + i)} />))}
+        <Shadow x={330} y={1212} rx={250} ry={24} />
+        <ellipse cx={128} cy={1206} rx={64} ry={20} fill="#8f2219" />
+        <g transform="translate(150 1168) scale(.92)"><SnakeBody f={f * 1.7} /></g>
+        {[0, 1, 2].map((i) => (<path key={i} d={`M${210 + i * 130} ${1010 - i * 14}q34 -30 68 0`} stroke="#fff3cf" strokeWidth={9} fill="none" strokeLinecap="round" opacity={0.4 + 0.5 * Math.sin(f * 0.5 + i)} />))}
       </Layer>
-      <Foreground f={f} cam={cam} h={170} />
+      <Foreground f={f} cam={cam} h={90} />
       <Vignette />
     </AbsoluteFill>
   );
@@ -315,19 +330,20 @@ export const S10a: React.FC = () => {
   );
 };
 
-/** 10b: jangan pungut pakai tangan */
+/** 10b: jangan pungut pakai tangan, kamera dari atas */
 export const S10b: React.FC = () => {
   const f = useCurrentFrame();
-  const cam = { x: 0, y: 0, z: push(f, 70, 1.02, 1.1) };
+  const cam = { x: 0, y: 0, z: push(f, 70, 1.02, 1.12) };
+  const r = iv(f, [0, 16], [0, 1], Easing.out(Easing.cubic));
   return (
     <AbsoluteFill>
-      <Hutan f={f + 60} cam={{ x: -60, y: 90, z: cam.z * 1.3 }} blur={10} />
+      <TanahAtas cam={cam} />
       <Layer cam={cam} depth={1}>
-        <HeadOnGround x={360} y={1120} s={1.02} pupil={0.2} lookX={0.6} open={0.06} />
-        <g transform={`translate(${650 + Math.sin(f * 0.5) * 3} ${iv(f, [0, 16], [640, 850])}) rotate(-50) scale(.86)`}><Hand /></g>
-        <Cross x={640} y={800} k={pop(f, 18)} s={1.35} />
+        <ellipse cx={360} cy={1190} rx={96} ry={62} fill="#8f2219" />
+        <g transform={`translate(372 800) rotate(${8 + Math.sin(f * 0.5) * 1.2})`}><KepalaAtas pupil={0.3} /></g>
+        <g transform={`translate(${880 - 270 * r + Math.sin(f * 0.5) * 3} ${330 + 300 * r}) rotate(-42) scale(.92)`}><g transform="translate(18 46)" opacity={0.3} style={{ filter: 'brightness(0) blur(8px)' }}><Hand /></g><Hand /></g>
+        <Cross x={840} y={520} k={pop(f, 18)} s={1.15} />
       </Layer>
-      <Foreground f={f} cam={cam} h={300} blur={5} />
       <Vignette />
     </AbsoluteFill>
   );
@@ -345,7 +361,7 @@ export const S11a: React.FC = () => {
       <Layer cam={cam} depth={1}>
         <HeadOnGround x={150} y={1190} s={0.42} pupil={0.4} />
         <Shadow x={x} y={1236} rx={190} ry={22} />
-        <g transform={`translate(${x} ${1230 - Math.abs(Math.sin(f * 0.45)) * (f < 22 ? 14 : 0)}) scale(.82)`}><ManFull f={f} lid={0} panic={0.35} golok={false} armL={10} armR={-6} /></g>
+        <g transform={`translate(${x} ${1230 }) scale(.82)`}><ManFull f={f} lid={0} panic={0.35} golok={false} armL={10} armR={-6} walk={iv(f, [20, 26], [1, 0])} /></g>
         <g opacity={k} strokeLinecap="round" fill="none">
           {[[INK, 24], ['#f7c948', 12]].map(([c, w]) => (<g key={c} stroke={c as string} strokeWidth={w as number}><path d={`M370 1090H${370 + 270 * k}`} strokeDasharray="34 30" /><path d={`M400 1056L362 1090L400 1124M${610} 1056L648 1090L610 1124`} strokeLinejoin="round" /></g>))}
         </g>
@@ -391,18 +407,20 @@ export const S11c: React.FC = () => {
     <AbsoluteFill>
       <PosDamkar f={f} cam={{ x: 0, y: 0, z: cam.z * 1.06 }} blur={6} />
       <Layer cam={cam} depth={1}>
-        <g transform="translate(600 1200)"><Bust cloth="#d9782a">
+        <g transform="translate(690 1170) scale(.92)"><Bust cloth="#d9782a">
           <path d="M-130 60L-20 300V1100M130 60L20 300" stroke={INK} strokeWidth={9} fill="none" />
           <path d="M-552 560L-330 560V640H-560ZM552 560H330V640H560ZM-330 440H330V510H-330Z" fill="#f4ec9a" stroke={INK} strokeWidth={8} />
         </Bust></g>
-        <g transform={`translate(600 780) rotate(${w * 1.5}) scale(1.02)`}><ManHead hat={Helm} stache={false} px={-0.8} py={0.55} lid={Math.max(0.3, blink(f, [20]))} /></g>
-        <g transform={`rotate(${w * 1.2} 700 1500)`} strokeLinejoin="round" strokeLinecap="round">
-          <path d="M860 1560L330 1130" stroke={INK} strokeWidth={36} /><path d="M860 1560L330 1130" stroke="#b9c3c8" strokeWidth={18} />
-          <g transform="translate(262 1010) rotate(-12) scale(.5)"><SnakeHead open={0.25 + w * 0.1} pupil={0.3} /></g>
-          <path d="M344 1140C250 1130 190 1080 196 1010M344 1140C340 1050 300 960 236 930" stroke={INK} strokeWidth={34} fill="none" /><path d="M344 1140C250 1130 190 1080 196 1010M344 1140C340 1050 300 960 236 930" stroke="#d8321f" strokeWidth={17} fill="none" />
-          <path d="M640 1440C600 1380 660 1310 740 1350L820 1430C860 1500 800 1570 730 1540Z" fill="#3a3f45" stroke={INK} strokeWidth={12} />
-          <path d="M668 1370L730 1430M700 1350L770 1420" stroke={INK} strokeWidth={8} />
+        <g transform={`translate(690 790) rotate(${w * 1.5}) scale(.92)`}><ManHead hat={Helm} stache={false} px={-0.8} py={0.55} lid={Math.max(0.3, blink(f, [20]))} /></g>
+        <g transform={`rotate(${w * 1.4} 200 1620)`} strokeLinejoin="round" strokeLinecap="round">
+          <path d="M196 1130V1960" stroke={INK} strokeWidth={38} /><path d="M196 1130V1960" stroke="#b9c3c8" strokeWidth={20} />
+          <g transform="translate(176 1000) scale(.52)"><SnakeHead open={0.22 + w * 0.1} pupil={0.3} /></g>
+          <path d="M196 1140C96 1124 66 1040 96 936M196 1140C290 1124 300 1040 262 936" stroke={INK} strokeWidth={36} fill="none" /><path d="M196 1140C96 1124 66 1040 96 936M196 1140C290 1124 300 1040 262 936" stroke="#d8321f" strokeWidth={18} fill="none" />
         </g>
+        <path d="M300 1572C420 1580 570 1620 680 1710C730 1770 700 1860 610 1860C500 1840 390 1770 300 1738Z" fill="#d9782a" stroke={INK} strokeWidth={12} strokeLinejoin="round" />
+        <path d="M262 1566L330 1546L356 1732L290 1742Z" fill="#f4ec9a" stroke={INK} strokeWidth={9} />
+        <path d="M290 1580C250 1560 170 1560 146 1590C120 1630 130 1720 160 1738C200 1756 270 1750 300 1728Z" fill="#3a3f45" stroke={INK} strokeWidth={12} />
+        {[1600, 1638, 1676].map((y) => (<path key={y} d={`M140 ${y}H226`} stroke={INK} strokeWidth={9} strokeLinecap="round" />))}
       </Layer>
       <Vignette />
     </AbsoluteFill>
@@ -441,7 +459,6 @@ export const S12b: React.FC = () => {
   const f = useCurrentFrame();
   const cam = { x: 0, y: 0, z: push(f, 60, 1, 1.08) };
   const x = iv(f, [0, 40], [980, 700], Easing.out(Easing.quad));
-  const hop = Math.abs(Math.sin(f * 0.4)) * 22;
   const on = 0.75 + 0.25 * Math.sin(f * 0.5);
   return (
     <AbsoluteFill>
@@ -464,7 +481,7 @@ export const S12b: React.FC = () => {
         <path fillRule="evenodd" d="M-600 -400H1700V2400H-600ZM214 740H634V1136H214ZM214 486H634V666H214Z" fill="#0c1638" opacity={0.5} />
         <path d="M214 1136H634L800 1560H60Z" fill="#ffe9a8" opacity={0.3} />
         <Shadow x={x} y={1282} rx={190} ry={22} />
-        <g transform={`translate(${x} ${1276 - hop}) rotate(-5) scale(.72)`}><ManFull f={f} lid={0} panic={0.8} golok={false} armL={58} armR={-20 + Math.sin(f * 0.4) * 16} bandage /></g>
+        <g transform={`translate(${x} 1276) rotate(-5) scale(.72)`}><ManFull f={f} lid={0} panic={0.8} golok={false} armL={58} armR={-20 + Math.sin(f * 0.4) * 16} bandage walk={1} /></g>
         {[0, 1, 2].map((i) => (<path key={i} d={`M${x + 210} ${940 + i * 90}h${120 - i * 20}`} stroke="#fff" strokeWidth={11} strokeLinecap="round" opacity={0.7} />))}
       </Layer>
       <Vignette />

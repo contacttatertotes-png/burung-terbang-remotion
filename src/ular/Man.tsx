@@ -37,7 +37,7 @@ export const Hand: React.FC<{ curl?: number; arm?: boolean }> = ({ curl = 0, arm
 const FACE = 'M-196 -140C-204 -300 204 -300 196 -140L206 70C210 214 126 322 0 324C-126 322 -210 214 -206 70Z';
 
 /** Kepala bapak-bapak tampak depan; pusat wajah = (0,0). panic 0..1 */
-export const ManHead: React.FC<{ stache?: boolean; hat?: React.ReactNode; panic?: number; lid?: number; px?: number; py?: number; f?: number }> = ({
+export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; stache?: boolean; hat?: React.ReactNode; panic?: number; lid?: number; px?: number; py?: number; f?: number }> = ({
   panic = 0,
   lid = 0,
   px = 0,
@@ -45,6 +45,8 @@ export const ManHead: React.FC<{ stache?: boolean; hat?: React.ReactNode; panic?
   f = 0,
   stache = true,
   hat,
+  ibu = false,
+  muda = false,
 }) => {
   const rx = 56 + 12 * panic;
   const ry = 44 + 26 * panic;
@@ -67,17 +69,17 @@ export const ManHead: React.FC<{ stache?: boolean; hat?: React.ReactNode; panic?
       <path d={FACE} transform={`scale(1 ${1 + panic * 0.09})`} fill={S.base} stroke={INK} strokeWidth={12} />
       <g clipPath="url(#fc)">
         <path d="M96 -320C150 -100 150 120 40 360H260V-320Z" fill={S.dark} opacity={0.55} />
-        <path d="M-180 150C-120 200 120 200 190 150V400H-190Z" fill="#8f6a4b" opacity={0.42} />
+        {!ibu && !muda && <path d="M-180 150C-120 200 120 200 190 150V400H-190Z" fill="#8f6a4b" opacity={0.42} />}
         <ellipse cx={-150} cy={90} rx={46} ry={30} fill="#d9694a" opacity={0.28 + panic * 0.3} />
         <ellipse cx={150} cy={90} rx={46} ry={30} fill="#d9694a" opacity={0.28 + panic * 0.3} />
-        <path d="M-150 -186Q-60 -204 20 -190M-120 -156Q-20 -172 90 -158" stroke={S.dark} strokeWidth={7} fill="none" />
+        <path d="M-150 -186Q-60 -204 20 -190M-120 -156Q-20 -172 90 -158" opacity={ibu || muda ? 0 : 1} stroke={S.dark} strokeWidth={7} fill="none" />
       </g>
       {/* rambut */}
-      <path
+      {!hat && <><path
         d="M-214 -66C-236 -180 -206 -290 -120 -326L-132 -362L-76 -340L-66 -384L-14 -348L18 -388L46 -346L104 -368L106 -326C200 -292 238 -180 214 -66L190 -84C194 -150 176 -196 140 -222L104 -196L70 -232L24 -200L-24 -234L-70 -200L-112 -230C-170 -200 -192 -150 -190 -84Z"
         fill="#2b2420" stroke={INK} strokeWidth={11}
       />
-      <path d="M-160 -258C-120 -300 -60 -314 -10 -312" stroke="#5a4c42" strokeWidth={13} fill="none" />
+      <path d="M-160 -258C-120 -300 -60 -314 -10 -312" stroke="#5a4c42" strokeWidth={13} fill="none" /></>}
       {/* mata */}
       {[-1, 1].map((s) => {
         const top = -34 - ry;
@@ -95,9 +97,10 @@ export const ManHead: React.FC<{ stache?: boolean; hat?: React.ReactNode; panic?
               <path d={`M${s * 84 - 80} ${top + 2 * ry * cover}h160`} stroke={INK} strokeWidth={8} />
             </g>
             <ellipse cx={s * 84} cy={-34} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={9} />
-            <path d={`M${s * 84 - 42} ${ry - 16}q42 22 84 0`} stroke={S.dark} strokeWidth={7} fill="none" />
+            {!ibu && !muda && <path d={`M${s * 84 - 42} ${ry - 16}q42 22 84 0`} stroke={S.dark} strokeWidth={7} fill="none" />}
+            {ibu && [0, 1, 2].map((k) => (<path key={k} d={`M${s * (84 + rx * (0.62 + k * 0.17))} ${-34 - ry * (0.8 - k * 0.28)}l${s * 22} ${-20 + k * 7}`} stroke={INK} strokeWidth={9} />))}
             <path
-              transform={`translate(${s * 88} ${-112 - panic * 44}) scale(${s} 1) rotate(${10 + panic * 12})`}
+              transform={`translate(${s * 88} ${-112 - panic * 44}) scale(${s} 1) rotate(${10 + panic * 12}) scale(1 ${ibu ? 0.5 : muda ? 0.75 : 1})`}
               d="M-66 14C-40 -20 30 -28 74 -2C40 -4 -20 6 -58 30Z" fill="#2b2420" stroke={INK} strokeWidth={7}
             />
           </g>
@@ -105,26 +108,29 @@ export const ManHead: React.FC<{ stache?: boolean; hat?: React.ReactNode; panic?
       })}
       {/* mulut */}
       {panic > 0.1 ? (
-        <g>
+        <g transform={ibu ? 'translate(0 62) scale(.68)' : undefined}>
           <g clipPath="url(#mo)">
             <rect x={-120} y={120} width={240} height={260} fill="#4d1018" />
             <ellipse cx={0} cy={250 + jaw * 1.3} rx={62} ry={46} fill="#d9606a" />
             <path d="M-90 140H90V184Q0 196 -90 184Z" fill="#fff6e2" />
             {[-52, -18, 18, 52].map((x) => (<path key={x} d={`M${x} 150v36`} stroke="#b9a988" strokeWidth={4} />))}
           </g>
-          <path d={`M-78 170C-70 146 70 146 78 170C92 ${220 + jaw} 50 ${232 + jaw * 1.3} 0 ${234 + jaw * 1.3}C-50 ${232 + jaw * 1.3} -92 ${220 + jaw} -78 170Z`} fill="none" stroke={INK} strokeWidth={10} />
+          <path d={`M-78 170C-70 146 70 146 78 170C92 ${220 + jaw} 50 ${232 + jaw * 1.3} 0 ${234 + jaw * 1.3}C-50 ${232 + jaw * 1.3} -92 ${220 + jaw} -78 170Z`} fill="none" stroke={INK} strokeWidth={ibu ? 24 : 10} style={{ stroke: ibu ? '#b03a4c' : INK }} />
+          {ibu && <path d={`M-90 158C-70 128 -20 128 0 142C20 128 70 128 90 158`} stroke="#b03a4c" strokeWidth={14} fill="none" />}
         </g>
       ) : (
         <path d="M-62 190Q0 178 66 196M-20 220Q4 226 26 220" stroke={INK} strokeWidth={9} fill="none" />
       )}
       {/* kumis + hidung */}
       {stache && <path d="M0 122C-40 106 -96 128 -118 172C-80 158 -40 166 0 156C40 166 80 158 118 172C96 128 40 106 0 122Z" fill="#2b2420" stroke={INK} strokeWidth={8} />}
+      <g transform={ibu ? 'translate(0 34) scale(.62)' : muda ? 'translate(0 14) scale(.82)' : undefined}>
       <path d="M-22 -10C-30 40 -62 62 -56 92C-50 122 -20 116 0 124C20 116 50 122 56 92C60 70 36 56 28 34" fill={S.base} stroke={INK} strokeWidth={10} />
       <path d="M-30 98q10 -10 20 2M14 100q10 -12 20 -2" stroke={INK} strokeWidth={7} fill="none" />
       <ellipse cx={-14} cy={64} rx={13} ry={9} fill={S.light} />
+      </g>
       {hat}
       {/* keringat */}
-      {panic > 0.3 &&
+      {panic > 0.3 && !ibu &&
         [[-168, -150, 0], [172, -130, 9], [-186, 40, 15], [186, 60, 5]].map(([x, y, o], i) => {
           const t = ((f + o) % 20) / 20;
           return (
@@ -146,23 +152,26 @@ const Plaid = () => (
 );
 
 /** Badan penuh, telapak kaki di y=0 */
-export const ManFull: React.FC<{ f: number; lid: number; panic?: number; golok?: boolean; armL?: number; armR?: number; px?: number; bandage?: boolean }> = ({ f, lid, panic = 0, golok = true, armL = 0, armR = 0, px = -0.75, bandage = false }) => {
-  const br = Math.sin(f * 0.11) * 4;
+export const ManFull: React.FC<{ f: number; lid: number; panic?: number; golok?: boolean; armL?: number; armR?: number; px?: number; bandage?: boolean; walk?: number }> = ({ f, lid, panic = 0, golok = true, armL = 0, armR = 0, px = -0.75, bandage = false, walk = 0 }) => {
+  const br = Math.sin(f * 0.11) * 4 - Math.abs(Math.sin(f * 0.55)) * 12 * walk;
   const arm = Math.sin(f * 0.09) * 3;
+  const ph = f * 0.55;
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
       <defs><Plaid /></defs>
-      {[-62, 58].map((x) => (
-        <g key={x}>
+      {[-62, 58].map((x, i) => (
+        <g key={x} transform={walk ? `translate(${Math.sin(ph + i * Math.PI) * 46 * walk} ${-Math.max(0, Math.cos(ph + i * Math.PI)) * 40 * walk}) rotate(${Math.sin(ph + i * Math.PI) * -13 * walk} ${x} -90)` : undefined}>
           <path d={`M${x - 26} -90V-14H${x + 26}V-90Z`} fill={S.dark} stroke={INK} strokeWidth={9} />
           <path d={`M${x - 58} 4C${x - 60} -26 ${x - 20} -34 ${x + 28} -26L${x + 30} 4Z`} fill={S.base} stroke={INK} strokeWidth={8} />
           <path d={`M${x - 66} 6H${x + 40}`} stroke="#2f6fa8" strokeWidth={14} />
           <path d={`M${x - 34} -20L${x - 6} 0`} stroke="#2f6fa8" strokeWidth={9} />
         </g>
       ))}
+      <g transform={`translate(0 -400) skewX(${Math.sin(ph) * 5 * walk}) translate(0 400)`}>
       <path d="M-132 -400C-150 -260 -150 -140 -136 -62Q0 -34 140 -62C150 -140 148 -260 128 -400Z" fill="url(#plaid)" stroke={INK} strokeWidth={10} />
       <path d="M40 -390C60 -280 66 -160 60 -48L140 -62C150 -140 148 -260 128 -400Z" fill="#1a0d10" opacity={0.3} />
       <path d="M-10 -388C-30 -280 -26 -160 -14 -50" stroke={INK} strokeWidth={6} fill="none" />
+      </g>
       <g transform={`translate(0 ${br})`}>
         {/* golok + lengan kanan */}
         <g transform={`rotate(${-arm + armR} 150 -600)`}>
@@ -177,9 +186,9 @@ export const ManFull: React.FC<{ f: number; lid: number; panic?: number; golok?:
         {/* badan + kaos singlet */}
         <Merged sw={5} fill={S.base} d={['M-124 -632C-60 -660 60 -660 124 -632L132 -390H-136Z', 'M-48 -720H48V-630H-48Z']} />
         <path d="M-48 -664Q0 -630 48 -664V-690H-48Z" fill={S.dark} />
-        <path d="M-88 -650C-92 -590 -110 -560 -132 -540L-140 -372Q0 -346 136 -372L128 -540C108 -560 92 -590 88 -650L56 -652C50 -590 -50 -590 -56 -652Z" fill="#f3efe2" stroke={INK} strokeWidth={9} />
-        <path d="M40 -596C80 -520 88 -440 80 -366L136 -372L128 -540C108 -560 92 -590 88 -640Z" fill="#cfc6b2" />
-        <path d="M-60 -420q40 12 70 -4M-100 -470q14 40 4 70" stroke="#a89d86" strokeWidth={6} fill="none" />
+        <path d="M-88 -650C-92 -590 -110 -560 -132 -540L-140 -372Q0 -346 136 -372L128 -540C108 -560 92 -590 88 -650L56 -652C50 -590 -50 -590 -56 -652Z" fill="#2f4d68" stroke={INK} strokeWidth={9} />
+        <path d="M40 -596C80 -520 88 -440 80 -366L136 -372L128 -540C108 -560 92 -590 88 -640Z" fill="#22394f" />
+        <path d="M-60 -420q40 12 70 -4M-100 -470q14 40 4 70" stroke="#1b2e40" strokeWidth={6} fill="none" />
         {/* lengan kiri nunjuk ke kepala ular */}
         <g transform={`rotate(${arm * 1.6 + armL} -110 -600)`}>
           <Merged sw={5} fill={S.base} d={['M-104 -640C-164 -640 -196 -590 -212 -520L-262 -392L-208 -366L-150 -480L-100 -540Z']} />
@@ -211,7 +220,7 @@ export const Bust: React.FC<{ cloth?: string; children?: React.ReactNode }> = ({
   <g strokeLinejoin="round">
     <Merged sw={6} fill={S.base} d={['M-120 -120H120V120H-120Z', 'M-120 60C-300 90 -470 130 -520 330L-560 1100H760V330C600 170 320 90 120 60Z']} />
     <path d="M-120 -40Q0 100 120 -40V-120H-120Z" fill={S.dark} />
-    <path d="M-290 92C-290 260 -350 340 -400 380V1100H400V380C350 340 290 260 290 92L200 70C190 300 -190 300 -200 70Z" fill="#f3efe2" stroke={INK} strokeWidth={12} />
-    <path d="M160 270C260 220 270 150 290 92C290 260 350 340 400 380V1100H220Z" fill="#cfc6b2" />
+    <path d="M-290 92C-290 260 -350 340 -400 380V1100H400V380C350 340 290 260 290 92L200 70C190 300 -190 300 -200 70Z" fill="#2f4d68" stroke={INK} strokeWidth={12} />
+    <path d="M160 270C260 220 270 150 290 92C290 260 350 340 400 380V1100H220Z" fill="#22394f" />
   </g>
 );
