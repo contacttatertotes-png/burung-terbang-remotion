@@ -161,19 +161,16 @@ export const Disosor: React.FC = () => {
   );
 };
 export const Copot: React.FC = () => {
-  const t = useT(), u = jepit(t / 1.1);
+  // satu badan penuh: kaki yang ditendang ke belakang telanjang, sandalnya mental ke atas, angsa masih ngejar
+  const t = useT(), u = jepit(t / 1.0), x = 700 + u * 60, sx = 560 - u * 130, sy = 960 - S(jepit(u * 0.8 + 0.12) * Math.PI) * 420;
   return (
-    <Frame><Kam laju={0.08} fy={820} dx={30} dy={16}>
-      <Gang k="cp" h={900} mulai={4} jemur={false} />
-      <g opacity={0.5} stroke="#fff" strokeWidth={9} strokeLinecap="round" fill="none"><path d="M206 1210Q250 980 380 850M300 1240Q340 1060 440 940" /></g>
-      <ellipse cx={560} cy={1250} rx={190 - u * 40} ry={26} fill="url(#bay)" />
-      <g transform={`translate(${440 + u * 150} ${900 - S(u * 2.6) * 190})`}><Sandal x={0} y={0} s={2.7} r={-34 + u * 150} /></g>
-      <g transform={`translate(${830 + u * 40} ${1130 - u * 40}) rotate(-10) scale(2)`}>
-        <path d="M-46-560H66V-96Q10-78-46-96Z" fill={SA.celana[0]} /><path d="M20-560H66V-96Q44-87 20-86Z" fill={SA.celana[1]} opacity={0.7} /><path d="M-46-104Q10-86 66-104V-90Q10-72-46-90Z" fill={SA.celana[1]} />
-        <path d="M-30-88Q-32-50-70-26Q-128-6-156 12Q-172 24-160 36Q-150 44-120 42H26Q56 40 54 6Q52-20 50-88Q10-76-30-88Z" fill={SA.l.skin} stroke={SA.l.tepi} strokeWidth={2} /><path d="M22-80Q36-80 50-88Q52-20 54 6Q56 40 26 42H-60Q10 34 22-80Z" fill={SA.l.skinD} opacity={0.6} />
-        {[[-158, 28, 13], [-140, 34, 9], [-124, 36, 8], [-110, 37, 7.5], [-98, 38, 7]].map(([a, b, q], n) => <g key={n}><circle cx={a} cy={b} r={q} fill={SA.l.skin} stroke={SA.l.tepi} strokeWidth={1.600} /><ellipse cx={a - q * 0.35} cy={b - q * 0.3} rx={q * 0.42} ry={q * 0.34} fill="#f3cfae" /></g>)}
-        <circle cx={28} cy={-30} r={9} fill={SA.l.skinL} opacity={0.6} />
-      </g>
+    <Frame><Kam laju={0.08} fx={540} fy={900} dx={-24}>
+      <GangSamping k="cp" y={980} g={520 + t * 60} mulai={5} />
+      <Angsa x={120 + u * 40} y={1270} s={1.08} sosor={0.55} turun={-0.1} mangap={0.75 + S(t * 14) * 0.2} sayap={0.75} fase={t * 14} />
+      <Lari b={SA} x={x} y={1262} s={1.14} copot fase={2.55 + S(t * 9) * 0.22} mulut="teriak" mata={[-0.9, -0.5]} condong={10} belakang={{ siku: [100, -560], tuju: [150, -650], tgn: 'buka' }} depan={{ siku: [94, -600], tuju: [120, -706], tgn: 'buka' }} />
+      <path d={`M${x - 226} 1030Q${sx + 40} ${sy + 260} ${sx + 6} ${sy + 74}`} stroke="#fff6d8" strokeWidth={11} strokeDasharray="30 22" strokeLinecap="round" fill="none" opacity={0.9} />
+      <Sandal x={sx} y={sy} s={0.92} r={-36 - u * 190} />
+      <Teriak o={1 - u * 0.5} d={`M${sx - 96} ${sy - 74}L${sx - 134} ${sy - 112}M${sx} ${sy - 104}L${sx} ${sy - 156}M${sx + 96} ${sy - 74}L${sx + 134} ${sy - 112}`} />
     </Kam></Frame>
   );
 };
@@ -366,13 +363,14 @@ export const Selamat: React.FC = () => {
 };
 /** sandal sebelah di tengah gang, diintip dari balik tembok */
 export const SandalSisa: React.FC = () => {
-  const t = useT();
+  // sandal ketinggalan di tengah gang, angsanya berdiri nungguin di sebelahnya
+  const t = useT(), n = naik(t, 0.35, 0.35), b = S(t * 7) * 12;
   return (
-    <Frame><Kam laju={0.05} fy={940} dy={-24} dx={16}>
+    <Frame><Kam laju={0.06} fx={540} fy={1100} dy={-10}>
       <Gang k="ss" h={720} m="sore" mulai={2} got={-1} />
-      <ellipse cx={520} cy={1140} rx={330} ry={44} fill="url(#bay)" />
-      <Sandal x={520} y={1080} s={2.9} r={-12} />
-      {range(3).map((i) => { const a = t * 5 + i * 2.1; return <g key={i} transform={`translate(${520 + S(a) * 190} ${910 + S(a * 1.7) * 50}) rotate(${S(a) * 30})`}><ellipse rx={9} ry={6} fill="#26221e" /><ellipse cx={-6} cy={-7} rx={9} ry={4} fill="#dfe9ea" opacity={0.8} /><ellipse cx={6} cy={-7} rx={9} ry={4} fill="#dfe9ea" opacity={0.8} /></g>; })}
+      <Angsa x={800} y={1170} s={1.12} flip sosor={0.12} turun={0.5} mangap={0.25 + S(t * 6) * 0.15} />
+      <ellipse cx={490} cy={1236} rx={150} ry={22} fill="url(#bay)" /><Sandal x={490} y={1206} s={1.25} r={-6} />
+      <g opacity={n} transform={`translate(490 ${1010 + b})`}><path d="M0-130V70M-52 22L0 82L52 22" stroke="#7a5a10" strokeWidth={34} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M0-130V70M-52 22L0 82L52 22" stroke="#fad146" strokeWidth={22} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>
     </Kam></Frame>
   );
 };
