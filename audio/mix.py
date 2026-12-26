@@ -57,7 +57,7 @@ fx = lv - 13 - ls; g = -9.5 - lv + 1; lim = -2.0
 print('VO', lv, 'SFX', ls, 'geser SFX', round(fx, 1))
 for k in range(8):
     fc = f'[1]volume={g}dB[a];[2]volume={g + fx}dB[b];[a][b]amix=2:normalize=0:duration=first,aresample=192000,alimiter=limit={10 ** (lim / 20)}:attack=4:release=60:level=0,aresample=48000[m]'
-    subprocess.run(FF + ['-i', video, '-i', f'{tmp}/vo.wav', '-i', f'{tmp}/sfx.wav', '-filter_complex', fc, '-map', '0:v', '-map', '[m]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-map_metadata', '-1', '-movflags', '+faststart', '-shortest', out], check=True)
+    subprocess.run(FF + ['-i', video, '-i', f'{tmp}/vo.wav', '-i', f'{tmp}/sfx.wav', '-filter_complex', fc, '-map', '0:v', '-map', '[m]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-map_metadata', '-1', '-fflags', '+bitexact', '-movflags', '+faststart', '-shortest', out], check=True)
     i, tp = lufs(out); print(k, 'I', i, 'TP', tp, 'gain', round(g, 2), 'lim', lim)
     if abs(i + 9.5) <= .1 and tp <= -1.5: break
     g += (-9.5 - i) * 1.2
