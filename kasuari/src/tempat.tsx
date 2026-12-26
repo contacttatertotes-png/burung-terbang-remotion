@@ -47,7 +47,7 @@ export const Sekolah: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s
 export const Tiang: React.FC<{ x: number; y: number; kaki: number; s?: number }> = ({ x, y, kaki, s = 1.1 }) => { const t = useT(); return <g><path d={`M${x + 178} ${y - 190}h30V${kaki}h-30Z`} fill="#7a5231" /><path d={`M${x + 196} ${y - 190}h12V${kaki}h-12Z`} fill="#573a22" /><path d={`M${x - 130} ${y - 168}H${x + 214}V${y - 142}H${x - 130}Z`} fill="#8c5f3a" /><path d={`M${x + 90} ${y - 146}L${x + 184} ${y - 60}`} stroke="#6b4526" strokeWidth={14} /><path d={`M${x - 58} ${y - 146}V${y + 40}M${x + 58} ${y - 146}V${y + 40}`} stroke="#4a2d16" strokeWidth={6} /><Papan x={x} y={y} s={s} r={S(t * 2.4) * 2} /></g>; };
 
 /** lapangan terbuka. jalan: datar = tampak samping, depan = menuju kamera */
-export const Lapang: React.FC<{ k: string; h: number; m?: Suasana; isi: 'honai' | 'panggung' | 'sekolah'; jalan?: 'datar' | 'depan'; children?: React.ReactNode }> = ({ k, h, m, isi, jalan, children }) => (
+export const Lapang: React.FC<{ k: string; h: number; m?: Suasana; isi: 'honai' | 'panggung' | 'sekolah'; jalan?: 'datar' | 'depan'; geser?: number; children?: React.ReactNode }> = ({ k, h, m, isi, jalan, geser = 0, children }) => (
   <Kampung h={h} k={k} m={m} pohon={false}>
     <path d={`M-300 ${h + 20}H1380V2100H-300Z`} fill="#8a7f3a" opacity={0.32} />
     {jalan === 'datar' && <><path d={`M-300 ${h + 210}Q540 ${h + 190} 1380 ${h + 212}V1690Q540 1660-300 1690Z`} fill={TN[0]} /><path d={`M-300 ${h + 210}Q540 ${h + 190} 1380 ${h + 212}V${h + 236}Q540 ${h + 212}-300 ${h + 236}Z`} fill={TN[3]} opacity={0.6} /></>}
@@ -55,7 +55,7 @@ export const Lapang: React.FC<{ k: string; h: number; m?: Suasana; isi: 'honai' 
     {jalan && range(30).map((i) => <ellipse key={i} cx={540 + rnd(`${k}bx${i}`, -1, 1) * (jalan === 'datar' ? 600 : 230)} cy={rnd(`${k}by${i}`, h + 270, 1640)} rx={rnd(`${k}br${i}`, 7, 20)} ry={6} fill={TN[2 + (i % 2)]} opacity={0.75} />)}
     {isi === 'honai' && <><Honai x={250} y={h + 60} s={0.62} k={`${k}1`} /><Honai x={840} y={h + 78} s={0.78} k={`${k}2`} /><Honai x={548} y={h + 34} s={0.42} k={`${k}3`} /></>}
     {isi === 'panggung' && <><Panggung x={200} y={h + 74} s={0.78} k={`${k}1`} /><Panggung x={770} y={h + 50} s={0.6} k={`${k}2`} flip /><Kelapa x={1010} y={h + 90} s={0.95} k={`${k}3`} /><Kelapa x={470} y={h + 40} s={0.6} k={`${k}4`} /></>}
-    {isi === 'sekolah' && <><Pohon k={`${k}p`} x={1040} y={h + 40} s={0.9} /><Sekolah x={560} y={h + 60} s={0.98} /></>}
+    {isi === 'sekolah' && <><Pohon k={`${k}p`} x={1040} y={h + 40} s={0.9} /><Sekolah x={560 + geser} y={h + 60} s={0.98} /></>}
     <Rumpun k={`${k}g`} n={40} x={[-40, 1120]} y={[h + 96, h + 220]} h={[20, 52]} c={RP} />
     {jalan !== 'datar' && <Rumpun k={`${k}i`} n={60} x={[-40, 1120]} y={[h + 230, 1470]} h={[24, 62]} c={RP} />}
     <Rumpun k={`${k}h`} n={56} x={[-40, 1120]} y={[1650, 1920]} h={[60, 130]} c={RP} />

@@ -11,11 +11,16 @@ def derap(no, jeda, db=M, a=0., pan=0.):
     """kaki kasuari: berat dan empuk"""
     n = int((nxt[no] - p[no] - a) / jeda)
     for i in range(n): put(('impactSoft_medium_000', 'impactSoft_medium_002', 'impactSoft_medium_004')[i % 3], p[no] + a + i * jeda, db, pan)
-def teriak(t, db, pan=0., d=.7, off=.38): put('scream-1', t, db, pan, d, .01, .2, off)
+def teriak(t, db, pan=0., d=.45, off=.38, nada=1.):
+    """pelan dan pendek, biar nggak rebutan sama VO waktu didubbing otomatis. nada < 1 = suara lebih berat"""
+    n = 'scream-1'
+    if nada != 1 and 'bus' in globals():
+        a = load(n); n = f'teriak-{nada}'; q = np.arange(0, len(a) - 1, nada); sf.write(f'{tmp}/{n}.wav', np.stack([np.interp(q, np.arange(len(a)), a[:, c]) for c in (0, 1)], 1), SR); off /= nada
+    put(n, t, db, pan, d, .02, .25, off)
 # 1 jalan sendirian, mata muncul di pakis
 amb('forest-1', '1A', -33); langkah('1A', 'grass', .46, M, .05, -.2, -.1); put('bird-2', .3, -31, .8, .6); put('leaves-2', .72, M, .6, .6); put('twig_snap-1', 1.0, M, .6); put('cloth3', .5, L, -.2); put('riser-1s-soft', 1.35, L, .4)
 # 2 kasuari keluar dari pakis, muka panik (bahaya)
-t = p['1B']; g = t + 15 / 24; amb('forest-1', '1B', -34, 3); put('leaves-1', t + .3, K, .6, .5); put('reverse-whoosh-short-strong', g, M, .4, peak=True); put('impact-deep-soft', g, K); teriak(g + .03, K - 1, -.1, .72); put('roar-2', g + .02, M, .6, .6, off=.2); put('wing_flap-1', t + .4, L, .6)
+t = p['1B']; g = w('1B', 'ada', .66) - .04; amb('forest-1', '1B', -34, 3); put('leaves-1', g - .3, K, .6, .5); put('reverse-whoosh-short-strong', g, M, .4, peak=True); put('impact-deep-soft', g, M); teriak(g + .03, -30, -.3); put('roar-2', g + .1, L, .6, .5, off=.2); put('wing_flap-1', g + .3, L, .6); put('foley-fabric-touch', g + .14, L, -.3)
 # 3 dikejar
 t = p['1C']; amb('wind-1', '1C', -35, 1); put('whoosh-fast-hard', t, M, -.3); derap('1C', .262, M, .05, -.5); langkah('1C', 'grass', .273, L, .1, .5, .6); put('breath-2', t + .3, M, .5); put('roar-5', t + .62, M, -.6); put('leaves-3', t + .85, L, -.7, .4)
 # 4 air terjun, kenalan
@@ -31,9 +36,9 @@ t = p['3A']; amb('forest-3', '3A', -35); put('move-zoom-in', t + .02, L); put('s
 # 8 ngebut ke arah kamera
 t = p['3B']; amb('forest-3', '3B', -35, 2); derap('3B', .22, M, .03); put('whoosh-3', t + .1, M, -.4, .8); put('leaves-4', t + .5, L, .7, .5); put('spray-2', t + .7, L, -.5, .4); put('riser-1s-strong', t + .8, L, 0, .85); put('breath-1', t + .3, L, .2, .4)
 # 9 garis start
-t = p['4A']; amb('crowd-1', '4A', -36); put('creak2', t + .1, L, -.4, .5); put('foley-fabric-touch', t + .4, L, .4); put('impactWood_light_002', t + .02, L, -.4); put('time-stopwatch', t + .75, L, .4, .7); put('chicken-3', t + 1.2, L, -.4, .4, off=1.1); put('footstep_carpet_001', t + .5, L, .4); put('135-beep', t + 1.55, L, .2, .25)
+t = p['4A']; amb('forest-5', '4A', -35); put('creak2', t + .1, L, -.4, .5); put('foley-fabric-touch', t + .4, L, .4); put('impactWood_light_002', t + .02, L, -.4); put('time-stopwatch', t + .75, L, .4, .7); put('chicken-3', t + 1.2, L, -.4, .4, off=1.1); put('footstep_carpet_001', t + .5, L, .4); put('135-beep', t + 1.55, L, .2, .25)
 # 10 garis finis, kalah
-t = p['4B']; amb('crowd-1', '4B', -35, 1); derap('4B', .24, M, .02, .4); put('whoosh-medium-hard', t + .1, M, .3); put('cloth1', t + .3, L, .6); put('046-wrong', w('4B', 'kalah', .44) + .32, M, -.4); put('breath-3', t + .5, L, -.5, .5)
+t = p['4B']; amb('forest-5', '4B', -35, 2); derap('4B', .24, M, .02, .4); put('whoosh-medium-hard', t + .1, M, .3); put('cloth1', t + .3, L, .6); put('046-wrong', w('4B', 'kalah', .44) + .32, M, -.4); put('breath-3', t + .5, L, -.5, .5)
 # 11 kaki raksasa
 t = p['5A']; put('bass-rumble-short', t, M, 0, nxt['5A'] - t, .03, .08); amb('forest-4', '5A', -35); put('impact-heavy-soft', t + .28, K); put('impactSoft_heavy_002', t + .86, K); put('impact-deep-firm', t + 1.3, M, 0, .22); put('leaves-5', t + .4, L, .6, .5); put('twig_snap-2', t + .5, L, -.5)
 # 12 kaki dari deket, panah
@@ -43,9 +48,9 @@ t = p['6A']; put('fridge-3', t, -38, 0, nxt['6A'] - t, .05, .06); put('foley-gla
 # 14 mirip belati
 t = p['6B']; put('fridge-1', t, -38, 0, nxt['6B'] - t, .05, .06); put('impactPlank_medium_003', t + .02, M); put('050-pop', t + .55, L); put('drawKnife2', t + .62, K, .5); put('impactMetal_light_002', t + 1.0, M, .5); put('drawKnife3', w('6B', 'belati', 1.4) + .1, M, .4); put('writing-chalk-tick', t + .3, L, -.3)
 # 15 tendangan (bahaya)
-t = p['7A']; g = w('7A', 'nendang', 1.01); amb('forest-2', '7A', -35); put('impactSoft_medium_003', t + .12, L, -.3); put('roar-4', t + .5, L, -.3); put('whoosh-fast-medium', g - .16, M, -.2); put('boom-hit-soft', g + .02, K); put('wood_chop-1', g + .02, K, .4, .5); put('impactWood_heavy_002', g + .05, M, .4); put('twig_snap-2', g + .1, M, .6, off=.2); put('impactWood_light_004', g + .34, L, .7); put('impactWood_light_001', g + .5, L, .4)
-# 16 bekas cakar, panik (bahaya)
-t = p['7B']; g = t + 19 / 24; amb('forest-2', '7B', -35, 3); put('gasp-1', t + .06, M, .4); put('creak3', t + .3, L, -.5, .5); put('riser-1s-soft', t + .02, L, 0, .75); put('impact-deep-hard', g, M, 0, .5); teriak(g + .04, K - 2, .1, .95, off=.38); put('heartbeat-1', t + 1.15, M, 0, .6)
+t = p['7A']; g = w('7A', 'nendang', 1.01); amb('forest-2', '7A', -35); put('impactSoft_medium_003', t + .12, L, -.3); put('pig-3', t + .45, L, -.3, .5); put('whoosh-fast-medium', g - .16, M, -.2); put('boom-hit-soft', g + .02, K); put('wood_chop-1', g + .02, K, .4, .5); put('impactWood_heavy_002', g + .05, M, .4); put('twig_snap-2', g + .1, M, .6, off=.2); put('impactWood_light_004', g + .34, L, .7); put('impactWood_light_001', g + .5, L, .4)
+# 16 bekas cakar
+t = p['7B']; amb('forest-2', '7B', -35, 3); put('gasp-1', t + .06, L, .4); put('creak3', t + .3, L, -.5, .5); put('foley-fabric-slide', t + .75, L, .4); put('scratch_002', t + .55, L, -.4, .3); put('heartbeat-1', t + 1.0, M, 0, .7); put('leaves-5', t + 1.3, L, .6, .4)
 # 17 mikir
 t = p['8A']; amb('crickets-4', '8A', -36); put('swish-soft', t + .02, L, -.4); put('095-question', t + .7, L, .4, .6); put('052-pop', t + .68, M, .4); put('scratch_003', t + 1.1, L, -.2, .3); put('foley-fabric-slide', t + .3, L, -.3); put('footstep_grass_002', t + 1.7, L, .3); put('duck-2', t + 2.2, L, .5, .45, off=1.15); put('crow-1', t + 1.45, -32, .8, .5)
 # 18 ternyata pemalu
@@ -59,9 +64,9 @@ put('squish-3', t + .62, M, .3); put('chop_food-4', t + .8, M, .4, .2, peak=True
 # 21 nyamperin meja
 t = p['10A']; amb('crickets-2', '10A', -35, 4); derap('10A', .34, M, .05, -.2); put('impactPlate_light_002', t + .82, M, .3); put('eat-2', t + .98, M, .3, .3, peak=True); put('impactWood_medium_002', t + .76, L, .2); put('dishes-1', t + 1.1, L, .4, .35, off=.95)
 # 22 nagih, orangnya panik (bahaya)
-t = p['10B']; g = t + 20 / 24; amb('crickets-2', '10B', -35, 6)
-for i in range(3): put(('impactWood_light_000', 'impactWood_light_003', 'click-clap-firm')[i], t + .1 + i * .24, M, -.4)
-put('roar-3', t + .3, M, -.5, .5); put('gasp-2', t + .55, L, .4, .3); put('impact-medium-hard', g, M, 0, .4); teriak(g + .04, K - 1, .3, .95); put('click-clap-medium', t + 1.35, L, -.6); put('zombie-2', t + 1.3, M, -.6, .5)
+t = p['10B']; g = w('10B', 'nagih', .16) + .1; amb('crickets-2', '10B', -35, 6); put('whoosh-medium-medium', t + .02, L, -.6)
+for i in range(4): put(('impactWood_light_000', 'impactWood_light_003', 'click-clap-firm', 'click-clap-medium')[i], t + .12 + i * .42, L, -.5)
+put('impact-medium-hard', g, M, 0, .4); teriak(g + .04, -30, .4, nada=.8); put('roar-3', t + .75, L, -.5, .5); put('swish-soft', g + .1, L, .4); put('pig-2', t + 1.4, L, -.6, .4)
 # 23 jangan lempar
 t = p['11A']; g = w('11A', 'lempar', .88); amb('forest-4', '11A', -35, 4); put('swish-soft', t + .05, L, .3); put('foley-plastic-slide', t + .3, L, .2); put('029-stamp', g - .02, M); put('error_004', g + .3, L, 0, .4); put('chicken-1', t + 1.25, L, -.5, .4); put('squish-1', t + .55, L, .3)
 # 24 masuk tas
