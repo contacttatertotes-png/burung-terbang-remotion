@@ -33,3 +33,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - "Kl efek bahaya bikin pergantiannya kecepetan kurangin aja scene yang ada efek bahayanya". Status: beres, tinggal 4 adegan merah dan 2 muka panik, tanpa potongan tambahan
 - "Sekarang suara teriakannya kekecilan. Gedein lagi coba". Status: beres, dari -30 ke -24 dB (versi 1 = -20)
 - "Naekin lg" (teriakan). Status: beres, -21 dB
+- Versi 4 disetujui pemilik ("Sip cukup"). Episode selesai.
