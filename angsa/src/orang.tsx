@@ -121,7 +121,10 @@ export const Orang: React.FC<{ b: Baju; x: number; y: number; s: number; r?: num
 
 /** Orang lari tampak samping ke kanan. fase dalam radian. Lengan bisa dipaksa ke target. */
 export const Lari: React.FC<{ b: Baju; x: number; y: number; s: number; fase: number; flip?: boolean; mulut?: Mulut; mata?: P2; bengkak?: boolean; depan?: Lgn; belakang?: Lgn; condong?: number; copot?: boolean }> = ({ b, x, y, s, fase, flip, mulut = 'datar', mata = [0.6, 0], bengkak, depan, belakang, condong = 7, copot }) => {
-  const { l, baju: [c, cl, cd, co], celana: [k, kd, ko], sepatu } = b, hop = -Math.abs(Math.cos(fase)) * 16 + 8;
+  const { l, baju: [c, cl, cd, co], celana: [k, kd, ko], sepatu } = b;
+  // badan diturunin sampai kaki terendah hampir nyentuh tanah, biar nggak kelihatan melayang
+  const bawah = Math.max(...[0, Math.PI].map((z) => { const p = fase + z, th = 6 + 38 * Math.sin(p), sh = th - 14 - 74 * Math.max(0, Math.cos(p)), q = -sh * 0.9 * kali, y = ke(ke([0, -330], th, 160), sh, 152)[1]; return Math.max(...[-24, 50].map((d) => y + d * Math.sin(q) + 19 * Math.cos(q))); }));
+  const hop = 6 - bawah * 0.85;
   const kaki = (z: number, gelap: boolean) => {
     const p = fase + z, th = 6 + 38 * Math.sin(p), lt = ke([0, -330], th, 160), sh = th - 14 - 74 * Math.max(0, Math.cos(p)), m = ke(lt, sh, 152);
     return (

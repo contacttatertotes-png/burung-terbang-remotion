@@ -29,3 +29,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - Adegan 11: "maksudnya apa itu kaki ama sendal gede doang", diganti jadi dia lari dengan kaki telanjang dan sandal mental, beres dan sudah dicek
 - Adegan 27: "apa maksudnya", diganti jadi angsa nungguin sandal di gang, beres dan sudah dicek
 - VO baris 1 dan 2: "ga smooth, kaya agak pecah", pembuka direkam ulang (P1=57), beres, disetujui
+- Adegan 20 (video final): "yang angsa semangat ngejar kayanya cacat deh kaya terbang orang larinya", diganti jadi dia lari dari samping dengan badan utuh dan kaki napak, angsa makin nyusul; gerakan lari di adegan 2, 10, 11, 30 ikut dibetulin, beres dan sudah dicek

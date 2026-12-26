@@ -291,15 +291,17 @@ export const LariAtas: React.FC = () => {
     </Kam></Frame>
   );
 };
-/** kamera di tanah: kaki yang lari segede layar, angsa ngebut di selanya */
+/** dari samping, badan utuh: dia lari kabur, angsa makin nyusul sampai paruhnya hampir kena */
 export const SelaKaki: React.FC = () => {
-  const t = useT();
+  const t = useT(), u = naik(t, 0.35, 1.5), x = 752 + S(t * 3) * 8;
   return (
-    <Frame><Kam laju={0.09} fy={960} dx={-20} goyang={6}>
-      <Gang k="sk" h={820} mulai={4} jemur={false} />
-      <AngsaDepan x={540} y={1200 + t * 24} s={0.92 + t * 0.14} sayap={1} kp={[S(t * 11) * 12, -250]} sk={1.35} fase={t * 15} mangap={0.9} />
-      <Debu x={440} y={1210} t={t} arah={-0.8} /><Debu x={640} y={1210} t={t + 0.2} arah={0.8} />
-      <Orang b={SA} x={540} y={1560} s={2.6} bayang={false} kangkang={108} langkah={t * 13} tangan={ayunDepan(t * 13)} />
+    <Frame><Kam laju={0.06} fx={560} fy={900} dx={-16}>
+      <GangSamping k="sk" y={1010} g={200 + t * 1050} mulai={4} />
+      <Angsa x={196 + u * 112} y={1262} s={0.88} sosor={0.25 + u * 0.7} turun={-0.25} mangap={0.55 + u * 0.3 + S(t * 14) * 0.15} sayap={0.55 + u * 0.4 + S(t * 16) * 0.05} fase={t * 15} />
+      <Debu x={150 + u * 100} y={1262} t={t} s={0.8} />
+      <Debu x={x - 60} y={1262} t={t + 0.2} s={0.8} />
+      <Lari b={SA} x={x} y={1262} s={1} fase={t * 11} condong={13} mulut="teriak" mata={[-0.8, 0]} />
+      <Bulu k="skb" n={4} x={[120, 420]} y={[620, 900]} />
     </Kam></Frame>
   );
 };

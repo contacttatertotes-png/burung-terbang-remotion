@@ -58,8 +58,8 @@ t = p['10']; amb('fridge-3', '10', -40); put('wing_flap-2', t + .1, M, -.7); put
 t = p['11A']; amb('wind-4', '11A', -36, 10); put('whoosh-3', t, M, 0, .8); langkah('11A', 'concrete', .19, M, .04, .2, .2); telapak('11A', .15, L, .1, -.2, -.2); put('wing_flap-2', t + .45, L, -.3); put('breath-2', t + .7, L, .3)
 # 20 sela kaki: makin ngebut
 t = p['11B']; amb('wind-2', '11B', -35, 1)
-for i in range(8): put(f'footstep0{(i + 6) % 10}', t + .06 + i * .25, K if i % 2 else M, -.5 if i % 2 else .5)
-telapak('11B', .14, L, .02); honk(t + .5, M, 0, .35); put('wing_flap-1', t + .9, L, .2); put('riser-1s-strong', w('11B', 'semangat', 1.2) - .1, L, 0, .8); put('hiss-2', t + 1.75, M, 0)
+for i in range(7): put(f'footstep0{(i + 6) % 10}', t + .1 + i * .2856, K if i % 2 else M, .3)
+telapak('11B', .21, L, .02, -.6, -.2); honk(t + .5, M, 0, .35); put('wing_flap-1', t + .9, L, .2); put('riser-1s-strong', w('11B', 'semangat', 1.2) - .1, L, 0, .8); put('hiss-2', t + 1.75, M, 0)
 # 21 hadapin
 t = p['12A']; amb('forest-5', '12A', -34); put('boom-hit-soft', t + .02, M); put('foley-fabric-touch', t + .3, L, .5); put('wing_flap-2', t + .55, L, -.5); put('rooster-2', t + .35, -31, .8, .7); put('hiss-3', t + .85, L, -.4)
 # 22 lebarin tangan
