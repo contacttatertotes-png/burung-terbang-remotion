@@ -17,7 +17,7 @@ if (typeof document !== 'undefined') {
   const h = delayRender('font Poppins');
   new FontFace('PoppinsCover', `url(${staticFile('fonts/poppins-latin-800-normal.woff2')})`, { weight: '800' }).load().then((x) => { (document.fonts as unknown as Set<FontFace>).add(x); continueRender(h); });
 }
-const JUDUL: [string, number, number, string][] = [['TELAT MAKAN', 757, 98, '#ffffff'], ['SETENGAH HARI,', 868, 94, '#f5c518'], ['KELINCI MATI!', 975, 98, '#ffffff']];
+const JUDUL: [string, number, number, string][] = [['TELAT MAKAN', 757, 98, '#ffffff'], ['SETENGAH HARI,', 868, 94, '#f5c518'], ['KELINCI BISA MATI!', 972, 80, '#ffffff']];
 
 /** Posisi logo dan judul ikut contoh cover channel. */
 export const Cover: React.FC<{ lapis: 'semua' | 'gambar' | 'teks' }> = ({ lapis }) => (

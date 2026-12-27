@@ -9,8 +9,8 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Dibandingkan berdampingan dengan referensi dan episode sebelumnya
 - [x] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
 - [x] Terjemahan Inggris dibaca ulang
-- [ ] Storyboard bernomor dan VO dikirim, tunggu persetujuan
-- [ ] Disetujui pemilik
+- [x] Storyboard bernomor dan VO dikirim, tunggu persetujuan
+- [x] Disetujui pemilik
 
 ## Tahap 2
 - [ ] SFX variatif, semua klip dicek bunyinya
@@ -37,3 +37,6 @@ VO: P1=7 P2=7 P3=7 P4=42 P5=42, 46,4 detik. Watermark: adegan 3 (papan) dan 17 (
 - "Terus buat vo pas ngomong berserat masih salah": rekam ulang paragraf 1, cek bunyi vokalnya (e pepet dua kali: bər-sə-rat) (beres, sudah dicek)
 
 VO baru: P1=7 (baris 02), P1b=510 (baris 03-04, ditulis "ber serat"), P2=7 P3=5 P4=77 P5=42, 47,0 detik. Kelinci tidak melompat di adegan mana pun. Area gerak 3,6 persen, masih di bawah target 4. Storyboard dan VO revisi dikirim 27 Des, tunggu persetujuan sebelum render penuh.
+
+## Koreksi 2 (27 Des), kata pemilik
+- "Cakep vo. Produksi. Dan benerin yg menurut km kurang. Dan lgs produksi": VO disetujui, jangan diubah. Tambah gerakan (area di bawah 4 persen, terutama adegan 4 9 14 22 23 dan yang paling diam), judul cover jadi "kelinci bisa mati", lalu langsung render sampai video jadi (belum)
