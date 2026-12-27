@@ -335,8 +335,8 @@ export const DiAmerika: React.FC = () => {
         <g transform="translate(0 150)">
         <g transform={`rotate(${S(t * 2) * 1.2} 540 300)`}><path d="M330 470V330M750 470V330" stroke="#4d3018" strokeWidth={10} /><rect x={260} y={236} width={560} height={112} rx={12} fill="#2c6b4f" stroke="#f5efd8" strokeWidth={8} /><text x={540} y={312} textAnchor="middle" fontFamily="Sub" fontWeight={900} fontSize={62} fill="#fffbe9">LOUISIANA, AS</text></g>
         </g>
-        <Buaya k="dab" x={250 + t * 110} y={1010} s={0.6} w={BETINA} bunga bayang={false} renang fase={t * 5} kedip={0.3} /><path d="M-200 985Q80 972 300 985T800 984T1280 980V1120H-200Z" fill="#4f7f96" opacity={0.9} />
-        <BuayaDepan k="dac" air x={800 - t * 80} y={1200 + S(t * 3) * 10} s={0.95} w={TUA} kedip={0.3} lirik={-0.6} />
+        <clipPath id="daA"><path d="M-400 0H1500V984Q1280 980 800 984T300 985T-400 985Z" /></clipPath><g clipPath="url(#daA)"><Buaya k="dab" x={140 + t * 80} y={1010} s={0.6} w={BETINA} bunga bayang={false} renang fase={t * 5} kedip={0.3} /></g>{range(3).map((i) => <path key={i} d={`M${-60 + t * 80 + i * 150 + S(t * 3 + i) * 10} ${986 + (i % 2) * 14}q70-10 150 0`} stroke="#d4ebf2" strokeWidth={5} fill="none" opacity={0.6} strokeLinecap="round" />)}
+        <BuayaDepan k="dac" air x={850 - t * 30} y={1200 + S(t * 3) * 10} s={0.95} w={TUA} kedip={0.3} lirik={-0.6} />
       </Rawa>
     </Kam></Frame>
   );
@@ -358,9 +358,10 @@ export const BalikLagi: React.FC = () => {
   return (
     <Frame><Kam laju={0.07} fx={560} fy={960} dx={-18}>
       <Rawa k="bl" h={720}>
+        <clipPath id="blA"><path d="M-400 0H1500V1190Q1280 1186 800 1190T300 1192T-400 1190Z" /></clipPath><g clipPath="url(#blA)">
         <Buaya k="blj" x={1090 - u * 105} y={1230 + S(t * 4) * 8} s={0.92} w={TUA} flip bayang={false} kedip={0.3} />
         <Buaya k="blb" x={-160 + u * 220} y={1244 + S(t * 4 + 1) * 8} s={0.86} w={BETINA} bunga bayang={false} renang fase={t * 6} kedip={0.3 + h * 0.4} />
-        <path d="M-200 1190Q80 1172 300 1192T800 1190T1280 1186V2000H-200Z" fill="#5f8f7a" opacity={0.9} />{range(16).map((i) => <path key={i} d={`M${rnd(`blx${i}`, -40, 1000) + S(t * 2 + i) * 16} ${1214 + i * 42}q60-14 ${120 + i * 6} 0`} stroke="#cfe6cf" strokeWidth={5 + i * 0.4} fill="none" opacity={0.5} strokeLinecap="round" />)}
+        </g>{range(16).map((i) => <path key={i} d={`M${rnd(`blx${i}`, -40, 1000) + S(t * 2 + i) * 16} ${1214 + i * 42}q60-14 ${120 + i * 6} 0`} stroke="#d4ebf2" strokeWidth={5 + i * 0.4} fill="none" opacity={0.5} strokeLinecap="round" />)}
         <Hati x={490} y={860 + S(t * 5) * 12} s={(2.1 + S(t * 8) * 0.14) * h} />
       </Rawa>
     </Kam></Frame>

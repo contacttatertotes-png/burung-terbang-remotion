@@ -9,14 +9,14 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Dibandingkan berdampingan dengan referensi dan episode lebah
 - [x] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
 - [x] Terjemahan Inggris dibaca ulang
-- [ ] Storyboard bernomor dan VO dikirim
-- [ ] Disetujui pemilik
+- [x] Storyboard bernomor dan VO dikirim
+- [x] Disetujui pemilik
 
 ## Tahap 2
-- [ ] SFX variatif, semua klip dicek bunyinya
-- [ ] Render dan mix selesai
-- [ ] Kamera diukur dan masuk target
-- [ ] Lembar gambar video jadi dilihat sendiri
+- [x] SFX variatif, semua klip dicek bunyinya
+- [x] Render dan mix selesai
+- [x] Kamera diukur dan masuk target
+- [x] Lembar gambar video jadi dilihat sendiri
 - [ ] Video, cover, dan caption dikirim bersama
 
 ## Koreksi pemilik
@@ -39,3 +39,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - Gerakan objek sekarang diukur pakai `bash ukur.sh <skill>` (draf kecil, 1 menit) sebelum storyboard dikirim.
 - Logo di badan perahu ada di adegan 3 dan 26, papan di 17.
 - Storyboard disetujui ("Produksi"). Tahap 2 jalan: film.sh, audio/cues.py baru, mix nyambung ujung ke awal.
+- Mix episode loop: `audio/mix_loop.py` (bukan mix.py skill), cek dulu pakai `audio/cek_cues.py`. Adegan 18 dan 20 dirapikan di tahap final (moncong betina ketutup, air belang): SUDAH
