@@ -9,7 +9,7 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Dibandingkan berdampingan dengan referensi dan episode sebelumnya (garis luar kecoa lebih tebal dari referensi, latar dalam rumah)
 - [x] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
 - [x] Terjemahan Inggris dibaca ulang
-- [ ] Storyboard bernomor dan VO dikirim
+- [x] Storyboard bernomor dan VO dikirim, tunggu persetujuan
 - [ ] Disetujui pemilik
 
 ## Tahap 2
