@@ -2,17 +2,22 @@ import React from 'react';
 import { INK } from '../ular/lib';
 import { range } from './tubuh';
 
-/** Karakter jadi transparan dari atas ke bawah: yang di atas garis pindai kelihatan isinya, yang di bawah masih utuh. */
-export const Tembus: React.FC<{ batas: number; organ: React.ReactNode; children: React.ReactNode; lebar?: number }> = ({ batas, organ, children, lebar = 1400 }) => {
-  const id = React.useId().replace(/:/g, '');
-  const pucat = { filter: 'grayscale(.75) sepia(.5) hue-rotate(165deg) saturate(2.6) brightness(1.35)' };
+const KACA = { biru: { isi: '#173f74', tepi: '#a9ecff' }, merah: { isi: '#5c0d0a', tepi: '#ffb3a0' } };
+/** Karakter jadi transparan dari atas ke bawah. Di atas garis pindai: siluet polos dengan garis tepi terang,
+ *  ciri muka sangat redup (`redup`), lalu organ paling depan tanpa ditimpa apa pun. */
+export const Tembus: React.FC<{ batas: number; organ: React.ReactNode; children: React.ReactNode; lebar?: number; warna?: keyof typeof KACA; redup?: number }> = ({ batas, organ, children, lebar = 1400, warna = 'biru', redup = 0.13 }) => {
+  const id = React.useId().replace(/:/g, ''), k = KACA[warna];
   return (
     <g>
       <clipPath id={`${id}a`}><rect x={-lebar / 2} y={-3000} width={lebar} height={3000 + batas} /></clipPath><clipPath id={`${id}b`}><rect x={-lebar / 2} y={batas} width={lebar} height={4000} /></clipPath>
+      <filter id={`${id}s`} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+        <feMorphology in="SourceAlpha" operator="erode" radius="7" result="dalam" /><feFlood floodColor={k.tepi} result="t" /><feComposite in="t" in2="SourceAlpha" operator="in" result="rim" />
+        <feFlood floodColor={k.isi} result="i" /><feComposite in="i" in2="dalam" operator="in" result="kaca" /><feMerge><feMergeNode in="rim" /><feMergeNode in="kaca" /></feMerge>
+      </filter>
       <g clipPath={`url(#${id}a)`}>
-        <g opacity={0.5} style={pucat}>{children}</g>
+        <g filter={`url(#${id}s)`} opacity={0.93}>{children}</g>
+        <g opacity={redup} style={{ filter: 'grayscale(1) brightness(1.7)' }}>{children}</g>
         {organ}
-        <g opacity={0.27} style={pucat}>{children}</g>
       </g>
       <g clipPath={`url(#${id}b)`}>{children}</g>
     </g>
@@ -21,7 +26,7 @@ export const Tembus: React.FC<{ batas: number; organ: React.ReactNode; children:
 const S = { stroke: INK, strokeWidth: 9, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
 /** otak tampak depan, dua belahan. Lebar sekitar 330, tengah (0,0) */
 export const OtakDepan: React.FC<{ f: number }> = ({ f }) => (
-  <g {...S}><ellipse rx={235} ry={185} fill="#ff9ec4" stroke="none" opacity={0.22 + Math.sin(f * 0.2) * 0.1} />
+  <g {...S}><ellipse rx={176} ry={140} fill="#ff9ec4" stroke="none" opacity={0.22 + Math.sin(f * 0.2) * 0.1} />
     <path d="M-26 70H26L20 150H-20Z" fill="#c96a86" />
     {[-1, 1].map((s) => <g key={s} transform={`scale(${s} 1)`}><path d="M3 -100C30 -126 82 -124 100 -98C142 -96 166 -56 154 -20C176 12 160 60 124 66C108 98 58 104 38 86C22 98 8 94 3 84Z" fill={s < 0 ? '#f6a8be' : '#ec8daa'} /><path d="M40 -84q34 6 26 40t30 34M104 -70q-4 26 26 34M24 -30q24 4 22 30t32 26M112 6q-30 10 -18 38M24 44q18 2 24 20" fill="none" stroke="#a84c6b" strokeWidth={8} /></g>)}
     <path d="M0 -96V84" /></g>

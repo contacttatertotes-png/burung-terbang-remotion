@@ -17,3 +17,7 @@ Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu
 - **Kirim skill:** format `.skill`, bukan `.zip`.
 - **Looping:** video dibuat looping. Frame terakhir sama persis dengan frame pertama (posisi, ekspresi, kamera), ekor VO pendek, dan suara latarnya nyambung.
 - **Badan nyatu:** orang dan binatang tidak boleh kelihatan sambungannya (bahu, leher, paha, sayap). Gambar lewat `src/kucing/tubuh.tsx`: tinta semua bagian dulu, baru isinya. Gaya tetap garis tinta tebal 2Dsatu.
+- **Badan transparan:** pakai `src/kucing/Tembus.tsx`. Siluet polos dengan garis tepi terang, ciri muka sangat redup, organ paling depan tanpa ditimpa apa pun. Jangan tumpuk badan setengah transparan di atas organ.
+- **Efek merah bahaya:** tiap episode ada, 2 sampai 3 kali di momen puncak (`Bahaya` di `src/kucing/Shots.tsx`): seluruh layar jadi merah, berdenyut, guncang sedikit.
+- **Pose:** arah kaki dan badan harus cocok dengan arah hadap tokoh. Hindari sudut dari atas dan jongkok yang badannya jadi gepeng. Cek pose satu-satu sebelum dikirim.
+- **VO kata "ngeong":** tulis dengan ejaan bunyi di teks VO dan dengarkan ulang, jangan cuma percaya pengenal suara.
