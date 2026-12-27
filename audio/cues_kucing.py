@@ -9,7 +9,7 @@ malam(0, p['2B'], 3.0)
 # 1A muka kucing
 put('cat-2', .02, M, .1); put('clock_tick-1', .5, L, -.7)
 # 1B duduk di dada
-put('impactSoft_medium_000', p['1B'], M, .2); put('foley-fabric-slide', p['1B'] + .12, L, -.5); put('177-cat', w('1B', 'ngeong'), M, .2); put('creak1', p['1B'] + .75, L, .6)
+put('impactSoft_medium_000', p['1B'], M, .2); put('foley-fabric-slide', p['1B'] + .12, L, -.5); put('cat-1', w('1B', 'ngeong') - .05, M, .2); put('creak1', p['1B'] + .75, L, .6)
 # 1C tangan bertanya
 put('cloth1', p['1C'], M, .5); put('swish-soft', p['1C'] + .25, L, -.4); put('095-question', w('1C', 'kenapa'), L, .5)
 # 1D meong
@@ -56,13 +56,13 @@ amb('crowd-1', '10B', -39, 5); put('click-rocker-medium', p['10B'], M, -.6); put
 # 11A nyerah
 amb('wind-2', '11A', -36); put('foley-fabric-touch', p['11A'], M, .1); put('impactSoft_heavy_001', p['11A'] + .12, M); put('breath-3', w('11A', 'nyerah') + .1, L, .2, .7)
 # 11B kucing lewat
-amb('forest-1', '11B', -34, 8); put('chicken-2', p['11B'] + .6, L - 2, -.8)
+amb('forest-1', '11B', -34, 8); put('chicken-1', p['11B'] + .6, L - 2, -.8)
 for i in range(5): put(f'footstep_grass_00{i}', p['11B'] + .1 + i * .3, L, -.5 + i * .2)
 put('leaves-4', p['11B'] + .9, L, .7)
 # 12A genteng
 amb('crickets-1', '12A', -35, 1); put('wind-4', p['12A'] + .1, L, -.4, 1.4, .2, .4); put('owl-1', p['12A'] + .9, L, -.7, .9); put('impactPlate_light_001', w('12A', 'jarang') - .1, L, .4); put('swish-soft', w('12A', 'ngeong') + .2, L, .3); put('foley-wood-slide', p['12A'] + 2.7, L, -.3, .4)
 # 12B dapur
-amb('frying_sizzle-3', '12B', -39); put('cat-3', p['12B'] + .35, L, -.4, .9); put('dishes-4', p['12B'] + .1, L, .6); put('178-cat', w('12B', 'manusia') + .1, L, -.4, .7); put('footstep_wood_003', p['12B'] + .95, L, .6)
+amb('frying_sizzle-3', '12B', -39); put('cat-3', p['12B'] + .35, L, -.4, .9); put('dishes-4', p['12B'] + .1, L, .6); put('cat-1', w('12B', 'manusia') + .1, L, -.4); put('footstep_wood_003', p['12B'] + .95, L, .6)
 # 13A pojok
 amb('wind-1', '13A', -34); put('creak2', p['13A'] + .2, L, .6); put('cat-1', w('13A', 'ngeong') + .05, L, 0, .8)
 # 13B hantu, layar merah. Muncul di 42% adegan

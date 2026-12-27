@@ -313,7 +313,7 @@ export const S11B: React.FC<P> = ({ len = 45 }) => {
 };
 /** 12A: dua kucing diam-diaman di genteng */
 export const S12A: React.FC<P> = ({ len = 70 }) => {
-  const f = useCurrentFrame(), cam = kam(f, len, [130, 0, 1.16], [-110, 10, 1.04]), l = Math.sin(f * 0.09);
+  const f = useCurrentFrame(), cam = kam(f, len, [-30, 40, 1.06], [30, 0, 0.98]), l = Math.sin(f * 0.09);
   return (
     <AbsoluteFill><Genteng f={f} cam={cam} /><Layer cam={cam} depth={1}>
       <G x={300} y={1262} s={0.9}><KucingDuduk f={f} px={0.95} py={0.1} miring={5} pupil={0.4} lid={Math.max(0.3, blink(f, [18, 52]))} angkat={0} /></G>
@@ -324,11 +324,11 @@ export const S12A: React.FC<P> = ({ len = 70 }) => {
 };
 /** 12B: kucing dongak dan ngeong ke kamu di dapur */
 export const S12B: React.FC<P> = ({ len = 52, k }) => {
-  const f = useCurrentFrame(), a = k?.manusia ?? 30, cam = kam(f, len, [-20, 50, 1.08], [20, 10, 1]), m = buka(f, [2, 18], [a, a + 18]);
+  const f = useCurrentFrame(), a = k?.manusia ?? 30, cam = kam(f, len, [0, 40, 1], [10, 10, 1.05]), m = buka(f, [2, 18], [a, a + 18]);
   return (
     <AbsoluteFill><Miring r={3}><Dapur f={f} cam={cam} blur={5} />
-      <Layer cam={cam} depth={0.9}><Shadow x={800} y={1236} rx={180} ry={24} /><G x={800} y={1226} s={0.96}><Orang f={f} miring={-12} nunduk={-12} muka={{ px: -0.9, py: 0.8, lid: 0.15, panic: 0.12 }} tangan={[{ siku: [-206, -440], tuju: [-112, -452], tgn: 'genggam', putar: 24 }, { siku: [212, -452], tuju: [150, -350], tgn: 'kepal', putar: -14 }]} alat={<g stroke={INK} strokeWidth={10} strokeLinejoin="round"><path d="M-170 -500H-26L-48 -424H-148Z" fill="#c9452f" /><path d="M-170 -500Q-98 -548 -26 -500Z" fill="#b98a4e" /></g>} /></G></Layer>
-      <Layer cam={cam} depth={1.06}><Shadow x={350} y={1300} rx={250} ry={34} /><G x={350} y={1290} s={1.06}><KucingDuduk f={f} miring={9 + Math.sin(f * 0.12) * 2} px={0.75} py={-0.9} pupil={0.85} ngeong={m} lid={blink(f, [24])} /></G><Bunyi x={560} y={680} r={-24} f={f} s={0.7} /></Layer></Miring><Vignette /></AbsoluteFill>
+      <Layer cam={cam} depth={0.9}><Shadow x={765} y={1236} rx={180} ry={24} /><G x={765} y={1226} s={0.92}><Orang f={f} miring={-12} nunduk={-12} muka={{ px: -0.9, py: 0.8, lid: 0.15, panic: 0.12 }} tangan={[{ siku: [-206, -440], tuju: [-112, -452], tgn: 'genggam', putar: 24 }, { siku: [212, -452], tuju: [150, -350], tgn: 'kepal', putar: -14 }]} alat={<g stroke={INK} strokeWidth={10} strokeLinejoin="round"><path d="M-170 -500H-26L-48 -424H-148Z" fill="#c9452f" /><path d="M-170 -500Q-98 -548 -26 -500Z" fill="#b98a4e" /></g>} /></G></Layer>
+      <Layer cam={cam} depth={1.06}><Shadow x={345} y={1300} rx={240} ry={34} /><G x={345} y={1290} s={1}><KucingDuduk f={f} miring={9 + Math.sin(f * 0.12) * 2} px={0.75} py={-0.9} pupil={0.85} ngeong={m} lid={blink(f, [24])} /></G><Bunyi x={530} y={720} r={-24} f={f} s={0.6} /></Layer></Miring><Vignette /></AbsoluteFill>
   );
 };
 /** 13A: ngeong ke pojok */

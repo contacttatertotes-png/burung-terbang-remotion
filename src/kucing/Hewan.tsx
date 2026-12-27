@@ -60,7 +60,7 @@ export const Beo: React.FC<{ f?: number; paruh?: number; miring?: number; lid?: 
         <path d="M56 -36C120 -44 180 -14 204 32C160 18 110 22 56 24Z" transform={`rotate(${-paruh * 12} 60 0)`} fill="#f59a2c" stroke={INK} strokeWidth={10} /><path d="M76 -22C120 -26 150 -12 170 4" transform={`rotate(${-paruh * 12} 60 0)`} stroke="#ffd07a" strokeWidth={8} fill="none" />
         <path d="M-92 60C-116 -20 -80 -104 0 -106C76 -104 104 -40 86 24C76 60 40 90 -4 92Z" fill={C.c} /><path d="M-94 40C-112 -30 -76 -104 0 -106C62 -104 94 -62 92 -18M88 22C76 60 60 74 44 84" fill="none" stroke={INK} strokeWidth={10} /><path d="M-60 -50C-40 -82 -10 -88 20 -84" stroke={C.l} strokeWidth={11} fill="none" />
         <path d="M44 14C10 6 -40 14 -76 -10C-96 10 -90 44 -64 40C-60 64 -30 62 -24 44C0 46 34 44 44 14Z" fill="#f6c935" stroke={INK} strokeWidth={8} />
-        <circle cx={30} cy={-34} r={25} fill="#7a3d16" stroke={INK} strokeWidth={8} /><circle cx={33} cy={-34} r={12} fill="#0f0a08" /><circle cx={27} cy={-42} r={6} fill="#fff" />{lid > 0 && <path d={`M4 -60h52v${lid * 52}h-52Z`} fill={C.l} />}
+        <circle cx={30} cy={-34} r={25} fill="#7a3d16" stroke={INK} strokeWidth={8} /><circle cx={33} cy={-34} r={12} fill="#0f0a08" /><circle cx={27} cy={-42} r={6} fill="#fff" />{lid > 0 && <><ellipse cx={30} cy={-34 - 21 * (1 - lid)} rx={21} ry={21 * lid} fill={C.l} />{lid > 0.6 && <path d="M8 -32Q30 -20 52 -32" stroke={INK} strokeWidth={7} fill="none" />}</>}
         {tembus}
       </g>
     </g>
