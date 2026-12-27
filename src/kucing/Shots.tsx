@@ -10,6 +10,7 @@ import { Beo, KepalaMonyet, Monyet } from './Hewan';
 import { ABU, buka, KepalaKucing, KucingDongak, KucingDuduk, KucingJalan } from './Kucing';
 import { JAS, KAOS, Kepala, Orang } from './Orang';
 import { Balon, Biru, Bunyi, Genteng, Kamar, KasurAtas, Otak, PapanTulis, Pojok, Profil, Teks, Teras, Ubin } from './Tempat';
+import { Kabel, OtakDepan, Paru, PitaSuara, Tembus } from './Tembus';
 import { Belakang, KULIT, lengan, lengkung, range, tabung, Tubuh } from './tubuh';
 
 /** semua adegan menerima `len` (lama adegan) dan waktu kata `k` dari film */
@@ -187,10 +188,22 @@ export const S6B: React.FC<P> = ({ len = 26 }) => {
     </AbsoluteFill>
   );
 };
-/** 7A: jalur langsung di manusia */
+/** 7A: karakter kita jadi transparan, isinya kelihatan */
 export const S7A: React.FC<P> = ({ len = 48, k }) => {
-  const f = useCurrentFrame(), a = k?.jalur ?? 14, cam = kam(f, len, [-60, -140, 1.16], [10, 70, 1.12]);
-  return <AbsoluteFill><Biru f={f} cam={cam} /><Layer cam={cam} depth={1}><G x={540} y={760} s={1.28}><Profil jenis="manusia" f={f} kabel={iv(f, [a, a + 14], [0, 1])} mangap={f > a + 14 ? 0.5 + Math.sin(f * 0.5) * 0.4 : 0} /></G></Layer><Vignette k={1.2} /></AbsoluteFill>;
+  const f = useCurrentFrame(), a = k?.jalur ?? 20, cam = kam(f, len, [0, -210, 1.2], [0, 60, 1.12], Easing.inOut(Easing.quad)), sc = iv(f, [1, 17], [-440, 1000], Easing.linear), on = f > a + 12 ? 1 : 0;
+  return (
+    <AbsoluteFill><Kamar f={f} cam={{ ...cam, x: 120 }} blur={8} /><Warnai c="#3b4a86" o={0.6} />
+      <Layer cam={cam} depth={1}><G x={540} y={640} s={1.32}>
+        <Tembus batas={sc} organ={<>
+          <G x={0} y={700}><Paru f={f} /></G>
+          <path d="M-86 176C-60 150 60 150 86 176C92 250 50 292 0 292S-92 250 -86 176Z" fill="#0b2347" fillOpacity={0.55} stroke="none" />
+          {range(6).map((i) => <g key={i} fill="#fffdf2" stroke={INK} strokeWidth={5}><rect x={-75 + i * 25} y={168} width={25} height={30} rx={7} /><rect x={-75 + i * 25} y={204} width={25} height={26} rx={7} /></g>)}
+          <G x={0} y={-186} s={1.04}><OtakDepan f={f} /></G><Kabel f={f} tumbuh={iv(f, [a, a + 12], [0, 1])} dari={-40} ke={372} /><G x={0} y={412} s={1.05}><PitaSuara f={f} getar={on} /></G>
+        </>}><G x={0} y={390}><Bust cloth={KAOS.c} /></G><Kepala lid={blink(f, [22])} px={0} py={f > a ? 0.8 : -0.9} panic={0.05} /></Tembus>
+        {sc < 960 && <g><rect x={-600} y={sc - 34} width={1200} height={68} fill="#8fe6ff" opacity={0.25} /><rect x={-600} y={sc - 6} width={1200} height={12} fill="#dff8ff" /></g>}
+      </G></Layer><Vignette k={1.2} />
+    </AbsoluteFill>
+  );
 };
 /** 7B: pita suara dari dekat */
 export const S7B: React.FC<P> = ({ len = 45 }) => {
@@ -207,10 +220,20 @@ export const S7B: React.FC<P> = ({ len = 45 }) => {
     </g></Layer><Vignette k={1.3} /></AbsoluteFill>
   );
 };
-/** 8A: kabelnya nggak nyambung */
+/** 8A: monyet dibikin transparan juga, kabelnya putus */
 export const S8A: React.FC<P> = ({ len = 55 }) => {
-  const f = useCurrentFrame(), cam = kam(f, len, [80, -100, 1.08], [-50, 60, 1.26]);
-  return <AbsoluteFill><Biru f={f} cam={cam} /><Warnai c="#b9a4ff" o={0.4} /><Layer cam={cam} depth={1}><G x={530} y={760} s={1.42}><Profil jenis="monyet" f={f} putus /></G></Layer><Vignette k={1.2} /></AbsoluteFill>;
+  const f = useCurrentFrame(), cam = kam(f, len, [-70, -90, 1.04], [40, 10, 1.24]), sc = iv(f, [0, 13], [-760, 60], Easing.linear);
+  return (
+    <AbsoluteFill><Hutan f={f} cam={cam} blur={8} /><Warnai c="#3b4a86" o={0.7} />
+      <Layer cam={cam} depth={1}><G x={540} y={1400} s={1.5}>
+        <Tembus batas={sc} organ={<>
+          <G x={0} y={-100} s={0.42}><Paru f={f} /></G><G x={0} y={-566} s={0.62}><OtakDepan f={f} /></G>
+          <G x={0} y={-214} s={0.62}><PitaSuara f={f} /></G><Kabel f={f} putus dari={-478} ke={-232} />
+        </>}><Monyet f={f} px={0} py={0.5} alis={0.8} lid={blink(f, [26])} tgn={[[[-190, -190], [-150, -60]], [[190, -190], [150, -60]]]} /></Tembus>
+        {sc < 50 && <g><rect x={-460} y={sc - 28} width={920} height={56} fill="#8fe6ff" opacity={0.25} /><rect x={-460} y={sc - 5} width={920} height={10} fill="#dff8ff" /></g>}
+      </G></Layer><Vignette k={1.2} />
+    </AbsoluteFill>
+  );
 };
 /** 8B: teriak tapi bukan kata */
 export const S8B: React.FC<P> = ({ len = 58 }) => {
