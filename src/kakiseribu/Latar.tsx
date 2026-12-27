@@ -45,3 +45,16 @@ export const TanahBelah: React.FC<{ f: number; cam: Cam; air: number; children?:
 );
 export const Semak: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`} {...S}>{range(9).map((i) => <path key={i} transform={`rotate(${-70 + i * 17.5})`} d="M-22 0Q-40 -150 0 -260Q40 -150 22 0Z" fill={i % 2 ? '#4b7a34' : '#6f9a45'} />)}</g>;
 export const jalurDari = lengkung;
+/** pojok kamar mandi lembap: dua dinding ubin ketemu, pipa netes, jamur, ember. Lantai mulai y 1010 di pojok */
+export const PojokLembap: React.FC<{ f: number; cam: Cam; kering?: number }> = ({ f, cam, kering = 0 }) => { const t = (f % 26) / 26; return (
+  <Layer cam={cam} depth={1}>
+    <path d="M-700 -700H380V1000L-700 1420Z" fill="#8fb3ad" /><path d="M380 -700H1800V1330L380 1000Z" fill="#a9c9c0" />
+    <g fill="none" stroke="#6d938d" strokeWidth={7}>{range(9).map((i) => <path key={i} d={`M-700 ${1420 - i * 250}L380 ${1000 - i * 190}L1800 ${1330 - i * 236}`} />)}{range(6).map((i) => <path key={i} d={`M${380 - (i + 1) * 170} -700V${1066 + i * 66}`} />)}{range(8).map((i) => <path key={i} d={`M${380 + (i + 1) * 180} -700V${1042 + i * 42}`} />)}</g>
+    <path d="M380 1000L1800 1330V2700H-700V1420Z" fill="#8d8a80" /><g fill="none" stroke="#6f6c63" strokeWidth={7}>{range(9).map((i) => <path key={i} d={`M${380 + i * 190} ${1000 + i * 44}L${-700 + i * 230} ${1420 + i * 190}`} />)}{range(8).map((i) => <path key={i} d={`M${380 - i * 190} ${1000 + i * 74}L${1800} ${1330 + i * 200}`} />)}</g>
+    <path d="M380 -700V1000L-700 1420M380 1000L1800 1330" {...S} fill="none" strokeWidth={8} />
+    {/* jamur */}<g fill="#4c6b4a" opacity={0.75 * (1 - kering * 0.8)}>{range(26).map((i) => <circle key={i} cx={380 + (i % 2 ? 1 : -1) * ((i * 47) % 190)} cy={990 - ((i * 61) % 300) * (1 - ((i * 47) % 190) / 260)} r={9 + (i % 5) * 7} />)}</g>
+    {/* pipa */}<g {...S}><path d="M560 -700V560Q560 640 640 640H700V720" fill="none" strokeWidth={88} strokeLinecap="butt" /><path d="M560 -700V560Q560 640 640 640H700V716" fill="none" stroke="#b9bfc0" strokeWidth={66} strokeLinecap="butt" /><path d="M546 -700V560Q548 652 640 654" fill="none" stroke="#e2e7e7" strokeWidth={12} /><rect x={506} y={330} width={108} height={46} rx={8} fill="#8f979a" /><rect x={650} y={690} width={100} height={36} rx={8} fill="#8f979a" /></g>
+    {kering < 0.5 && <path transform={`translate(700 ${750 + t * t * 400})`} d="M0 -24C16 -2 18 18 0 20C-18 18 -16 -2 0 -24Z" fill="#a9d4e6" {...S} strokeWidth={5} opacity={t > 0.96 ? 0 : 1} />}
+    {/* ember */}<g transform="translate(60 1190)" {...S}><path d="M-120 -190L-96 40Q0 70 96 40L120 -190Z" fill="#b5483a" /><path d="M60 -186L50 46Q80 44 96 40L120 -190Z" fill="#85301f" stroke="none" /><ellipse cx={0} cy={-190} rx={120} ry={30} fill="#5d1f15" /><path d="M-120 -186Q-60 -60 118 -186" fill="none" stroke="#d5dde0" strokeWidth={8} /></g>
+  </Layer>
+); };

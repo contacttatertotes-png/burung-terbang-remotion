@@ -1,6 +1,9 @@
 """VO per paragraf: sekali ambil, lalu dipotong per baris di tengah jeda.
 Pakai: python vo_para.py gen <kerja> <ref.wav> <seed,seed> [P1,P2]  |  python vo_para.py cek <kerja> <seed,seed>"""
 import sys,os,json,re,time,difflib,numpy as np,soundfile as sf
+def mentok(w):
+    # titik yang puncaknya rata >= 4 sampel: suara mentok batas model, terdengar pecah. Di atas sekitar 12 jangan dipakai
+    p=(np.abs(w)>=.97*np.abs(w).max()).astype(int); return int((np.diff(np.flatnonzero(np.diff(np.r_[0,p,0])))[::2]>=4).sum())
 def gabung(ws):
     # "nge" "-ong" -> satu kata, supaya jumlah kata cocok dengan naskah
     o=[]
@@ -31,7 +34,7 @@ else:
         for n,p in PARA.items():
             f=f'{W}/para/s{sd}/{n}.wav'
             if not os.path.exists(f) or p['baris'][0] in rep: continue
-            w,sr=sf.read(f,dtype='float32'); h=sr//100; k=len(w)//h; db=20*np.log10(np.sqrt((w[:k*h].reshape(k,h)**2).mean(1))+1e-9); on=np.where(db>db.max()-42)[0]
+            w,sr=sf.read(f,dtype='float32'); mt=mentok(w); h=sr//100; k=len(w)//h; db=20*np.log10(np.sqrt((w[:k*h].reshape(k,h)**2).mean(1))+1e-9); on=np.where(db>db.max()-42)[0]
             a,e=max(0,on[0]*h-int(.03*sr)),min(len(w),(on[-1]+1)*h+int(.12*sr)); w=w[a:e]; w[-int(.03*sr):]*=np.linspace(1,0,int(.03*sr)); w*=.7/np.abs(w).max()
             y=librosa.resample(w,orig_sr=sr,target_sr=16000); ws=[q for s in m.transcribe(y,language='id',beam_size=5,word_timestamps=True)[0] for q in s.words]
             ws=gabung(ws); hyp=[(' '.join(nz(q.word)),q) for q in ws]; ref=[(i,x) for i in p['baris'] for x in nz(L[i])]
@@ -40,7 +43,7 @@ else:
                 for j in range(j1,j2): own[j]=ref[min(i1+(j-j1),max(i1,i2-1),len(ref)-1)][0]
             f0,_,_=librosa.pyin(y,fmin=70,fmax=450,sr=16000); f0=f0[~np.isnan(f0)]; st=12*np.log2(f0/np.median(f0))
             beda=[(A[i1:i2],B[j1:j2]) for op,i1,i2,j1,j2 in difflib.SequenceMatcher(None,A,B,autojunk=False).get_opcodes() if op!='equal']
-            print(sd,n,round(len(w)/sr,2),'f0',round(float(np.median(f0))),'ekspresi %.1f'%(np.percentile(st,95)-np.percentile(st,5)),'beda',beda,flush=True)
+            print(sd,n,round(len(w)/sr,2),'MENTOK',mt,'f0',round(float(np.median(f0))),'ekspresi %.1f'%(np.percentile(st,95)-np.percentile(st,5)),'beda',beda,flush=True)
             edge=[0]
             for i,nx in zip(p['baris'],p['baris'][1:]):
                 q1=[q for o_,(x,q) in zip(own,hyp) if o_==i][-1]; q2=[q for o_,(x,q) in zip(own,hyp) if o_==nx][0]; edge.append(int((q1.end+q2.start)/2*sr))

@@ -23,3 +23,5 @@ Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu
 - **Pose:** arah kaki dan badan harus cocok dengan arah hadap tokoh. Hindari sudut dari atas dan jongkok yang badannya jadi gepeng. Cek pose satu-satu sebelum dikirim.
 - **VO kata "ngeong":** tulis dengan ejaan bunyi di teks VO dan dengarkan ulang, jangan cuma percaya pengenal suara.
 - **Tempo potongan:** jangan ganti adegan terlalu cepat, penonton bisa pusing. Rata-rata di atas 2 detik per adegan, sekitar 17 adegan untuk 43 detik, gerak kamera pelan. Gabungkan beberapa potongan kalimat dalam satu adegan yang isinya berubah.
+- **Gaya karakter:** pakai karakter dan gaya 2Dsatu yang lama (`src/ular/Man.tsx`, `src/kucing/`). Pernah dicoba gambar ulang lebih realistis dan ditolak. Yang ditiru dari referensi: sudut nyerong. Kepala pakai `nengok`, badan pakai `serong`, tembok dan lantai pakai `Nyerong` di `src/kakiseribu/Shots.tsx`.
+- **VO jangan pecah:** arahan akting tidak berteriak, dan pilih take dengan angka `MENTOK` kecil dari `vo_para.py cek`.

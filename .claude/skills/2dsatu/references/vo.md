@@ -13,6 +13,9 @@ Episode ular direkam per kalimat. Setelah itu pemilik menilai cara itu putus-put
 `beda` harus kosong. `ekspresi` makin besar makin hidup (episode lebah sekitar 14, narator referensi 16–21). `f0` antar paragraf berdekatan.
 Teriakan pendek dan pertanyaan penutup direkam bareng kalimat sebelumnya, supaya emosinya nyambung.
 
+### Suara pecah
+Pemilik pernah menolak VO yang "kaya pecah". Penyebabnya arahan akting yang berteriak ("urgent", "sharp warning", "tense countdown") dan banyak tanda seru: suaranya mentok batas model dan puncaknya rata. Tulis `natural clear speech, relaxed medium volume` di `gaya`, dan pilih take dengan `MENTOK` sekecil mungkin (keluar dari `cek`, di atas sekitar 12 jangan dipakai).
+
 ### Kata yang dibaca aneh
 Bunyi hewan dan kata tidak baku ("ngeong", "meong", "ngerontgen") sering dibaca terlalu cepat atau melompat nadanya, walaupun `beda` kosong. Pengenal suara tidak menangkap ini.
 - Tulis dengan ejaan bunyi hanya di `para.json`: `ngéong`, `Méong`. Cadangan yang juga terbaca jelas: `ngeyong`. `lines.txt` tetap ejaan asli.

@@ -30,6 +30,16 @@ Baca sampai habis sebelum mulai episode, dan cek lagi sebelum setiap kiriman. Ka
 | Naskah menyinggung hantu tapi tidak ada yang muncul | Tunjukkan. Pojoknya kosong dulu, lalu pocongnya nongol |
 | "Ngeong" di VO terdengar aneh | Katanya terpotong (0,2 detik) dan nadanya meloncat. Tulis `ngéong` di teks VO dan ukur (lihat `vo.md`) |
 
+### Episode kaki seribu
+
+| Yang salah | Yang benar |
+|---|---|
+| VO terdengar pecah | Arahan akting tidak berteriak, pilih take dengan `MENTOK` kecil (lihat `vo.md`) |
+| Ganti adegan terlalu cepat | Rata-rata di atas 2 detik per adegan, kamera pelan |
+| Hampir semua muka dan adegan tampak lurus dari depan, tidak seperti referensi | Tambah sudut nyerong: `nengok` di kepala, `serong` di badan, `Nyerong` di latar |
+| Karakter digambar ulang jadi lebih realistis supaya mirip referensi | Ditolak. Karakter dan gaya lama tetap, cuma sudutnya yang ditambah |
+| Organ cacat: badan terpotong melayang, siku lancip, pergelangan kotak | Gambar badan sampai kaki, lihat tiap adegan yang ada orangnya di ukuran besar sebelum kirim |
+
 ## Dari produksi 2Ddua (episode lebah)
 
 Tercatat di skill 2Ddua sebagai koreksi pemilik yang sama, jadi berlaku juga di sini:
