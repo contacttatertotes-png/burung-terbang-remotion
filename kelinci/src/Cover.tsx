@@ -3,12 +3,12 @@ import { AbsoluteFill, continueRender, delayRender, staticFile } from 'remotion'
 import { Logo } from './kit';
 import { Frame } from './Scenes';
 import { Kelinci, Mangkuk } from './kelinci';
-import { Ruang } from './rumah';
+import { DapurHijau } from './latar';
 
 /** gambar cover: satu subjek besar di y 1000-1500, area logo dan judul bersih */
 const SampulLatar: React.FC = () => (
   <Frame>
-    <Ruang k="cv" h={1080} m="siang" jendela={false} jam={false} warna={['#bcd9d3', '#a9cbc4']}><g /></Ruang>
+    <DapurHijau k="cv" h={1090} kulkas={false}><g /></DapurHijau>
     <Mangkuk x={950} y={1516} s={0.72} /><Kelinci k="cvk" x={385} y={1500} s={1.42} lemas={0.9} kedip={0.55} />
   </Frame>
 );
