@@ -10,11 +10,25 @@ Baca sampai habis sebelum mulai episode, dan cek lagi sebelum setiap kiriman. Ka
 | Subtitle memakai tanda baca | Tanpa tanda baca di dua baris itu |
 | Watermark belum ada di versi pertama | Jadi benda di adegan sejak storyboard |
 | SFX kurang variatif, banyak bagian sepi | Sekitar 2 bunyi per detik, latar beda tiap lokasi, bunyi mengikuti gerakan |
-| VO kurang kencang | VO paling depan, SFX turun otomatis saat ada suara |
+| VO kurang kencang (ular), lalu diminta sama dengan 2ddua (kucing) | -14 LUFS, VO paling depan, SFX turun otomatis saat ada suara |
 | Caption dibuat 50–100 kata | 50–100 **karakter** di luar hashtag |
 | Caption memakai emoji | Tanpa emoji |
 | Skill dikirim sebagai `.zip` | Kirim sebagai `.skill`, supaya pemilik tinggal menambahkannya dari kartu file. `.zip` cuma cadangan kalau dia harus upload manual lewat Safari di iPhone |
 | Skill dikirim tanpa video referensi dan catatan kesalahan | Semua bahan ikut dibungkus |
+
+### Episode kucing
+
+| Yang salah | Yang benar |
+|---|---|
+| Sambungan tangan ke bahu dan organ lain kelihatan | Semua tinta dulu, baru isinya (`tubuh.tsx`) |
+| Video tidak looping | Frame akhir = frame awal, latar suara menyambung |
+| Otak digambar sebagai anatomi terpisah | Karakternya sendiri yang jadi transparan |
+| Badan transparan ditumpuk di atas organ, jadinya tabrakan | Siluet polos bergaris tepi terang, ciri muka sangat redup, organ paling depan tanpa ditimpa (`Tembus.tsx`) |
+| Kucing di dada orang kakinya seperti menghadap depan | Tampak belakang memakai pose belakang (`KucingDuduk belakang`), bukan pose depan yang mukanya dihapus |
+| Orang jongkok dan kucing dilihat dari atas badannya gepeng, terlihat cacat | Pakai pose yang bentuknya jelas: berdiri, duduk bersila (`Orang sila`), duduk tampak depan |
+| Tidak ada efek merah bahaya | 2–3 kali di momen puncak (`Bahaya`, `Merahkan`) |
+| Naskah menyinggung hantu tapi tidak ada yang muncul | Tunjukkan. Pojoknya kosong dulu, lalu pocongnya nongol |
+| "Ngeong" di VO terdengar aneh | Katanya terpotong (0,2 detik) dan nadanya meloncat. Tulis `ngéong` di teks VO dan ukur (lihat `vo.md`) |
 
 ## Dari produksi 2Ddua (episode lebah)
 
@@ -24,6 +38,15 @@ Tercatat di skill 2Ddua sebagai koreksi pemilik yang sama, jadi berlaku juga di 
 - **VO per kalimat terdengar putus-putus dan datar.** Rekam per paragraf dengan arahan akting.
 - **Terjemahan Inggris kata per kata.** Terjemahkan maksudnya.
 - **Hashtag** harus tentang isi video, bukan shorts, reels, atau nama channel.
+
+## Ditemukan sendiri waktu mengerjakan episode kucing
+
+- Badan terpotong di frame pertama 12A dan 12B, padahal frame storyboard-nya bagus. Kamera yang bergeser lebar butuh ruang di kedua sisi.
+- Kelopak mata beo berupa kotak yang keluar dari matanya. Kelopak harus dipotong ke bentuk mata; cek frame waktu kedip.
+- Subtitle adegan lama terbawa beberapa frame ke adegan baru. Sudah ditangani di `src/kucing/Film.tsx`; contek dari situ.
+- Klip `177-cat` terdengar seperti decitan dan `178-cat` seperti ayam. Yang benar kucing: `cat-1`, `cat-2`, `cat-3`. `monkey-1` agak mirip burung.
+- Kain yang digambar ulang di atas selimut memakai `clipPath` meninggalkan garis rambut. Beri `opacity={0.999}` pada grupnya.
+- Looping sempat selisih satu frame: waktu di adegan akhir `t = f - len + 1`, supaya frame terakhir tepat t = 0.
 
 ## Ditemukan sendiri waktu mengerjakan episode ular
 

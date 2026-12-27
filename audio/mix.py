@@ -38,7 +38,7 @@ def lufs(f, af='anull'):
 VOC = 'highpass=f=70,equalizer=f=3000:t=q:w=0.9:g=1.5,acompressor=threshold=-30dB:ratio=2.5:attack=5:release=90:knee=6,aresample=48000,pan=stereo|c0=c0|c1=c0'
 subprocess.run(FF + ['-i', vo, '-af', VOC, '-c:a', 'pcm_f32le', f'{tmp}/vo.wav'], check=True)
 lv, ls = lufs(f'{tmp}/vo.wav')[0], lufs(f'{tmp}/sfx.wav')[0]
-TARGET, FXREL = -8.5, 9.5  # VO dibikin lebih maju; SFX 9 LU di bawah VO sebelum ducking (setara referensi)
+TARGET, FXREL = -14.0, 7.5  # permintaan pemilik: volume VO sama dengan 2ddua (-14 LUFS), setara video acuan
 fx = lv - FXREL - ls; g = TARGET - lv + 2; lim = -2.0
 print('VO', lv, 'SFX', ls, 'geser SFX', round(fx, 1))
 for k in range(8):

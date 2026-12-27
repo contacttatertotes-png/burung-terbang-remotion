@@ -13,7 +13,7 @@ Pemilik mau hasilnya semirip mungkin dengan tiga video ini. Yang ditiru gaya, ri
 | `contoh-cover.jpg` | Contoh cover dari pemilik |
 | `panduan-vo-asli.md` | Panduan VO dari pemilik. Path `/workspace/...` di dalamnya milik mesin lama; di sini pakai `scripts/` |
 
-`assets/contoh-jadi/` berisi video ular versi final, lembar gambarnya, dan covernya. Itu patokan hasil yang sudah dikirim.
+`assets/contoh-jadi/` berisi video, lembar gambar, dan cover episode kucing (paling baru, jadi patokan) dan ular. Untuk kucing ada juga caption dan `para-kucing.json`: teks VO beserta arahan akting yang disetujui pemilik.
 
 Kalau folder itu tidak ada (salinan skill di repo publik memang tidak punya), cari di skill yang terpasang di akun: `find / -path '*2dsatu/assets/referensi*' -not -path '/proc/*'`.
 

@@ -3,7 +3,7 @@
 Pemilik pernah bilang SFX kurang variatif. Setelah diukur, video referensinya punya bunyi baru 0,6–1 kali per detik, latar suara tidak pernah kosong, dan bunyinya harfiah mengikuti gambar.
 
 ## Menyusun cues
-Contoh lengkap: `audio/cues_ular.py`. File itu dijalankan `mix.py`, jadi `put`, `amb`, `P`, `W`, `nxt`, dan `T` sudah tersedia.
+Contoh lengkap: `audio/cues_kucing.py` (118 bunyi, 100 jenis) dan `audio/cues_ular.py`. File itu dijalankan `mix.py`, jadi `put`, `amb`, `P`, `W`, `nxt`, dan `T` sudah tersedia.
 - `amb(klip, panel, db)`: satu latar per lokasi, beda antar lokasi.
 - `put(klip, waktu, db, pan)`: `K` keras, `M` sedang, `L` pelan. `peak=True` menaruh puncak bunyi tepat di waktu itu.
 - `W['4A:nyaplok']` = waktu kata, `P['4A']` = awal panel.
@@ -11,7 +11,7 @@ Contoh lengkap: `audio/cues_ular.py`. File itu dijalankan `mix.py`, jadi `put`, 
 - Bunyi keras jangan jatuh tepat di atas kata penting. Majukan sedikit, atau taruh di jeda.
 
 ## Pilih klip dengan bukti
-Nama file bisa menipu: klip `hiss-*` terbaca sebagai angin atau cambuk, sedangkan `spray-1` justru terbaca sebagai desis ular. Cek dulu dengan `<py> scripts/tag_sfx.py <alat>/sfx '^(roar-|spray-)'`.
+Nama file bisa menipu: klip `hiss-*` terbaca sebagai angin atau cambuk, sedangkan `spray-1` justru terbaca sebagai desis ular. Cek dulu dengan `<py> scripts/tag_sfx.py <alat>/sfx '^(roar-|spray-)'`. Jangan jalankan bersamaan dengan render, jadi sangat lambat.
 
 ## Lisensi
 Hanya klip CC0 dari tiga paket di `setup.sh`. Jangan membuat noise sintetis; setelah dikeraskan jadinya mendesis.

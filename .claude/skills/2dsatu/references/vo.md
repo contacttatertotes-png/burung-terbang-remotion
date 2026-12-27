@@ -1,6 +1,6 @@
 # VO suara pemilik (VoxCPM2)
 
-## Per paragraf (dipakai mulai episode berikutnya)
+## Per paragraf (cara yang dipakai)
 
 Episode ular direkam per kalimat. Setelah itu pemilik menilai cara itu putus-putus dan datar, jadi sekarang satu paragraf sekali rekam.
 
@@ -12,6 +12,16 @@ Episode ular direkam per kalimat. Setelah itu pemilik menilai cara itu putus-put
 
 `beda` harus kosong. `ekspresi` makin besar makin hidup (episode lebah sekitar 14, narator referensi 16–21). `f0` antar paragraf berdekatan.
 Teriakan pendek dan pertanyaan penutup direkam bareng kalimat sebelumnya, supaya emosinya nyambung.
+
+### Kata yang dibaca aneh
+Bunyi hewan dan kata tidak baku ("ngeong", "meong", "ngerontgen") sering dibaca terlalu cepat atau melompat nadanya, walaupun `beda` kosong. Pengenal suara tidak menangkap ini.
+- Tulis dengan ejaan bunyi hanya di `para.json`: `ngéong`, `Méong`. Cadangan yang juga terbaca jelas: `ngeyong`. `lines.txt` tetap ejaan asli.
+- Ukur kata itu: lamanya minimal sekitar 0,28 detik, dan nadanya dekat dengan `f0` paragrafnya. Di episode kucing, take yang ditolak 0,22 detik dengan nada 204 Hz di paragraf 164 Hz; yang disetujui 0,28 detik dengan nada 126 di paragraf 131.
+- Kirim satu cadangan ejaan lain ke pemilik kalau ragu.
+
+### Nada antar paragraf
+Pilih kumpulan take yang `f0`-nya paling berdekatan, bukan take terbaik satu per satu. Episode kucing yang disetujui: 129, 136, 141, 146, 131.
+Setiap paragraf boleh memakai seed atau ejaan berbeda; taruh hasil `cek`-nya sebagai `clean/p<nama>` lalu pilih dengan `P1=<nama>`.
 
 ## Per kalimat (cara lama, untuk mengulang episode ular)
 1. `<py> scripts/gen_vo.py kerja/<ep> <owner_v2.wav> 42,7` (background; sekitar 20–30 detik per baris di CPU 4 inti).
