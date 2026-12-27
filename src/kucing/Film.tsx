@@ -16,7 +16,7 @@ export const KucingFilm: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
       {BOARD.map((p, i) => { const C = p.shot; return <Sequence key={p.no} from={PANEL_START[i]} durationInFrames={isi(i).len}><C {...isi(i)} /></Sequence>; })}
-      {t && <Subtitle id={t[2]} en={t[3]} opacity={iv(f, [t[0], t[0] + 3], [0.35, 1])} />}
+      {t && f > 0 && <Subtitle id={t[2]} en={t[3]} opacity={iv(f, [t[0], t[0] + 3], [0.35, 1])} />}
     </AbsoluteFill>
   );
 };

@@ -1,6 +1,13 @@
 """VO per paragraf: sekali ambil, lalu dipotong per baris di tengah jeda.
 Pakai: python vo_para.py gen <kerja> <ref.wav> <seed,seed> [P1,P2]  |  python vo_para.py cek <kerja> <seed,seed>"""
 import sys,os,json,re,time,difflib,numpy as np,soundfile as sf
+def gabung(ws):
+    # "nge" "-ong" -> satu kata, supaya jumlah kata cocok dengan naskah
+    o=[]
+    for q in ws:
+        if o and q.word.strip().startswith('-'): o[-1].word+=q.word.strip(); o[-1].end=q.end
+        else: o.append(q)
+    return o
 mode=sys.argv[1]; W=sys.argv.pop(2); L={l.split('\t')[0]:l.rstrip('\n').split('\t')[1] for l in open(W+'/lines.txt',encoding='utf8') if l.strip()}
 PARA=json.load(open(W+'/para.json'))
 if mode=='gen':
@@ -27,7 +34,7 @@ else:
             w,sr=sf.read(f,dtype='float32'); h=sr//100; k=len(w)//h; db=20*np.log10(np.sqrt((w[:k*h].reshape(k,h)**2).mean(1))+1e-9); on=np.where(db>db.max()-42)[0]
             a,e=max(0,on[0]*h-int(.03*sr)),min(len(w),(on[-1]+1)*h+int(.12*sr)); w=w[a:e]; w[-int(.03*sr):]*=np.linspace(1,0,int(.03*sr)); w*=.7/np.abs(w).max()
             y=librosa.resample(w,orig_sr=sr,target_sr=16000); ws=[q for s in m.transcribe(y,language='id',beam_size=5,word_timestamps=True)[0] for q in s.words]
-            hyp=[(' '.join(nz(q.word)),q) for q in ws]; ref=[(i,x) for i in p['baris'] for x in nz(L[i])]
+            ws=gabung(ws); hyp=[(' '.join(nz(q.word)),q) for q in ws]; ref=[(i,x) for i in p['baris'] for x in nz(L[i])]
             A=[x for _,x in ref]; B=[x for x,_ in hyp]; own=[None]*len(B)
             for op,i1,i2,j1,j2 in difflib.SequenceMatcher(None,A,B,autojunk=False).get_opcodes():
                 for j in range(j1,j2): own[j]=ref[min(i1+(j-j1),max(i1,i2-1),len(ref)-1)][0]

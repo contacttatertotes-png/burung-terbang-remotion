@@ -11,6 +11,7 @@ for n, i in enumerate(ids):
     if r.get("beda") or r.get("diff"): print("CEK KATA", i, sd, r.get("beda") or r["diff"])
     st[int(i)] = t; w4[int(i)] = r["words"]; g = 0 if i == ids[-1] else gap.get(i, (.5 if n == 0 else .25) if AKHIR is None else (.3 if i in AKHIR else 0))
     print(i, sd, "mulai %.2f dur %.2f" % (t, len(w) / sr), "f0", r.get("f0")); out += [w, np.zeros(int(g * sr), "float32")]; t += len(w) / sr + g
+ek = float(pick.get("ekor", 0)); out.append(np.zeros(int(ek * sr), "float32")); t += ek  # jeda penutup, "ekor" di pick.json
 sf.write(W + "/vo.wav", np.concatenate(out), sr, subtype="PCM_16")
 F = lambda x: int(round(x * FPS)); pos = {}; ps = []; subs = []; hits = {}
 for p in B:

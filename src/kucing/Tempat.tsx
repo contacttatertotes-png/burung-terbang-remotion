@@ -36,10 +36,10 @@ export const Kamar: React.FC<Loc> = ({ f, cam, blur }) => (
 export const Pojok: React.FC<Loc & { gerak?: number }> = ({ cam, blur, gerak = 0 }) => (
   <Wrap blur={blur}>
     <Layer cam={cam} depth={0.85}>
-      <defs><linearGradient id="pj1" x1="0" x2="1"><stop offset="0" stopColor="#4a5a92" /><stop offset="1" stopColor="#141a36" /></linearGradient><linearGradient id="pj2" x1="1" x2="0"><stop offset="0" stopColor="#38467a" /><stop offset="1" stopColor="#0f1430" /></linearGradient><radialGradient id="pj3"><stop offset="0" stopColor="#04050d" stopOpacity={0.95} /><stop offset="1" stopColor="#04050d" stopOpacity={0} /></radialGradient></defs>
-      <path d="M-500 -400H540V900L-500 1330Z" fill="url(#pj1)" /><path d="M1580 -400H540V900L1580 1330Z" fill="url(#pj2)" /><path d="M540 900L-500 1330V2500H1580V1330Z" fill="#2b2540" />
+      <defs><linearGradient id="pj1" x1="0" x2="1"><stop offset="0" stopColor="#6a7cba" /><stop offset="1" stopColor="#27315e" /></linearGradient><linearGradient id="pj2" x1="1" x2="0"><stop offset="0" stopColor="#56669f" /><stop offset="1" stopColor="#1d2650" /></linearGradient><radialGradient id="pj3"><stop offset="0" stopColor="#04050d" stopOpacity={0.95} /><stop offset="1" stopColor="#04050d" stopOpacity={0} /></radialGradient></defs>
+      <path d="M-500 -400H540V900L-500 1330Z" fill="url(#pj1)" /><path d="M1580 -400H540V900L1580 1330Z" fill="url(#pj2)" /><path d="M540 900L-500 1330V2500H1580V1330Z" fill="#4a3f63" />
       <path d="M540 -400V900L-500 1330M540 900L1580 1330" {...S} fill="none" /><path d="M540 860L-500 1282M540 860L1580 1282" {...S} strokeWidth={6} fill="none" />
-      {range(7).map((i) => <path key={i} d={`M${540 - i * 230 - 160} ${970 + i * 95}L${540 + i * 230 + 160} ${970 + i * 95}`} stroke="#1f1a30" strokeWidth={6} />)}
+      {range(7).map((i) => <path key={i} d={`M${540 - i * 230 - 160} ${970 + i * 95}L${540 + i * 230 + 160} ${970 + i * 95}`} stroke="#382f4d" strokeWidth={6} />)}
       <g stroke="#8f9bc9" strokeWidth={4} fill="none" opacity={0.75}><path d="M540 60L340 -60M540 60L740 -60M540 60V240M540 60L400 170M540 60L690 170M470 18Q470 70 494 96Q520 110 540 120Q566 110 588 94Q606 66 606 20M400 -24Q400 90 450 132Q500 160 540 180Q590 160 636 130Q680 84 674 -22" /></g>
       <ellipse cx={540 + gerak * 40} cy={760 - gerak * 40} rx={250} ry={430 + gerak * 60} fill="url(#pj3)" />
       <path d="M-500 1330L-120 1180L120 2000L-500 2200Z" fill="#c4d2ff" opacity={0.1} />
@@ -52,7 +52,7 @@ export const KasurAtas: React.FC<{ cam: Cam; children?: React.ReactNode; selimut
     <rect x={-600} y={-500} width={2300} height={3000} fill="#332c48" />{range(20).map((i) => <path key={i} d={`M${-600 + i * 120} -500V2500`} stroke="#282239" strokeWidth={8} />)}
     <g {...S}><rect x={90} y={60} width={900} height={2000} rx={40} fill="#5a3f4a" /><rect x={130} y={130} width={820} height={1900} rx={30} fill="#b9c3df" /><path d="M250 210Q540 150 830 210Q880 330 840 500Q540 550 240 500Q200 330 250 210Z" fill="#e8ecf6" /><path d="M300 250q40 60 10 130M780 250q-40 70 -6 140" fill="none" stroke="#a3aecb" strokeWidth={8} /></g>
     {children}
-    <g {...S}><path d="M130 800Q540 730 950 800V2030H130Z" fill="#5b4b8c" /><path d="M130 800Q540 730 950 800V900Q540 830 130 900Z" fill="#8373b8" />{range(4).map((r) => range(5).map((i) => <path key={`${r}${i}`} d={`M${210 + i * 165 + (r % 2) * 70} ${1010 + r * 240}l22 34l-22 34l-22 -34Z`} fill="#8373b8" strokeWidth={0} />))}<path d="M300 960Q260 1300 330 1700M800 960Q850 1300 770 1700" fill="none" stroke="#43366d" strokeWidth={10} /></g>
+    <g {...S} transform="translate(0 110)"><path d="M130 800Q540 730 950 800V1920H130Z" fill="#5b4b8c" /><path d="M130 800Q540 730 950 800V900Q540 830 130 900Z" fill="#8373b8" />{range(4).map((r) => range(5).map((i) => <path key={`${r}${i}`} d={`M${210 + i * 165 + (r % 2) * 70} ${1010 + r * 240}l22 34l-22 34l-22 -34Z`} fill="#8373b8" strokeWidth={0} />))}<path d="M300 960Q260 1300 330 1700M800 960Q850 1300 770 1700" fill="none" stroke="#43366d" strokeWidth={10} /></g>
     {selimut}
   </Layer>
 );

@@ -101,7 +101,7 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik
             {!ibu && !muda && <path d={`M${s * 84 - 42} ${ry - 16}q42 22 84 0`} stroke={S.dark} strokeWidth={7} fill="none" />}
             {ibu && [0, 1, 2].map((k) => (<path key={k} d={`M${s * (84 + rx * (0.62 + k * 0.17))} ${-34 - ry * (0.8 - k * 0.28)}l${s * 22} ${-20 + k * 7}`} stroke={INK} strokeWidth={9} />))}
             <path
-              transform={`translate(${s * 88} ${-112 - panic * 44}) scale(${s} 1) translate(0 ${marah * 26}) rotate(${10 + panic * 12 - marah * -24}) scale(1 ${ibu ? 0.5 : muda ? 0.75 : 1})`}
+              transform={`translate(${s * 88} ${-112 - panic * 44}) scale(${s} 1) translate(0 ${marah * 26}) rotate(${10 + panic * 12 - marah * 34}) scale(1 ${ibu ? 0.5 : muda ? 0.75 : 1})`}
               d="M-66 14C-40 -20 30 -28 74 -2C40 -4 -20 6 -58 30Z" fill="#2b2420" stroke={INK} strokeWidth={7}
             />
           </g>

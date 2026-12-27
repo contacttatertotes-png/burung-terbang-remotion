@@ -37,7 +37,7 @@ export const Kabel: React.FC<{ f: number; tumbuh?: number; putus?: boolean; dari
   );
 };
 export const PitaSuara: React.FC<{ f: number; getar?: number; s?: number }> = ({ f, getar = 0, s = 1 }) => { const v = Math.sin(f * 1.7) * 6 * getar; return (
-  <g transform={`scale(${s})`} {...S}><path d="M-62 -44Q0 -66 62 -44L54 52Q0 72 -54 52Z" fill="#f0b52c" /><path d="M0 -34C-34 -20 -34 24 -20 38H20C34 24 34 -20 0 -34Z" fill="#3a0d1a" strokeWidth={6} /><path d={`M-2 -28L${-10 - v} 34M2 -28L${10 + v} 34`} stroke="#ffd9cc" strokeWidth={9} />{getar > 0 && [-1, 1].map((z) => <path key={z} d={`M${z * 82} -26q${z * 18} 26 0 52M${z * 108} -40q${z * 26} 40 0 80`} fill="none" stroke="#ffe9a8" strokeWidth={8} opacity={0.5 + Math.sin(f * 0.8) * 0.5} />)}</g>
+  <g transform={`scale(${s})`} {...S}><path d="M-62 -44Q0 -66 62 -44L54 52Q0 72 -54 52Z" fill="#f0b52c" /><rect x={-40} y={-34} width={80} height={70} rx={14} fill="#3a0d1a" strokeWidth={6} />{[-16, 2, 20].map((y, i) => <path key={y} d={`M-38 ${y}Q0 ${y + v * (i % 2 ? -1.6 : 1.6)} 38 ${y}`} stroke="#ffd9cc" strokeWidth={8} fill="none" />)}{getar > 0 && [-1, 1].map((z) => <path key={z} d={`M${z * 82} -26q${z * 18} 26 0 52M${z * 108} -40q${z * 26} 40 0 80`} fill="none" stroke="#ffe9a8" strokeWidth={8} opacity={0.5 + Math.sin(f * 0.8) * 0.5} />)}</g>
 ); };
 export const Paru: React.FC<{ f: number }> = ({ f }) => { const n = 1 + Math.sin(f * 0.12) * 0.03; return (
   <g {...S} transform={`scale(${n})`}><path d="M-24 -190H24V-60L96 0L78 26L0 -26L-78 26L-96 0L-24 -60Z" fill="#8fd0e8" />{range(4).map((i) => <path key={i} d={`M-22 ${-170 + i * 30}H22`} strokeWidth={5} />)}

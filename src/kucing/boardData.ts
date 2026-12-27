@@ -6,7 +6,7 @@ const p = (no: string, line: number, shot: Panel['shot'], lokasi: string, rep: n
 
 export const BOARD: Panel[] = [
   p('1A', 1, S.S1A, 'Kamar, jam 2 malam', 9, [['Jam dua malam', "It's 2 a.m."], ['kucing kamu', 'and your cat']], 0, 'Close-up depan, zoom masuk', 'Kucing ngeong ke kamera, jam merah kedip', 'Ngeong keras, jangkrik, detik jam', 'Sambungan dari 13C (looping)'),
-  p('1B', 1, S.S1B, 'Kasur dari atas', 20, [['ngeong terus', "won't stop meowing"]], 0, 'Tegak dari atas, miring', 'Kucing nongkrong di dada, kamu melek setengah', 'Ngeong bertubi, kasur berderit'),
+  p('1B', 1, S.S1B, 'Kasur dari atas', 10, [['ngeong terus', "won't stop meowing"]], 0, 'Tegak dari atas, miring', 'Kucing nongkrong di dada, kamu melek setengah', 'Ngeong bertubi, kasur berderit'),
   p('1C', 1, S.S1C, 'Kamar', 14, [['Kamu tanya kenapa', 'You ask it why']], 0, 'Dari balik kepala kucing, geser', 'Kamu duduk, dua tangan bertanya', 'Selimut kesibak'),
   p('1D', 1, S.S1D, 'Kamar', 28, [['jawabnya cuma', 'and all it says is'], ['Meong', 'Meow']], 1, 'Close-up ekstrem, miring, zoom masuk', 'Muka datar, mulut buka sedikit di kata meong', 'Hening, lalu meong pendek'),
   p('2A', 2, S.S2A, 'Kamar, mood merah', 16, [['Kamu kesel', "You're so annoyed"]], 0, 'Close-up, zoom cepat', 'Mata kedutan, urat kesel muncul', 'Geraman pelan, gitar tegang pendek'),
@@ -17,11 +17,11 @@ export const BOARD: Panel[] = [
   p('5A', 5, S.S5A, 'Klinik penelitian', 28, [['Tapi waktu ilmuwan', 'But when scientists'], ['ngerontgen monyet', 'X-rayed monkeys']], 1, 'Medium, geser kanan', 'Ilmuwan nunjuk layar, garis pindai jalan', 'Dengung mesin, bip'),
   p('5B', 5, S.S5B, 'Tembus pandang', 20, [['mulut sama tenggorokannya', 'the mouth and throat']], 0, 'Close-up samping, zoom dan geser', 'Rahang dan lidah gerak, saluran suara nyala', 'Sapuan pindai'),
   p('5C', 5, S.S5C, 'Lab', 22, [['ternyata sanggup', 'turned out to be'], ['buat ngomong', 'capable of speech']], 1, 'Close-up, zoom mundur', 'Ilmuwan kaget, tengkorak kepantul di kacamata', 'Napas ketahan, kacamata klik'),
-  p('6A', 6, S.S6A, 'Lab', 18, [['Jadi apa yang kurang', "So what's missing"]], 0, 'Medium depan, geser', 'Monyet angkat tangan, tanda tanya muncul', 'Dua pop, suara monyet kecil'),
+  p('6A', 6, S.S6A, 'Lab', 30, [['Jadi apa yang kurang', "So what's missing"]], 0, 'Medium depan, geser', 'Monyet angkat tangan, tanda tanya muncul', 'Dua pop, suara monyet kecil'),
   p('6B', 6, S.S6B, 'Latar ungu', 14, [['Otaknya', 'The brain']], 0, 'Zoom cepat ke otak', 'Otak muncul di atas kepala', 'Whoosh, dentang'),
   p('7A', 7, S.S7A, 'Kamar, badan transparan', 36, [['Otak kamu punya', 'Your brain has'], ['jalur langsung', 'a direct line']], 1, 'Depan, turun dari otak ke leher', 'Kamu di-scan jadi transparan, kabel nyala dari otak ke pita suara', 'Listrik nyambung'),
-  p('7B', 7, S.S7B, 'Dalam tenggorokan', 22, [['ke pita suara', 'to your vocal cords'], ['kayak kabel', 'like a cable']], 1, 'Makro, zoom mundur', 'Sinyal turun lewat kabel, pita suara bergetar', 'Colokan masuk, dengung'),
-  p('8A', 8, S.S8A, 'Hutan, badan transparan', 30, [['Di monyet', 'In monkeys'], ['kabel langsung itu gak ada', "that direct line isn't there"]], 1, 'Depan, zoom masuk', 'Monyet di-scan juga, colokannya menggantung dan memercik', 'Korslet kecil'),
+  p('7B', 7, S.S7B, 'Kamar, leher dari dekat', 26, [['ke pita suara', 'to your vocal cords'], ['kayak kabel', 'like a cable']], 1, 'Close-up leher, miring, geser turun', 'Sinyal sampai, pita suara bergetar jadi suara', 'Colokan masuk, dengung'),
+  p('8A', 8, S.S8A, 'Hutan, badan transparan', 46, [['Di monyet', 'In monkeys'], ['kabel langsung itu gak ada', "that direct line isn't there"]], 1, 'Depan, zoom masuk', 'Monyet di-scan juga, colokannya menggantung dan memercik', 'Korslet kecil'),
   p('8B', 8, S.S8B, 'Hutan', 26, [['jadi suaranya susah', 'so their sounds'], ['dibentuk jadi kata', "can't easily become words"]], 1, 'Medium, geser', 'Monyet teriak, balonnya isi coretan', 'Teriakan monyet, serangga hutan'),
   p('9', 9, S.S9, 'Halaman warung', 32, [['Tapi kok burung beo bisa', 'Then how can mynas do it']], 0, 'Close-up samping, geser', 'Beo miringin kepala, bilang halo', 'Suara burung, papan berderit'),
   p('10A', 10, S.S10A, 'Tembus pandang', 34, [['Ternyata otaknya punya', 'Their brains have'], ['bagian khusus', 'a special region']], 1, 'Makro kepala, zoom masuk', 'Satu titik otak nyala', 'Ting, dengung naik'),
