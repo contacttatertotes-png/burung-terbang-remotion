@@ -18,23 +18,23 @@ import { Belakang, KULIT, lengan, range, Tubuh } from './tubuh';
 export type P = { len?: number; k?: Record<string, number> };
 type Tiga = [number, number, number];
 /** kamera: geser x,y (piksel) dan zoom, jalan terus sepanjang adegan */
-const kam = (f: number, len: number, a: Tiga, b: Tiga, e: (t: number) => number = Easing.out(Easing.quad)): Cam => { const t = interpolate(f, [0, len], [0, 1], { extrapolateLeft: 'clamp', easing: e }); return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, z: a[2] + (b[2] - a[2]) * t }; };
+export const kam = (f: number, len: number, a: Tiga, b: Tiga, e: (t: number) => number = Easing.out(Easing.quad)): Cam => { const t = interpolate(f, [0, len], [0, 1], { extrapolateLeft: 'clamp', easing: e }); return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, z: a[2] + (b[2] - a[2]) * t }; };
 /** efek bahaya: seluruh layar jadi merah, berdenyut. o = 0..1 */
-const Bahaya: React.FC<{ f: number; o?: number; children: React.ReactNode }> = ({ f, o = 1, children }) => (
+export const Bahaya: React.FC<{ f: number; o?: number; children: React.ReactNode }> = ({ f, o = 1, children }) => (
   <AbsoluteFill style={{ transform: o > 0.05 ? `translate(${Math.sin(f * 2.3) * 7 * o}px, ${Math.cos(f * 2.9) * 6 * o}px) scale(1.02)` : undefined }}>
     <AbsoluteFill style={{ filter: o > 0.01 ? `grayscale(${o}) contrast(${1 + 0.25 * o})` : undefined }}>{children}</AbsoluteFill>
     <AbsoluteFill style={{ background: '#ff2a14', mixBlendMode: 'multiply', opacity: o * (0.93 + Math.sin(f * 0.7) * 0.07) }} />
     <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 38%, rgba(255,90,50,.28), rgba(70,0,0,.55) 78%)', opacity: o }} />
   </AbsoluteFill>
 );
-const Merahkan: React.FC<{ f: number; o: number }> = ({ f, o }) => <><AbsoluteFill style={{ background: '#8a0d08', mixBlendMode: 'color', opacity: o }} /><AbsoluteFill style={{ background: '#d8200f', mixBlendMode: 'multiply', opacity: o * (0.85 + Math.sin(f * 0.6) * 0.12) }} /></>;
-const pop = (f: number, at: number) => iv(f, [at, at + 6, at + 10], [0, 1.12, 1], Easing.out(Easing.quad));
-const G: React.FC<{ x: number; y: number; s?: number; r?: number; fx?: boolean; children: React.ReactNode }> = ({ x, y, s = 1, r = 0, fx, children }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${fx ? -s : s} ${s})`}>{children}</g>;
-const Miring: React.FC<{ r: number; children: React.ReactNode }> = ({ r, children }) => <AbsoluteFill style={{ transform: `rotate(${r}deg) scale(1.22)` }}>{children}</AbsoluteFill>;
-const Warnai: React.FC<{ c: string; o?: number }> = ({ c, o = 0.5 }) => <AbsoluteFill style={{ background: c, mixBlendMode: 'multiply', opacity: o }} />;
-const MALAM = <Warnai c="linear-gradient(#8f9fe0,#7c83c4)" o={0.6} />;
+export const Merahkan: React.FC<{ f: number; o: number }> = ({ f, o }) => <><AbsoluteFill style={{ background: '#8a0d08', mixBlendMode: 'color', opacity: o }} /><AbsoluteFill style={{ background: '#d8200f', mixBlendMode: 'multiply', opacity: o * (0.85 + Math.sin(f * 0.6) * 0.12) }} /></>;
+export const pop = (f: number, at: number) => iv(f, [at, at + 6, at + 10], [0, 1.12, 1], Easing.out(Easing.quad));
+export const G: React.FC<{ x: number; y: number; s?: number; r?: number; fx?: boolean; children: React.ReactNode }> = ({ x, y, s = 1, r = 0, fx, children }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${fx ? -s : s} ${s})`}>{children}</g>;
+export const Miring: React.FC<{ r: number; children: React.ReactNode }> = ({ r, children }) => <AbsoluteFill style={{ transform: `rotate(${r}deg) scale(1.22)` }}>{children}</AbsoluteFill>;
+export const Warnai: React.FC<{ c: string; o?: number }> = ({ c, o = 0.5 }) => <AbsoluteFill style={{ background: c, mixBlendMode: 'multiply', opacity: o }} />;
+export const MALAM = <Warnai c="linear-gradient(#8f9fe0,#7c83c4)" o={0.6} />;
 const Tanya: React.FC<{ x: number; y: number; s: number; r: number; k: number }> = ({ x, y, s, r, k }) => <G x={x} y={y} s={k} r={r}><Teks x={0} y={0} s={s} c="#ffd24a" garis={22}>?</Teks></G>;
-const Selimut: React.FC<{ y: number }> = ({ y }) => <g strokeLinejoin="round"><path d={`M-200 ${y + 60}Q200 ${y - 50} 540 ${y}T1300 ${y + 40}V2400H-200Z`} fill="#5b4b8c" stroke={INK} strokeWidth={11} /><path d={`M-200 ${y + 60}Q200 ${y - 50} 540 ${y}T1300 ${y + 40}V${y + 150}Q900 ${y + 60} 540 ${y + 110}T-200 ${y + 170}Z`} fill="#8373b8" stroke={INK} strokeWidth={7} /><path d={`M160 ${y + 210}Q200 ${y + 400} 130 ${y + 640}M820 ${y + 180}Q780 ${y + 420} 880 ${y + 660}`} stroke="#43366d" strokeWidth={12} fill="none" /></g>;
+export const Selimut: React.FC<{ y: number }> = ({ y }) => <g strokeLinejoin="round"><path d={`M-200 ${y + 60}Q200 ${y - 50} 540 ${y}T1300 ${y + 40}V2400H-200Z`} fill="#5b4b8c" stroke={INK} strokeWidth={11} /><path d={`M-200 ${y + 60}Q200 ${y - 50} 540 ${y}T1300 ${y + 40}V${y + 150}Q900 ${y + 60} 540 ${y + 110}T-200 ${y + 170}Z`} fill="#8373b8" stroke={INK} strokeWidth={7} /><path d={`M160 ${y + 210}Q200 ${y + 400} 130 ${y + 640}M820 ${y + 180}Q780 ${y + 420} 880 ${y + 660}`} stroke="#43366d" strokeWidth={12} fill="none" /></g>;
 
 /** Muka kucing jam dua malam. t=0 adalah frame pertama film DAN frame setelah film habis, jadi videonya nyambung.
  *  Semua gerak di sini nol di t=0. */

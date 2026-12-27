@@ -7,6 +7,8 @@ import { FILM_FRAMES } from './ular/filmData';
 import { KucingCover } from './kucing/Cover';
 import { KucingBoard, KucingFilm } from './kucing/Film';
 import { FILM_FRAMES as KUCING_FRAMES } from './kucing/filmData';
+import { KakiBoard, KakiFilm } from './kakiseribu/Film';
+import { FILM_FRAMES as KAKI_FRAMES } from './kakiseribu/filmData';
 import { Storyboard, SubTest, ULAR_TEST_FRAMES, UlarTest } from './ular/Board';
 
 export const RemotionRoot: React.FC = () => {
@@ -27,6 +29,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="KucingCover" component={KucingCover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="KucingStoryboard" component={KucingBoard} durationInFrames={120} fps={30} width={1080} height={1920} />
       <Composition id="Kucing" component={KucingFilm} durationInFrames={KUCING_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="KakiStoryboard" component={KakiBoard} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <Composition id="Kaki" component={KakiFilm} durationInFrames={KAKI_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SubTest" component={SubTest} durationInFrames={1} fps={30} width={1080} height={1920} />
     </>
   );
