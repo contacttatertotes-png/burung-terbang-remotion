@@ -4,6 +4,8 @@ import { BOARD } from './ular/boardData';
 import { Cover } from './ular/Cover';
 import { UlarFilm } from './ular/Film';
 import { FILM_FRAMES } from './ular/filmData';
+import { KucingBoard, KucingFilm } from './kucing/Film';
+import { FILM_FRAMES as KUCING_FRAMES } from './kucing/filmData';
 import { Storyboard, SubTest, ULAR_TEST_FRAMES, UlarTest } from './ular/Board';
 
 export const RemotionRoot: React.FC = () => {
@@ -21,6 +23,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="UlarStoryboard" component={Storyboard} durationInFrames={120} fps={30} width={1080} height={1920} />
       <Composition id="Ular" component={UlarFilm} durationInFrames={FILM_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="UlarCover" component={Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="KucingStoryboard" component={KucingBoard} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <Composition id="Kucing" component={KucingFilm} durationInFrames={KUCING_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SubTest" component={SubTest} durationInFrames={1} fps={30} width={1080} height={1920} />
     </>
   );

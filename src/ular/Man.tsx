@@ -37,7 +37,7 @@ export const Hand: React.FC<{ curl?: number; arm?: boolean }> = ({ curl = 0, arm
 const FACE = 'M-196 -140C-204 -300 204 -300 196 -140L206 70C210 214 126 322 0 324C-126 322 -210 214 -206 70Z';
 
 /** Kepala bapak-bapak tampak depan; pusat wajah = (0,0). panic 0..1 */
-export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; stache?: boolean; hat?: React.ReactNode; panic?: number; lid?: number; px?: number; py?: number; f?: number }> = ({
+export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik 0..1 */ marah?: number; stache?: boolean; hat?: React.ReactNode; panic?: number; lid?: number; px?: number; py?: number; f?: number }> = ({
   panic = 0,
   lid = 0,
   px = 0,
@@ -47,6 +47,7 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; stache?: boolean
   hat,
   ibu = false,
   muda = false,
+  marah = 0,
 }) => {
   const rx = 56 + 12 * panic;
   const ry = 44 + 26 * panic;
@@ -100,7 +101,7 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; stache?: boolean
             {!ibu && !muda && <path d={`M${s * 84 - 42} ${ry - 16}q42 22 84 0`} stroke={S.dark} strokeWidth={7} fill="none" />}
             {ibu && [0, 1, 2].map((k) => (<path key={k} d={`M${s * (84 + rx * (0.62 + k * 0.17))} ${-34 - ry * (0.8 - k * 0.28)}l${s * 22} ${-20 + k * 7}`} stroke={INK} strokeWidth={9} />))}
             <path
-              transform={`translate(${s * 88} ${-112 - panic * 44}) scale(${s} 1) rotate(${10 + panic * 12}) scale(1 ${ibu ? 0.5 : muda ? 0.75 : 1})`}
+              transform={`translate(${s * 88} ${-112 - panic * 44}) scale(${s} 1) translate(0 ${marah * 26}) rotate(${10 + panic * 12 - marah * -24}) scale(1 ${ibu ? 0.5 : muda ? 0.75 : 1})`}
               d="M-66 14C-40 -20 30 -28 74 -2C40 -4 -20 6 -58 30Z" fill="#2b2420" stroke={INK} strokeWidth={7}
             />
           </g>

@@ -15,3 +15,5 @@ Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu
 - **Kamera dan badan:** kamera harus terasa hidup, sudut beragam, dan tangan atau badan orang tidak boleh terpotong.
 - **Bahan pribadi:** video referensi, panduan VO, dan contoh jadi cuma ada di skill akun pemilik. Jangan commit.
 - **Kirim skill:** format `.skill`, bukan `.zip`.
+- **Looping:** video dibuat looping. Frame terakhir sama persis dengan frame pertama (posisi, ekspresi, kamera), ekor VO pendek, dan suara latarnya nyambung.
+- **Badan nyatu:** orang dan binatang tidak boleh kelihatan sambungannya (bahu, leher, paha, sayap). Gambar lewat `src/kucing/tubuh.tsx`: tinta semua bagian dulu, baru isinya. Gaya tetap garis tinta tebal 2Dsatu.
