@@ -31,7 +31,9 @@ Catatan fakta (dicek 27 Des): sumber dokter hewan nyebut 6-12 jam nggak makan ud
 VO: P1=7 P2=7 P3=7 P4=42 P5=42, 46,4 detik. Watermark: adegan 3 (papan) dan 17 (kalender). Area gerak 3,8 persen, sedikit di bawah target 4. Storyboard dan VO dikirim 27 Des, tunggu persetujuan sebelum render penuh.
 
 ## Koreksi 1 (27 Des), kata pemilik
-- "Scene 7 kelinci terbang": (belum)
-- "Benerin yg menurut km kurang": VO detik 25-33 serak dan 33-40 datar, gerakan adegan 19 25 26, bulu kelinci lebih kaya (belum)
-- "Latarnya bisa ganti ga yg dirumah atau di outdoornya biar gak begitu sama dengan video sebelumnya": semua latar rumah dan luar diganti yang baru (belum)
-- "Terus buat vo pas ngomong berserat masih salah": rekam ulang paragraf 1, cek bunyi vokalnya (e pepet dua kali: bər-sə-rat) (belum)
+- "Scene 7 kelinci terbang": (beres, sudah dicek)
+- "Benerin yg menurut km kurang": VO detik 25-33 serak dan 33-40 datar, gerakan adegan 19 25 26, bulu kelinci lebih kaya (beres, sudah dicek)
+- "Latarnya bisa ganti ga yg dirumah atau di outdoornya biar gak begitu sama dengan video sebelumnya": semua latar rumah dan luar diganti yang baru (beres, sudah dicek)
+- "Terus buat vo pas ngomong berserat masih salah": rekam ulang paragraf 1, cek bunyi vokalnya (e pepet dua kali: bər-sə-rat) (beres, sudah dicek)
+
+VO baru: P1=7 (baris 02), P1b=510 (baris 03-04, ditulis "ber serat"), P2=7 P3=5 P4=77 P5=42, 47,0 detik. Kelinci tidak melompat di adegan mana pun. Area gerak 3,6 persen, masih di bawah target 4. Storyboard dan VO revisi dikirim 27 Des, tunggu persetujuan sebelum render penuh.

@@ -7,7 +7,7 @@ import { Lengan, Lgn, Orang, Tangan } from './orang';
 import { Kam, kata, naik, pop, S, SA, SB, useT } from './alat';
 import { Elang, Ikat, Jerami, Kandang, Kelinci, KelinciDepan, KL, Mangkuk, Wortel } from './kelinci';
 import { Kalender, Meja } from './rumah';
-import { Belakang, Beranda, Bingkai, DapurHijau, Gang, Ladang, Lumbung, PasarMalam, Peternakan, Rumah, Savana, TokoHewan } from './latar';
+import { Belakang, Beranda, Bingkai, DapurHijau, Gang, Kincir, Ladang, Lumbung, PasarMalam, Peternakan, Rumah, Savana, TokoHewan } from './latar';
 import { Merah, Panik, santai } from './bahaya';
 import { FILM_FRAMES, PANEL_START } from './filmData';
 
@@ -81,7 +81,7 @@ export const NgiraGampang: React.FC = () => {
   );
 };
 export const KasihWortel: React.FC = () => {
-  const t = useT(), u = naik(t, 0.02, 0.4), p = kata('2B', 'pelet', 1.4) - 0.2, jt = Math.max(0, t - p);
+  const t = useT(), u = naik(t, 0.02, 0.4), p = kata('2B', 'sama', 1.1), jt = Math.max(0, t - p);
   return (
     <Frame><Kam laju={0.09} fx={520} fy={980} dx={-20}>
       <DapurHijau k="kw" h={760} kulkas={false}>
@@ -135,7 +135,7 @@ export const BukanWortel: React.FC = () => {
     <Frame><Kam laju={0.06} fy={820} dx={-24}>
       <Ladang h={860} k="bw">
         <PapanInfo y={330} h={640}><g transform={`rotate(${S(t * 7) * 9} 540 650)`}><Wortel x={540} y={690} s={2.1} r={52} /></g></PapanInfo>
-        <Kelinci k="bwk" x={560} y={1312} s={0.7} mata={[0.4, -0.8]} angguk={-14 + S(t * 7) * 9} kunyah={Math.max(0, S(t * 18))} />
+        <Kelinci k="bwk" x={560} y={1284} s={0.74} mata={[0.4, -0.8]} angguk={-14 + S(t * 7) * 9} kunyah={Math.max(0, S(t * 18))} />
       </Ladang>
       <X x={540} y={660} s={pop(t, g) * 1.25} />
     </Kam></Frame>
@@ -160,7 +160,7 @@ export const SepanjangHari: React.FC = () => {
       <defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7fb9e2" /><stop offset="1" stopColor="#fbe6b4" /></linearGradient></defs>
       <rect x={-300} y={-300} width={1700} height={1300} fill="url(#sh)" /><rect x={-300} y={-300} width={1700} height={1300} fill="#14264a" opacity={gl * 0.92} />{range(40).map((i) => <circle key={i} cx={rnd(`sx${i}`, 0, 1080)} cy={rnd(`sy${i}`, 160, 820)} r={rnd(`sz${i}`, 2, 5)} fill="#fff" opacity={gl} />)}
       <g transform={`translate(540 980) rotate(${a * 60 - 60})`}><g transform="translate(0 -560)"><circle r={130} fill="#ffe89a" opacity={0.35} /><circle r={92} fill="#ffd34a" /></g><g transform="rotate(130) translate(0 -560)"><circle r={78} fill="#fdf3cf" /><circle cx={-18} cy={-14} r={15} fill="#e3d6a8" /><circle cx={22} cy={18} r={10} fill="#e3d6a8" /></g></g>
-      <path d="M-300 960Q200 900 540 950T1400 930V2300H-300Z" fill="#84b04c" /><path d="M-300 1060Q300 1010 700 1060T1400 1040V2300H-300Z" fill="#6c9a3e" />{range(60).map((i) => <path key={i} d={`M${rnd(`gx${i}`, -40, 1120)} ${rnd(`gy${i}`, 1090, 1800)}q4-26 ${S(t * 3 + i) * 7}-44`} stroke={i % 2 ? '#4f8338' : '#a3c964'} strokeWidth={7} fill="none" strokeLinecap="round" />)}
+      <Kincir x={800} y={960} s={0.95} /><path d="M-300 960Q200 900 540 950T1400 930V2300H-300Z" fill="#a9b84c" /><path d="M-300 1060Q300 1010 700 1060T1400 1040V2300H-300Z" fill="#93a53c" />{range(60).map((i) => <path key={i} d={`M${rnd(`gx${i}`, -40, 1120)} ${rnd(`gy${i}`, 1090, 1800)}q4-26 ${S(t * 3 + i) * 7}-44`} stroke={i % 2 ? '#4f8338' : '#a3c964'} strokeWidth={7} fill="none" strokeLinecap="round" />)}
       <Jerami k="shj" x={820} y={1286} w={210} h={190} n={150} /><Kelinci k="shk" x={420} y={1290} s={1.24} angguk={12 + S(t * 9) * 4} kunyah={Math.max(0, S(t * 20))} mata={[0.6, 0.5]} />
       <rect x={-300} y={900} width={1700} height={1500} fill="#22386a" opacity={gl * 0.45} style={{ mixBlendMode: 'multiply' }} />
     </Kam></Frame>
