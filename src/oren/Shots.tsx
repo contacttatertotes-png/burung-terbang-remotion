@@ -130,7 +130,7 @@ export const S7A: React.FC<P> = ({ len = 130, k }) => {
       {!br && <><G x={x + g + m * 6} y={1262} s={0.68} r={-m * 4}><KucingJalan f={jln ? f : b} diam={!jln} ekorNaik={1 + m * 0.4} px={0.7} py={0.05} pupil={0.6 - m * 0.45} lid={m ? 0.1 : 0.42} ngeong={m} telinga={m} miring={m * 5} /></G>
       <G x={ax - g - m * 6} y={1262} s={0.68} r={m * 4} fx><KucingJalan w={ABU} f={jln ? f + 9 : b} diam={!jln} ekorNaik={1 + m * 0.4} px={0.7} py={0.05} pupil={0.6 - m * 0.45} lid={m ? 0.1 : 0.34} ngeong={m} telinga={m} miring={m * 5} /></G>
       <Bintang x={554} y={940} k={m * (0.62 + Math.sin(f * 0.9) * 0.06)} s={0.8} /></>}
-      {br && <G x={550 + Math.sin(f * 1.9) * 14} y={1064 + Math.cos(f * 2.3) * 8} s={1.02 * bs}><Berantem f={f} /></G>}</Layer>{!m && <Warnai c="linear-gradient(#b7a4ee,#e3a8b8)" o={0.3} />}<Vignette /></Bahaya>
+      {br && <G x={550 + Math.sin(f * 1.9) * 14} y={1030 + Math.cos(f * 2.3) * 8} s={1.2 * bs}><Berantem f={f} /></G>}</Layer>{!m && <Warnai c="linear-gradient(#b7a4ee,#e3a8b8)" o={0.3} />}<Vignette /></Bahaya>
   );
 };
 /** 7B: pipis sembarangan, disensor */
