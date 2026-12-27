@@ -10,7 +10,7 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
 - [x] Terjemahan Inggris dibaca ulang
 - [x] Storyboard bernomor dan VO dikirim, tunggu persetujuan
-- [ ] Disetujui pemilik
+- [x] Disetujui pemilik ("OK produksi")
 
 ## Tahap 2
 - [ ] SFX variatif, semua klip dicek bunyinya
