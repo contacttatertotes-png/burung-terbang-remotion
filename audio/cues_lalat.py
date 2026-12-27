@@ -5,8 +5,8 @@ def w(panel, kata, d=.3): return W.get(f'{panel}:{kata}', p[panel] + d)
 def warung(a, b, off):
     """dapur warung + lalat jauh. Akhir 13B menyambung ke awal 1: klipnya satu, ujungnya tanpa fade"""
     for s, o in ((-.9, 0), (.9, .011)): put('cooking-4', a, -38, s, b - a, .002, .002 if b >= T else .06, off + o)
-FXREL_EPISODE = 4.2  # lebih kenceng dari biasanya (7.5), pemilik: suara lalat kurang
-NAIK = 4
+FXREL_EPISODE = 5.9  # lebih kenceng dari biasanya (7.5), pemilik: suara lalat kurang
+NAIK = 1
 def _rata():
     """dengung panjang yang volumenya rata: cuma bagian keras dari dua rekaman lalat, disambung halus"""
     pot = []
@@ -47,7 +47,7 @@ for i in range(4): put(('camera-1', '081-camera-shutter', 'camera-2', '082-camer
 put('037-ding', b, M, .5); put('impact-light-firm', b + .02, L, .5); put('snore-2', w('3B', 'mata') - .05, L, .2, .8, fo=.2)
 # 4 slow motion
 amb('wind-4', '4', -35); put('141-downlifter', p['4'] + .02, L, 0); put('whoosh-slow-soft', p['4'] + .5, M, .2); put('drink-4', p['4'] + 1.25, L, .1); put('ice-2', p['4'] + 1.6, L, .2, .5, fo=.1); put('bass-808-long', w('4', 'kayak') - .05, L, 0, 1.0, fo=.4); put('drink-1', w('4', 'motion'), L, .1, .6, fo=.1)
-dengung(p['4'] + .05, .8, L - 1, 0, 'bee-2', 2.4, fo=.4); put('bee-3', w('4', 'dia'), L + 2, 0, 1.0, .2, .3, .3)
+dengung(p['4'] + .05, .8, L - 1, 0, 'bee-2', 2.4, fo=.4); put('bee-3', w('4', 'dia'), L - 1, 0, 1.0, .2, .3, .3)
 # 5 merah, lalu loncat
 r, j = w('5', 'ancang-ancang') - 10 / 30, w('5', 'lompat'); amb('fridge-1', '5', -38)
 put('whoosh-medium-soft', p['5'] + .1, L, .6); put('twig_snap-1', w('5', 'kena'), L, -.2); put('impact-deep-hard', r, K); put('076-alarm', r + .1, L, .4, .6, fo=.15); put('heartbeat-1', r + .05, M, 0, .75); put('mechanical-ratchet-light', r + .25, M, -.2, .6, fo=.1); put('reverse-whoosh-medium-strong', j + .02, L, .3, peak=True)
