@@ -140,9 +140,9 @@ export const Sandal: React.FC<{ x: number; y: number; s: number; r?: number }> =
 /** kaki bersandal tampak samping, telapak sandal di y=0, jari ke kanan */
 export const KakiSandal: React.FC<{ x: number; y: number; s: number; r?: number; celana?: string[] }> = ({ x, y, s, r = 0, celana = ['#51698a', '#3a4f6d'] }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-    <path d="M-190-66C-200-150-170-190-160-260L-150-620H20L4-300C10-220 60-180 130-150C196-124 226-100 224-66Z" fill="#cf9566" stroke="#7d4d2e" strokeWidth={4} /><path d="M-60-620H20L4-300C10-220 60-180 130-150C196-124 226-100 224-66H60C40-140-40-200-50-300Z" fill="#b0774c" opacity={0.55} />
+    <path d="M-190-66C-200-150-170-190-160-260L-150-1500H20L4-300C10-220 60-180 130-150C196-124 226-100 224-66Z" fill="#cf9566" stroke="#7d4d2e" strokeWidth={4} /><path d="M-60-1500H20L4-300C10-220 60-180 130-150C196-124 226-100 224-66H60C40-140-40-200-50-300Z" fill="#b0774c" opacity={0.55} />
     {range(4).map((i) => <path key={i} d={`M${206 - i * 22} ${-68 - i * 3}q${-2 - i} -18 ${-16} -30`} stroke="#7d4d2e" strokeWidth={4} fill="none" strokeLinecap="round" />)}<path d="M204-104q18 4 18 22q-14 2-24-6Z" fill="#f3d9bd" /><circle cx={-118} cy={-190} r={17} fill="#dba679" opacity={0.8} />
-    <path d="M-190-330L-160-760H44L40-320Q-70-296-190-330Z" fill={celana[0]} /><path d="M-40-760H44L40-320Q0-310-46-308Z" fill={celana[1]} />
+    <path d="M-190-330L-160-1700H44L40-320Q-70-296-190-330Z" fill={celana[0]} /><path d="M-40-1700H44L40-320Q0-310-46-308Z" fill={celana[1]} />
     <path d="M-206-70H214Q240-68 236-44L230-24H-204Q-222-46-206-70Z" fill="#f6f1e2" stroke="#8d8364" strokeWidth={3} /><path d="M-206-30H232L222-4Q216 0 204 0H-190Q-204 0-206-12Z" fill="#2f78c0" stroke="#123a66" strokeWidth={4} />
     <path d="M-40-66C0-150 70-170 128-140L176-92" stroke="#123a66" strokeWidth={30} fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M-40-66C0-150 70-170 128-140L176-92" stroke="#2f78c0" strokeWidth={21} fill="none" strokeLinecap="round" strokeLinejoin="round" />
   </g>

@@ -51,10 +51,11 @@ export const Kampung: React.FC<{ h: number; k: string; air?: number; m?: Suasana
       </g>
       <path d={`M0 ${h}H1080V1920H0Z`} fill="url(#tanah)" />
       <Rumpun k={`${k}r`} n={44} x={[0, 1080]} y={[h + 60, air ? air - 30 : 1880]} h={[16, 46]} c={RUMPUT} />
+      {o > 0 && m !== 'malam' && <rect x={-200} y={h} width={1480} height={2400} fill={c} opacity={o} style={{ mixBlendMode: 'multiply' }} />}
       {children}
       {pohon && [0, 1].map((i) => <Pohon key={i} k={`${k}b${i}`} x={i ? 1080 + rnd(`${k}m`, 0, 80) : -rnd(`${k}n`, 0, 80)} y={h + rnd(`${k}o${i}`, 60, 110)} s={rnd(`${k}q${i}`, 1.15, 1.55)} />)}
       {air && <Kolam y={air} k={`${k}k`} />}
-      {o > 0 && <rect x={-200} y={m === 'malam' ? -200 : h} width={1480} height={2400} fill={c} opacity={o} style={{ mixBlendMode: 'multiply' }} />}
+      {o > 0 && m === 'malam' && <rect x={-200} y={m === 'malam' ? -200 : h} width={1480} height={2400} fill={c} opacity={o} style={{ mixBlendMode: 'multiply' }} />}
     </g>
   );
 };

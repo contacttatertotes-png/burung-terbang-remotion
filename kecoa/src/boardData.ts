@@ -3,7 +3,7 @@ import * as S from './Adegan';
 
 export type Panel = { no: string; line: number; shot: React.FC; loc: string; subs: [string, string][]; show: number; cam: string; act: string; sfx: string; rep: number };
 /** frame yang dipotret buat storyboard */
-const REP: Record<string, number> = { '1A': 18, '1B': 14, '2A': 34, '2B': 12, '3A': 16, '3B': 18, '3C': 26, '4A': 24, '4B': 24, '5A': 16, '5B': 20, '5C': 20, '6A': 42, '6B': 18, '7A': 18, '7B': 20, '7C': 10, '8A': 20, '8B': 32, '9A': 22, '9B': 14, '9C': 20, '10A': 44, '10B': 36, '11A': 34, '11B': 20, '12A': 30, '12B': 12 };
+const REP: Record<string, number> = { '1A': 18, '1B': 14, '2A': 50, '2B': 12, '3A': 16, '3B': 18, '3C': 26, '4A': 24, '4B': 30, '5A': 16, '5B': 16, '5C': 20, '6A': 42, '6B': 18, '7A': 18, '7B': 20, '7C': 10, '8A': 20, '8B': 32, '9A': 22, '9B': 14, '9C': 20, '10A': 44, '10B': 36, '11A': 34, '11B': 20, '12A': 30, '12B': 12 };
 const p = (no: string, line: number, shot: React.FC, loc: string, subs: [string, string][], show: number, cam: string, act: string, sfx: string): Panel => ({ no, line, shot, loc, subs, show, cam, act, sfx, rep: REP[no] ?? 12 });
 export const BOARD: Panel[] = [
   p('1A', 1, S.Geprek, 'Lantai dari atas', [['Kamu geprek pakai sandal', 'You smash it with a flip-flop']], 0, 'Tegak lurus dari atas, nyambung dari 12B', 'Sandal turun, plak', 'Angin sandal, plak'),
@@ -32,6 +32,6 @@ export const BOARD: Panel[] = [
   p('10B', 10, S.GakPunyaOtak, 'Halaman sore', [['bukan karena', 'and not because'], ['nggak punya otak', 'it has no brain']], 1, 'Depan', 'Balon pikiran otak, dicoret', 'Balon, bzzt'),
   p('11A', 11, S.GakBisaMinum, 'Kamar mandi', [['Tanpa kepala dia', 'Without a head it'], ['nggak bisa minum', 'can\'t drink']], 1, 'Rendah dari samping', 'Nunduk ke genangan, nggak bisa', 'Tetes air, gagal'),
   p('11B', 11, S.Kehausan, 'Gurun (khayalan)', [['jadi akhirnya mati kehausan', 'so it finally dies of thirst']], 0, 'Lebar', 'Telentang di tanah retak', 'Angin panas, gelas kosong'),
-  p('12A', 12, S.SusahMati, 'Ruang tengah malam', [['Jadi nggak heran', 'So no wonder'], ['kalau dia susah banget mati', 'it\'s so hard to kill']], 1, 'Rendah dari lantai', 'Kamu jinjit bawa sandal', 'Langkah jinjit, lantai kayu'),
+  p('12A', 12, S.SusahMati, 'Ruang tengah sore', [['Jadi nggak heran', 'So no wonder'], ['kalau dia susah banget mati', 'it\'s so hard to kill']], 1, 'Rendah dari lantai', 'Kamu jinjit bawa sandal', 'Langkah jinjit, lantai kayu'),
   p('12B', 12, S.BahkanPas, 'Lantai dari atas', [['bahkan pas', 'even when']], 0, 'Tegak lurus dari atas, nyambung ke 1A', 'Sandal diangkat tinggi', 'Ancang-ancang, lanjut ke adegan 1'),
 ];

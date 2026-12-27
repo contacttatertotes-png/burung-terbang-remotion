@@ -3,7 +3,7 @@ import React, { useId } from 'react';
 import { Logo, range, rnd } from './kit';
 import { S, Suasana, useT } from './alat';
 
-const SINAR: Record<Suasana, [string, number]> = { siang: ['#fff', 0], pagi: ['#ffe2ae', 0.5], sore: ['#ffb878', 0.62], malam: ['#4a62a8', 0.78] };
+const SINAR: Record<Suasana, [string, number]> = { siang: ['#fff', 0], pagi: ['#ffe2ae', 0.5], sore: ['#ffb878', 0.62], malam: ['#6f86c4', 0.62] };
 /** ubin lantai catur menuju titik hilang */
 export const Ubin: React.FC<{ h: number; a: string; b: string; g: string }> = ({ h, a, b, g }) => {
   const N = 11, Y = (i: number) => h + (2060 - h) * Math.pow(i / N, 1.75), X = (c: number, y: number) => 540 + c * (96 + (y - h) * 0.26);
@@ -62,15 +62,15 @@ export const Teras: React.FC<{ k: string; h: number; m?: Suasana; children?: Rea
     <g style={{ isolation: 'isolate' }}>
       <rect x={-300} y={-300} width={1700} height={h + 320} fill="#6fa7a0" /><path d={`M-300 ${h - 190}H1380V${h}H-300Z`} fill="#3f7a76" /><path d={`M-300 ${h - 204}H1380V${h - 184}H-300Z`} fill="#f3e6c4" />
       <Jendela x={90} y={h - 640} w={280} h={330} m={m} gorden="#e8c25a" /><g transform={`translate(700 ${h - 700})`}><path d="M-24-24H304V700H-24Z" fill="#5f3c20" /><path d="M0 0H280V700H0Z" fill="#a8683c" /><path d="M34 40H128V300H34ZM152 40H246V300H152ZM34 350H128V650H34ZM152 350H246V650H152Z" fill="#8c5330" /><circle cx={24} cy={352} r={14} fill="#e9c659" /></g>
-      <Ubin h={h} a="#c7744f" b="#a95838" g="#7e3d25" />{children}<Nuansa m={m} />
+      <Ubin h={h} a="#c7744f" b="#a95838" g="#7e3d25" /><Nuansa m={m} />{children}
       <g transform={`translate(540 -80) rotate(${a})`}><path d="M0 0V250" stroke="#2b2320" strokeWidth={7} /><path d="M-66 292L-26 238H26L66 292Z" fill="#3f6b62" /><circle cy={302} r={27} fill="#fff3bf" />{m === 'malam' && <><circle cy={302} r={120} fill="#ffe89a" opacity={0.22} /><path d="M-60 300L-520 1500H520L60 300Z" fill="#ffe89a" opacity={0.09} />{range(5).map((i) => <circle key={i} cx={S(t * 5 + i * 1.7) * (60 + i * 14)} cy={302 + Math.cos(t * 6.3 + i * 2) * (46 + i * 10)} r={6} fill="#fff6d8" />)}</>}</g>
     </g>
   );
 };
-export const Ruang: React.FC<{ k: string; h: number; m?: Suasana; warna?: [string, string]; jendela?: boolean; children?: React.ReactNode }> = ({ k, h, m = 'siang', warna = ['#dfe8c4', '#cfdcab'], jendela = true, children }) => (
+export const Ruang: React.FC<{ k: string; h: number; m?: Suasana; warna?: [string, string]; jendela?: boolean; jam?: boolean; children?: React.ReactNode }> = ({ k, h, m = 'siang', warna = ['#dfe8c4', '#cfdcab'], jendela = true, jam = true, children }) => (
   <g style={{ isolation: 'isolate' }}>
     <rect x={-300} y={-300} width={1700} height={h + 320} fill={warna[0]} />{range(13).map((i) => <path key={i} d={`M${-270 + i * 130}-300V${h}`} stroke={warna[1]} strokeWidth={58} />)}
-    {jendela && <Jendela x={90} y={h - 660} w={290} h={320} m={m} gorden="#5b8fb0" />}<Jam x={880} y={h - 560} />
+    {jendela && <Jendela x={90} y={h - 660} w={290} h={320} m={m} gorden="#5b8fb0" />}{jam && <Jam x={880} y={h - 560} />}
     <g transform={`translate(860 ${h})`}><path d="M-170-250H170V0H-170Z" fill="#8a5b34" /><path d="M-150-232H150V-130H-150ZM-150-112H150V-14H-150Z" fill="#a8734a" /><circle cy={-180} r={10} fill="#ecd092" /><circle cy={-62} r={10} fill="#ecd092" /><path d="M-60-250L-46-340H46L60-250Z" fill="#d9674d" />{range(9).map((i) => <path key={i} d={`M0-336Q${(i - 4) * 26}-420 ${(i - 4) * 44} ${-400 + Math.abs(i - 4) * 24}`} stroke={i % 2 ? '#4b8a45' : '#6fae55'} strokeWidth={15} fill="none" strokeLinecap="round" />)}</g>
     <Ubin h={h} a="#ead9b4" b="#d8bf8f" g="#b2935f" /><path d={`M-300 ${h - 14}H1380V${h + 12}H-300Z`} fill="#8a5b34" />{children}<Debu k={k} h={h} /><Nuansa m={m} />
   </g>
