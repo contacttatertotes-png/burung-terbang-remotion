@@ -5,7 +5,7 @@ description: 2Dsatu, alur produksi lengkap video animasi 2D vertikal channel "Sa
 
 # 2Dsatu
 
-Bikin video 2D vertikal 1080x1920, 30 fps, sekitar 45–60 detik. Contohnya di `assets/template/src/`: `kucing/` (paling baru, patokan badan nyatu, badan transparan, efek merah, dan looping) dan `ular/` (perlengkapan dasar). Balas pemilik pakai bahasa Indonesia santai (gw/lu), singkat, dan tanpa istilah teknis yang tidak perlu.
+Bikin video 2D vertikal 1080x1920, 30 fps, sekitar 45–60 detik. Contohnya di `assets/template/src/`: `kakiseribu/` (paling baru, patokan sudut nyerong, tempo tenang, bentuk tangan, dan setengah badan), `kucing/` (badan nyatu, badan transparan, efek merah, looping), dan `ular/` (perlengkapan dasar). Balas pemilik pakai bahasa Indonesia santai (gw/lu), singkat, dan tanpa istilah teknis yang tidak perlu.
 
 ## Sebelum mulai
 
@@ -25,6 +25,9 @@ Ini hasil koreksi langsung dari pemilik. Kalau pesan terbarunya bertentangan, ik
 - **Lokasi ganti-ganti** selama sesuai naskah, supaya penonton tidak bosan.
 - **Watermark jadi bagian adegan:** papan gantung, kalender, pigura, tulisan di baju, dan sejenisnya. Bukan tempelan di pojok, tidak harus selalu muncul. Taruh di 2–3 adegan yang tampil minimal 2 detik.
 - **Subtitle dua baris:** atas Indonesia, bawah Inggris, tanpa tanda baca. Tanda hubung kata ulang dan apostrof Inggris tetap, karena itu ejaan.
+- **Gaya karakter jangan diganti.** Gambar ulang yang lebih realistis pernah ditolak. Kemiripan dengan referensi dikejar lewat sudut nyerong: `nengok` di kepala, `serong` di badan, `Nyerong` di latar.
+- **Tempo tenang:** rata-rata di atas 2 detik per adegan, kamera pelan, supaya penonton tidak pusing.
+- **Orang setengah badan,** bagian bawah ditutup meja, pagar, atau kasur. Badan penuh nyerong dan bersila sudah dua kali ditolak. Bentuk tangan harus cocok dengan yang dikerjakan, dan semua tangan di-zoom sebelum kirim.
 - **Cover:** logo putih kiri atas, tiga baris judul di tengah (baris 2 kuning), subjek besar di bawahnya. Tanda baca boleh.
 - **Caption:** 50–100 karakter di luar hashtag, tanpa emoji, plus 5 hashtag tentang isi video (bukan shorts, reels, atau nama channel). Hitung karakternya pakai kode, jangan dikira-kira.
 - **Badan karakter utuh dan nyatu:** bahu, leher, paha, dan sayap tidak boleh kelihatan sambungannya, untuk orang maupun binatang. Pakai `src/kucing/tubuh.tsx`. Tangan, ekor, dan badan tidak terpotong pinggir layar, dan arah badan cocok dengan arah hadapnya.
@@ -58,7 +61,7 @@ VO dan gambar bisa dikerjakan berselang, tapi **jangan jalankan VoxCPM2 bersamaa
 
 1. **Naskah.** Pakai teks pemilik persis, satu baris per kalimat: `kerja/<ep>/lines.txt` berisi `01<TAB>teks`. Kalau ada fakta yang berisiko salah (medis, keselamatan), bilang ke pemilik, jangan diam-diam diubah.
 2. **VO.** Baca `references/vo.md`. Rekam per paragraf.
-3. **Adegan.** Baca `references/gambar.md`. Buat `src/<ep>/` berisi `boardData.ts`, `Shots*.tsx`, `Board.tsx`, `Film.tsx`, `Cover.tsx` dengan mencontoh `src/kucing/`, dan daftarkan komposisinya di `src/Root.tsx`. Pakai ulang perlengkapan dari `src/ular/` dan `src/kucing/`. Selama VO jalan, tokoh bisa dilihat tanpa Chrome dengan `pratinjau.sh` (cara di `references/gambar.md`).
+3. **Adegan.** Baca `references/gambar.md`. Buat `src/<ep>/` berisi `boardData.ts`, `Shots*.tsx`, `Board.tsx`, `Film.tsx`, `Cover.tsx` dengan mencontoh `src/kakiseribu/`, dan daftarkan komposisinya di `src/Root.tsx`. Pakai ulang perlengkapan dari `src/ular/` dan `src/kucing/`. Selama VO jalan, tokoh bisa dilihat tanpa Chrome dengan `pratinjau.sh` (cara di `references/gambar.md`).
 4. **Kunci waktu ke kata.** `bash <skill>/scripts/dump_board.sh src/<ep>/boardData.ts kerja/<ep>` lalu `<py> <skill>/scripts/join_vo.py kerja/<ep> src/<ep>/filmData.ts`. Cek tiap potongan subtitle cocok dengan kata di kanannya.
 5. **Render panel dan PDF.** `bash <skill>/scripts/storyboard.sh kerja/<ep> <CompStoryboard> "<Judul>" out/storyboard-<ep>.pdf`. Lihat sendiri `kerja/<ep>/hal*.jpg`, zoom tiap tokoh, dan perbaiki yang jelas rusak.
 6. **Kirim** PDF, preview VO (`ffmpeg -i kerja/<ep>/vo.wav -b:a 192k out/vo_<ep>.mp3`), dan daftar kekurangan bernomor, yang terpenting di atas. Tutup dengan satu pertanyaan persetujuan, lalu berhenti.
@@ -67,7 +70,7 @@ VO dan gambar bisa dikerjakan berselang, tapi **jangan jalankan VoxCPM2 bersamaa
 
 1. Benahi yang disetujui. Cek dengan `stills.js`, termasuk frame tepat sebelum dan sesudah potongan adegan.
 2. Kunci gerakan penting ke kata lewat `HIT` di `filmData.ts` (contoh: gigitan jatuh di kata "nyaplok").
-3. Susun SFX. Baca `references/suara.md`, tulis `audio/cues_<ep>.py` mencontoh `audio/cues_kucing.py`.
+3. Susun SFX. Baca `references/suara.md`, tulis `audio/cues_<ep>.py` mencontoh `audio/cues_kakiseribu.py`.
 4. `bash <skill>/scripts/final.sh kerja/<ep> <Comp> audio/cues_<ep>.py out/<ep>-final.mp4 <alat>` di background. Kalau cuma audio yang berubah, awali dengan `REMIX=1`.
 5. Cek: jalankan `<py> <skill>/scripts/ukur_gerak.py out/<ep>-final.mp4` dan bandingkan dengan tabel di `references/referensi.md`, lihat `kerja/<ep>/cek*.jpg`, pastikan tidak ada frame hitam, beku, atau senyap, lalu jalankan `cek_audio.py` untuk memastikan semua kata masih terdengar di atas SFX.
 6. Kirim videonya. Sebut detik yang perlu didengar pemilik, karena lu cuma bisa mengukur suara, tidak bisa mendengarnya.

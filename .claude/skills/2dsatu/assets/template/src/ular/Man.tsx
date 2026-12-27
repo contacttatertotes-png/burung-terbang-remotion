@@ -34,10 +34,8 @@ export const Hand: React.FC<{ curl?: number; arm?: boolean }> = ({ curl = 0, arm
   </g>
 );
 
-const FACE = 'M-196 -140C-204 -300 204 -300 196 -140L206 70C210 214 126 322 0 324C-126 322 -210 214 -206 70Z';
-
 /** Kepala bapak-bapak tampak depan; pusat wajah = (0,0). panic 0..1 */
-export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik 0..1 */ marah?: number; stache?: boolean; hat?: React.ReactNode; panic?: number; lid?: number; px?: number; py?: number; f?: number }> = ({
+export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik 0..1 */ marah?: number; /** arah hadap -1 (kiri) .. 1 (kanan), 0 = lurus ke depan */ nengok?: number; /** senyum lega 0..1 */ lega?: number; stache?: boolean; hat?: React.ReactNode; panic?: number; lid?: number; px?: number; py?: number; f?: number }> = ({
   panic = 0,
   lid = 0,
   px = 0,
@@ -48,11 +46,17 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik
   ibu = false,
   muda = false,
   marah = 0,
+  nengok: n = 0,
+  lega = 0,
 }) => {
+  // nyerong: ciri muka geser ke arah hadap, sisi jauh menyempit, telinga dekat maju, telinga jauh ketutup
+  const N = Math.abs(n), X = 66 * n, dg = 54 * n;
+  const FACE = `M-196 -140C-204 -300 204 -300 196 -140L${206 - Math.max(0, n) * 8} 70C${210 + Math.min(0, n) * 40} 214 ${126 + dg * 0.7} 322 ${dg} 324C${-126 + dg * 0.7} 322 ${-210 + Math.max(0, n) * 40} 214 ${-206 - Math.min(0, n) * 8} 70Z`;
   const rx = 56 + 12 * panic;
   const ry = 44 + 26 * panic;
   const cover = Math.max(lid, 0.42 * (1 - panic));
   const jaw = panic * 62;
+  const telinga = <><path d="M-20 -62C30 -92 66 -54 54 0C46 44 14 74 -20 60Z" fill={S.base} stroke={INK} strokeWidth={11} /><path d="M0 -36C28 -48 34 -10 14 10C22 18 14 34 0 34" stroke={INK} strokeWidth={6} fill="none" /></>;
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
       <defs>
@@ -61,18 +65,13 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik
         <clipPath id="eR"><ellipse cx={84} cy={-34} rx={rx} ry={ry} /></clipPath>
         <clipPath id="mo"><path d={`M-78 ${170}C-70 ${146} 70 ${146} 78 ${170}C${92} ${220 + jaw} 50 ${232 + jaw * 1.3} 0 ${234 + jaw * 1.3}C-50 ${232 + jaw * 1.3} -92 ${220 + jaw} -78 170Z`} /></clipPath>
       </defs>
-      {[-1, 1].map((s) => (
-        <g key={s} transform={`translate(${s * 214} 6) scale(${s} 1)`}>
-          <path d="M-20 -62C30 -92 66 -54 54 0C46 44 14 74 -20 60Z" fill={S.base} stroke={INK} strokeWidth={11} />
-          <path d="M0 -36C28 -48 34 -10 14 10C22 18 14 34 0 34" stroke={INK} strokeWidth={6} fill="none" />
-        </g>
-      ))}
+      {[-1, 1].filter((s) => s * n >= 0).map((s) => <g key={s} transform={`translate(${s * (214 - 84 * N)} 6) scale(${s} 1)`}>{telinga}</g>)}
       <path d={FACE} transform={`scale(1 ${1 + panic * 0.09})`} fill={S.base} stroke={INK} strokeWidth={12} />
       <g clipPath="url(#fc)">
         <path d="M96 -320C150 -100 150 120 40 360H260V-320Z" fill={S.dark} opacity={0.55} />
         {!ibu && !muda && <path d="M-180 150C-120 200 120 200 190 150V400H-190Z" fill="#8f6a4b" opacity={0.42} />}
-        <ellipse cx={-150} cy={90} rx={46} ry={30} fill="#d9694a" opacity={0.28 + panic * 0.3} />
-        <ellipse cx={150} cy={90} rx={46} ry={30} fill="#d9694a" opacity={0.28 + panic * 0.3} />
+        <ellipse cx={-150 + X} cy={90} rx={46 - Math.max(0, -n) * 16} ry={30} fill="#d9694a" opacity={0.28 + panic * 0.3} />
+        <ellipse cx={150 + X * 0.6} cy={90} rx={46 - Math.max(0, n) * 16} ry={30} fill="#d9694a" opacity={0.28 + panic * 0.3} />
         <path d="M-150 -186Q-60 -204 20 -190M-120 -156Q-20 -172 90 -158" opacity={ibu || muda ? 0 : 1} stroke={S.dark} strokeWidth={7} fill="none" />
       </g>
       {/* rambut */}
@@ -81,11 +80,13 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik
         fill="#2b2420" stroke={INK} strokeWidth={11}
       />
       <path d="M-160 -258C-120 -300 -60 -314 -10 -312" stroke="#5a4c42" strokeWidth={13} fill="none" /></>}
+      {/* telinga dekat di depan rambut */}
+      {N > 0 && <g transform={`scale(${n > 0 ? 1 : -1} 1)`}><path d={`M-214 -76C-222 -20 -218 40 -206 96L${-196 + 74 * N} 30L${-196 + 70 * N} -50Q${-196 + 62 * N} -110 -200 -150Z`} fill="#2b2420" stroke={INK} strokeWidth={11} opacity={Math.min(1, N * 4)} /><g transform={`translate(${-214 + 88 * N} 14) scale(-1 1)`}>{telinga}<path d="M-25 -46V46" stroke={S.base} strokeWidth={22} /></g></g>}
       {/* mata */}
       {[-1, 1].map((s) => {
         const top = -34 - ry;
         return (
-          <g key={s}>
+          <g key={s} transform={n ? `translate(${X * 0.92 + s * 84} 0) scale(${s * n > 0 ? 1 - 0.3 * N : 1} 1) translate(${-s * 84} 0)` : undefined}>
             <ellipse cx={s * 84} cy={-34} rx={rx} ry={ry} fill="#fffaf0" />
             <g clipPath={`url(#${s < 0 ? 'eL' : 'eR'})`}>
               <circle cx={s * 84 + px * 26} cy={-34 + py * 20} r={22 - panic * 8} fill="#4a2c18" />
@@ -108,6 +109,7 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik
         );
       })}
       {/* mulut */}
+      <g transform={n ? `translate(${X * 1.35} 0) scale(${1 - 0.12 * N} 1)` : undefined}>
       {panic > 0.1 ? (
         <g transform={ibu ? 'translate(0 62) scale(.68)' : undefined}>
           <g clipPath="url(#mo)">
@@ -120,14 +122,17 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik
           {ibu && <path d={`M-90 158C-70 128 -20 128 0 142C20 128 70 128 90 158`} stroke="#b03a4c" strokeWidth={14} fill="none" />}
         </g>
       ) : (
-        <path d="M-62 190Q0 178 66 196M-20 220Q4 226 26 220" stroke={INK} strokeWidth={9} fill="none" />
+        <path d={lega > 0.02 ? `M${-62 - lega * 10} ${190 - lega * 12}Q0 ${178 + lega * 44} ${66 + lega * 10} ${196 - lega * 18}M-20 ${220 + lega * 12}Q4 ${226 + lega * 12} 26 ${220 + lega * 12}` : 'M-62 190Q0 178 66 196M-20 220Q4 226 26 220'} stroke={INK} strokeWidth={9} fill="none" />
       )}
+      </g>
       {/* kumis + hidung */}
       {stache && <path d="M0 122C-40 106 -96 128 -118 172C-80 158 -40 166 0 156C40 166 80 158 118 172C96 128 40 106 0 122Z" fill="#2b2420" stroke={INK} strokeWidth={8} />}
+      <g transform={n ? `translate(${X * 1.05} 0) skewX(${n * 15})` : undefined}>
       <g transform={ibu ? 'translate(0 34) scale(.62)' : muda ? 'translate(0 14) scale(.82)' : undefined}>
       <path d="M-22 -10C-30 40 -62 62 -56 92C-50 122 -20 116 0 124C20 116 50 122 56 92C60 70 36 56 28 34" fill={S.base} stroke={INK} strokeWidth={10} />
       <path d="M-30 98q10 -10 20 2M14 100q10 -12 20 -2" stroke={INK} strokeWidth={7} fill="none" />
       <ellipse cx={-14} cy={64} rx={13} ry={9} fill={S.light} />
+      </g>
       </g>
       {hat}
       {/* keringat */}

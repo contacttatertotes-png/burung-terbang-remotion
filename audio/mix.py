@@ -3,7 +3,9 @@ Pakai: python mix.py <vo.wav> <hits.json> <folder sfx> <cues.py> <video.mp4> <ou
 import sys, json, glob, os, re, subprocess, tempfile
 import numpy as np, soundfile as sf
 vo, hits, sfxdir, cues, video, out = sys.argv[1:]
-H = json.load(open(hits)); P, W, T = H['p'], H['hits'], H['total']; SR = 48000; N = int(T * SR)
+H = json.load(open(hits)); P, W = H['p'], H['hits']; SR = 48000
+# panjang ikut gambar, bukan VO: kalau ikut VO, frame terakhir kepotong dan loop-nya loncat
+T = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout); N = round(T * SR)
 idx = {os.path.basename(f).rsplit('.', 1)[0]: f for f in glob.glob(sfxdir + '/**/*', recursive=True) if f.endswith(('.mp3', '.wav'))}
 tmp = tempfile.mkdtemp(); FF = ['ffmpeg', '-v', 'error', '-y']
 def load(n):
@@ -35,7 +37,7 @@ sf.write(f'{tmp}/sfx.wav', bus, SR, subtype='FLOAT')
 def lufs(f, af='anull'):
     o = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', af + ',ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(re.findall(r'I:\s+(-?[\d.]+)', o)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+)', o)[-1])
-VOC = 'highpass=f=70,equalizer=f=3000:t=q:w=0.9:g=1.5,acompressor=threshold=-30dB:ratio=2.5:attack=5:release=90:knee=6,aresample=48000,pan=stereo|c0=c0|c1=c0'
+VOC = f'apad=whole_dur={T},highpass=f=70,equalizer=f=3000:t=q:w=0.9:g=1.5,acompressor=threshold=-30dB:ratio=2.5:attack=5:release=90:knee=6,aresample=48000,pan=stereo|c0=c0|c1=c0'
 subprocess.run(FF + ['-i', vo, '-af', VOC, '-c:a', 'pcm_f32le', f'{tmp}/vo.wav'], check=True)
 lv, ls = lufs(f'{tmp}/vo.wav')[0], lufs(f'{tmp}/sfx.wav')[0]
 TARGET, FXREL = -14.0, 7.5  # permintaan pemilik: volume VO sama dengan 2ddua (-14 LUFS), setara video acuan
@@ -43,7 +45,7 @@ fx = lv - FXREL - ls; g = TARGET - lv + 2; lim = -2.0
 print('VO', lv, 'SFX', ls, 'geser SFX', round(fx, 1))
 for k in range(8):
     fc = f'[1]volume={g}dB,asplit[a][k];[2]volume={g + fx}dB[b0];[b0][k]sidechaincompress=threshold=0.06:ratio=2:attack=15:release=180[b];[a][b]amix=2:normalize=0:duration=first,aresample=192000,alimiter=limit={10 ** (lim / 20)}:attack=4:release=60:level=0,aresample=48000[m]'
-    subprocess.run(FF + ['-i', video, '-i', f'{tmp}/vo.wav', '-i', f'{tmp}/sfx.wav', '-filter_complex', fc, '-map', '0:v', '-map', '[m]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-map_metadata', '-1', '-fflags', '+bitexact', '-movflags', '+faststart', '-shortest', out], check=True)
+    subprocess.run(FF + ['-i', video, '-i', f'{tmp}/vo.wav', '-i', f'{tmp}/sfx.wav', '-filter_complex', fc, '-map', '0:v', '-map', '[m]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-map_metadata', '-1', '-fflags', '+bitexact', '-movflags', '+faststart', out], check=True)
     i, tp = lufs(out); print(k, 'I', i, 'TP', tp, 'gain', round(g, 2), 'lim', lim)
     if abs(i - TARGET) <= .1 and tp <= -1.5: break
     g += (TARGET - i) * 1.3

@@ -17,6 +17,11 @@ export const jalur = (a: Pt, b: Pt, c: Pt, R = 70): Pt[] => {
   const p = lerp(b, a, r / la), q = lerp(b, c, r / lc);
   return [...range(10).map((i) => lerp(a, p, i / 10)), ...range(10).map((i) => lerp(lerp(p, b, i / 10), lerp(b, q, i / 10), i / 10)), ...range(11).map((i) => lerp(q, c, i / 10))];
 };
+/** jalur() yang pergelangannya ikut melengkung ke arah tangan (radian), jadi tidak ada sudut patah */
+export const luwes = (a: Pt, b: Pt, c: Pt, arah: number, r: number, R = 70): Pt[] => {
+  const m: Pt = [c[0] - Math.cos(arah) * r, c[1] - Math.sin(arah) * r], d = Math.hypot(m[0] - b[0], m[1] - b[1]) || 1, q = lerp(m, b, Math.min(0.5, (r * 1.3) / d));
+  return [...jalur(a, b, q, R), ...range(8).map((i) => { const u = (i + 1) / 8; return lerp(lerp(q, m, u), lerp(m, c, u), u); })];
+};
 /** kurva halus lewat semua titik (ekor, punggung) */
 export const lengkung = (p: Pt[], n = 9): Pt[] => {
   const g = (i: number) => p[Math.max(0, Math.min(p.length - 1, i))];
@@ -94,20 +99,40 @@ export const Tubuh: React.FC<{ inti: { d: string; c: string }[]; depan?: Anggota
 
 /* ---------- tangan ---------- */
 export const KULIT: Warna = { c: '#c98d5a', d: '#a96d3f', l: '#dda874' };
-export type JenisTangan = 'buka' | 'kepal' | 'tunjuk' | 'genggam';
+export type JenisTangan = 'buka' | 'kepal' | 'tunjuk' | 'genggam' | 'tapak' | 'bawah';
 type J = [number, number, number, number, number];
 const TELAPAK = 'M-15 10C-17 -6 -21 -16 -20 -30Q-18 -40 -9 -40H9Q18 -40 20 -30C20 -14 17 -4 15 10Z';
+/** tangan satu siluet: garis luar menyatu, sela jari digaris tipis, jempol di depan. genggam = kepalan memegang batang, tapak = punggung tangan, jari rapat */
+const UTUH: Partial<Record<JenisTangan, { luar: string; sela: string; gelap: string; jempol?: string; kuku?: string }>> = {
+  genggam: {
+    luar: 'M-13 14C-13 5 -19 2 -20 -5C-26 -8 -26 -15 -22 -18C-28 -21 -28 -29 -23 -32C-28 -36 -27 -43 -22 -45C-24 -54 -15 -58 -6 -58C4 -59 13 -57 17 -50C23 -44 23 -30 21 -20C20 -10 13 -2 13 14Z',
+    sela: 'M-22 -18Q-10 -16 2 -18M-23 -32Q-10 -29 0 -31M-22 -45Q-12 -43 0 -45M3 -30Q8 -24 2 -18Q5 -10 -2 -6Q-10 -3 -20 -5',
+    gelap: 'M-13 14C-13 5 -19 2 -20 -5Q-14 -4 -9 -5C-9 2 -4 6 -4 14Z',
+    jempol: 'M11 -2C18 -12 22 -24 19 -34C15 -44 2 -45 -8 -44C-17 -43 -17 -32 -8 -31C0 -30 5 -28 5 -20C5 -14 3 -10 1 -6', kuku: 'M-14 -38Q-13 -42 -7 -41',
+  },
+  /* tangan menyangga benda dari bawah: jempolnya digambar terpisah di atas benda */
+  bawah: { luar: 'M-13 14C-13 2 -18 -8 -19 -22L-21 -46C-22 -57 -13 -59 -10 -51C-11 -68 1 -71 2 -59C2 -74 14 -74 14 -60C16 -68 24 -65 23 -54L19 -20C18 -8 13 0 13 14Z', sela: 'M-10 -51L-9 -29M2 -59L2 -31M14 -60L12 -30', gelap: 'M-13 14C-13 2 -18 -8 -19 -22L-13 -20C-8 -8 -5 2 -5 14Z' },
+  tapak: {
+    luar: 'M-13 14C-13 2 -20 -8 -21 -22L-24 -46C-25 -57 -14 -59 -11 -51C-12 -68 1 -71 2 -59C2 -74 15 -74 15 -60C17 -68 27 -65 26 -54L23 -28C28 -34 33 -42 39 -39C46 -35 40 -25 34 -17C27 -8 15 -2 13 14Z',
+    sela: 'M-11 -51L-9 -29M2 -59L2 -31M15 -60L12 -30M23 -28Q21 -22 17 -18',
+    gelap: 'M-13 14C-13 2 -20 -8 -21 -22L-24 -46Q-21 -30 -14 -18C-8 -8 -5 2 -5 14Z',
+  },
+};
 const JARI: Record<JenisTangan, J[]> = {
   buka: [[11, -14, 34, -36, 13], [-13, -34, -21, -66, 12.5], [-4.5, -36, -7, -76, 13], [5, -36, 7, -75, 13], [13.5, -33, 20, -64, 12]],
   kepal: [[-14, -36, -14, -22, 13], [-5, -39, -5, -22, 13.5], [5, -39, 5, -22, 13.5], [14, -36, 14, -22, 13]],
   tunjuk: [[-12, -36, -13, -80, 13], [-3, -38, -3, -22, 13.5], [6.5, -37, 6.5, -22, 13], [15, -34, 15, -21, 12]],
-  genggam: [[-13, -40, 12, -40, 13], [-14, -29, 13, -29, 13], [-13, -18, 12, -18, 13], [-11, -8, 9, -8, 12]],
+  genggam: [], tapak: [], bawah: [],
 };
-const JEMPOL: Partial<Record<JenisTangan, J>> = { kepal: [18, -12, -4, -14, 13.5], tunjuk: [17, -10, -2, -14, 13.5], genggam: [12, -44, -10, -48, 13] };
+const JEMPOL: Partial<Record<JenisTangan, J>> = { kepal: [18, -12, -4, -14, 13.5], tunjuk: [17, -10, -2, -14, 13.5] };
 const g1 = ([x, y, u, v, w]: J, c: string, plus: number, k?: number) => <path key={k} d={`M${x} ${y}L${u} ${v}`} stroke={c} strokeWidth={w + plus} strokeLinecap="round" fill="none" />;
 /** tangan: pergelangan (0,0), jari ke atas. s = skala, sudut dalam derajat. Hasilnya dipasang ke `ujung` anggota badan. */
 export const tangan = (jenis: JenisTangan, [x, y]: Pt, sudut: number, s = 1.6, cermin = false, w: Warna = KULIT, tb = 9): Anggota['ujung'] => {
-  const T = `translate(${x} ${y}) rotate(${sudut}) scale(${cermin ? -s : s} ${s})`, j = JARI[jenis], jp = JEMPOL[jenis], tipis = 5 / s;
+  const T = `translate(${x} ${y}) rotate(${sudut}) scale(${cermin ? -s : s} ${s})`, j = JARI[jenis], jp = JEMPOL[jenis], tipis = 5 / s, ut = UTUH[jenis], gr = { fill: 'none', stroke: INK, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  if (ut) return {
+    ink: <g transform={T}><path d={ut.luar} fill={INK} stroke={INK} strokeWidth={(tb * 2) / s} strokeLinejoin="round" /></g>,
+    isi: <g transform={T}><path d={ut.luar} fill={w.c} /><path d={ut.gelap} fill={w.d} opacity={0.7} /><path d={ut.sela} {...gr} strokeWidth={(tb * 0.75) / s} />{ut.jempol && <><path d={ut.jempol} {...{ ...gr, fill: w.c }} strokeWidth={(tb * 0.85) / s} /><path d={ut.kuku} {...gr} stroke={w.l} strokeWidth={3} /></>}</g>,
+  };
   return {
     ink: <g transform={T}><path d={TELAPAK} fill={INK} stroke={INK} strokeWidth={(tb * 2) / s} strokeLinejoin="round" />{j.map((q, i) => g1(q, INK, (tb * 2) / s, i))}</g>,
     isi: <g transform={T}><path d={TELAPAK} fill={w.c} />
@@ -117,9 +142,9 @@ export const tangan = (jenis: JenisTangan, [x, y]: Pt, sudut: number, s = 1.6, c
     </g>,
   };
 };
-export type Lengan = { siku: Pt; tuju: Pt; tgn?: JenisTangan; putar?: number; cermin?: boolean };
+export type Lengan = { siku: Pt; tuju: Pt; tgn?: JenisTangan; putar?: number; cermin?: boolean; /** panjang lengan baju 0-1 */ panjang?: number };
 /** lengan orang: bahu ke pergelangan, dengan lengan baju */
-export const lengan = (bahu: Pt, g: Lengan, baju: Warna, sisi: 1 | -1, o: { r?: number; panjang?: number; s?: number; kulit?: Warna; mulai?: number } = {}): Anggota => {
-  const r = o.r ?? 30, arah = (Math.atan2(g.tuju[1] - g.siku[1], g.tuju[0] - g.siku[0]) * 180) / Math.PI + 90;
-  return { t: jalur(bahu, g.siku, g.tuju), r: (u) => r * (1 - 0.3 * u), w: o.kulit ?? KULIT, sisi, mulai: o.mulai, kain: { sampai: o.panjang ?? 0.42, w: baju, tebal: r * 1.42 }, ujung: tangan(g.tgn ?? 'buka', g.tuju, arah + (g.putar ?? 0), o.s ?? (r / 30) * 1.6, g.cermin ?? sisi > 0, o.kulit ?? KULIT) };
+export const lengan = (bahu: Pt, g: Lengan, baju: Warna, sisi: 1 | -1, o: { r?: number; panjang?: number; s?: number; kulit?: Warna; mulai?: number; /** kelengkungan siku */ R?: number } = {}): Anggota => {
+  const r = o.r ?? 30, arah = (Math.atan2(g.tuju[1] - g.siku[1], g.tuju[0] - g.siku[0]) * 180) / Math.PI + 90 + (g.putar ?? 0);
+  return { t: luwes(bahu, g.siku, g.tuju, ((arah - 90) * Math.PI) / 180, r, o.R), r: (u) => r * (1 - 0.3 * u), w: o.kulit ?? KULIT, sisi, mulai: o.mulai, kain: { sampai: (g.panjang ?? o.panjang ?? 0.42) * 0.79, w: baju, tebal: r * 1.42 }, ujung: tangan(g.tgn ?? 'buka', g.tuju, arah, o.s ?? (r / 30) * 1.6, g.cermin ?? sisi > 0, o.kulit ?? KULIT) };
 };

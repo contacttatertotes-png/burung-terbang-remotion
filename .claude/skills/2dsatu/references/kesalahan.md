@@ -42,6 +42,11 @@ Baca sampai habis sebelum mulai episode, dan cek lagi sebelum setiap kiriman. Ka
 | Badan penuh berdiri nyerong atau bersila: kaki buntung, lutut kotak, siku benjol (ditolak dua kali) | Pakai setengah badan dekat (`Separo`, atau `Bust` + `Kepala nengok`), bagian bawah ditutup benda yang wajar: meja, pagar tanaman, kasur |
 | Organ cacat: badan terpotong melayang, siku lancip, pergelangan kotak | Gambar badan sampai kaki, lihat tiap adegan yang ada orangnya di ukuran besar sebelum kirim |
 
+Ditemukan sendiri di produksi final episode ini:
+- Frame terakhir kepotong waktu digabung suara, jadi loop loncat satu frame. `mix.py` sekarang memakai panjang gambar. Tetap cek: jumlah frame file final = `FILM_FRAMES`, dan frame terakhir = frame 0.
+- Lengan kelabang di warung kelihatan lepas dari badan dan garpunya cuma nempel. Lengan digambar di belakang badan, dan tiap alat ditutup jari yang menggenggam.
+- Daun yang beterbangan menutup mata kaki seribu. Partikel digambar di belakang muka.
+
 ## Dari produksi 2Ddua (episode lebah)
 
 Tercatat di skill 2Ddua sebagai koreksi pemilik yang sama, jadi berlaku juga di sini:

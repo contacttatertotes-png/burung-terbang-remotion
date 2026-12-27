@@ -11,6 +11,8 @@ Contoh lengkap: `audio/cues_kucing.py` (118 bunyi, 100 jenis) dan `audio/cues_ul
 - Bunyi keras jangan jatuh tepat di atas kata penting. Majukan sedikit, atau taruh di jeda.
 
 ## Pilih klip dengan bukti
+Yang ketahuan salah di episode kaki seribu: `squish-3` seperti bebek, `creak1` seperti klakson, `breath-2` kaget (napas lega pakai `breath-3`), `drip-1` baru menetes di detik 4,3 (pakai `off=4.3`). Suara kaki serangga: rangkaian `writing-*-tick` dan `tick_00*`, lihat `langkah()` di `audio/cues_kakiseribu.py`.
+
 Nama file bisa menipu: klip `hiss-*` terbaca sebagai angin atau cambuk, sedangkan `spray-1` justru terbaca sebagai desis ular. Cek dulu dengan `<py> scripts/tag_sfx.py <alat>/sfx '^(roar-|spray-)'`. Jangan jalankan bersamaan dengan render, jadi sangat lambat.
 
 ## Lisensi

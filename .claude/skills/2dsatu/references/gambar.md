@@ -30,6 +30,14 @@
 | `Benda.tsx` | `Hantu` (pocong), Buku, Bola, Toples untuk mengisi bagian bawah layar |
 | `Shots.tsx` | `kam` (kamera), `Bahaya` dan `Merahkan` (efek merah), `Miring`, `MukaMalam` (adegan looping) |
 
+### `src/kakiseribu/`
+| File | Isi |
+|---|---|
+| `Shots.tsx` | `Nyerong` (tembok dan lantai miring perspektif), `S6` dan `S8` (contoh setengah badan di balik pagar dan meja), loop di `S1A`/`S12B` |
+| `Tangan.tsx` | `Tadah`, `LenganTadah` (telapak menengadah). Tangan lain di `src/kucing/tubuh.tsx`: `genggam`, `tapak`, `bawah` |
+| `Serangga.tsx` | `KakiSeribu` (`gulung`, `polos` untuk siluet, `muka`), `MukaKelabang` (`nengok`, `taring`, `bisa`), kelabang utuh |
+| `Latar.tsx` | Tembok, dapur, celah pintu, tanah banjir, pojok kamar mandi, `Semak` |
+
 ## Badan tanpa sambungan
 Tinta semua bagian digambar dulu, baru semua isinya, jadi garis hanya tersisa di tepi luar. Anggota badan yang lewat di depan badan digaris lagi, tapi garisnya mulai dari nol di pangkal (bahu, paha) dan menebal pelan. Bayangannya juga menipis ke pangkal. Titik bahu ditaruh di dalam badan; kalau terlalu tinggi muncul tonjolan.
 Jangan menggambar lengan sebagai grup terpisah di atas badan: garis pangkalnya pasti kelihatan.
@@ -59,4 +67,4 @@ Satu panel: `no`, `lokasi`, `line` (nomor baris VO), `shot`, `rep` (frame untuk 
 Komposisi storyboard harus lebih panjang dari `rep` terbesar, karena `Freeze` dibatasi durasi komposisi.
 
 ## Cover
-Contoh `src/kucing/Cover.tsx` dan `src/ular/Cover.tsx`. Judul tiga baris: situasi, larangan atau kejutan (kuning), alasan. Lebar baris maksimal sekitar 890 px. Subjek di y 1080–1480, area logo dan judul bersih dari hiasan.
+Contoh `src/kakiseribu/Cover.tsx`, `src/kucing/Cover.tsx`, dan `src/ular/Cover.tsx`. Judul tiga baris: situasi, larangan atau kejutan (kuning), alasan. Lebar baris maksimal sekitar 890 px. Subjek di y 1080–1480, area logo dan judul bersih dari hiasan.
