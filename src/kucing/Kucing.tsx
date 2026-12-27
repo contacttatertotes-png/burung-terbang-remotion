@@ -4,10 +4,10 @@ import { Anggota, jalur, lengkung, range, tabung, Tubuh, Warna } from './tubuh';
 
 export const OREN: Warna = { c: '#e2913f', d: '#b9682a', l: '#f3b469' };
 export const ABU: Warna = { c: '#8d929c', d: '#646a76', l: '#b2b7c0' };
-export const PUTIH = '#fbeccd';
-export const LORENG = (w: Warna) => (w === OREN ? '#a9531f' : '#4d535f');
+const PUTIH = '#fbeccd';
+const LORENG = (w: Warna) => (w === OREN ? '#a9531f' : '#4d535f');
 
-export const KEPALA = 'M-160 -58C-196 -150 -212 -246 -188 -286C-150 -276 -104 -228 -76 -184C-30 -200 30 -200 76 -184C104 -228 150 -276 188 -286C212 -246 196 -150 160 -58C190 -14 206 34 196 74L222 96L190 108L200 134L160 132C122 170 62 190 0 190C-62 190 -122 170 -160 132L-200 134L-190 108L-222 96L-196 74C-206 34 -190 -14 -160 -58Z';
+const KEPALA = 'M-160 -58C-196 -150 -212 -246 -188 -286C-150 -276 -104 -228 -76 -184C-30 -200 30 -200 76 -184C104 -228 150 -276 188 -286C212 -246 196 -150 160 -58C190 -14 206 34 196 74L222 96L190 108L200 134L160 132C122 170 62 190 0 190C-62 190 -122 170 -160 132L-200 134L-190 108L-222 96L-196 74C-206 34 -190 -14 -160 -58Z';
 
 export type MukaKucing = { ngeong?: number; lid?: number; px?: number; py?: number; pupil?: number; telinga?: number; w?: Warna; f?: number; bayangan?: React.ReactNode; punggung?: boolean; tarik?: number };
 /** Kepala kucing tampak depan, tengah (0,0). Telinga dan pipi satu garis dengan kepala. pupil 0 = garis tipis, 1 = bulat gelap */
@@ -61,7 +61,7 @@ const kakiDepan = (z: number, w: Warna, angkat = 0): Anggota => {
   const cakar = `M${x - 34} ${y - 6}C${x - 58} ${y + 8} ${x - 52} ${y + 30} ${x - 26} ${y + 30}H${x + 26}C${x + 52} ${y + 30} ${x + 58} ${y + 8} ${x + 34} ${y - 6}Z`;
   return { t: jalur([z * 58, -250], [z * 50, -130 - angkat * 30], [x, y], 40), r: (u) => 42 - u * 10, w, sisi: z > 0 ? -1 : 1, mulai: 0.34, ujung: { ink: <path d={cakar} fill={INK} stroke={INK} strokeWidth={18} />, isi: <><path d={cakar} fill={PUTIH} /><path d={`M${x - 14} ${y + 28}v-16M${x + 14} ${y + 28}v-16`} stroke={INK} strokeWidth={5} /></> } };
 };
-export const BADAN = 'M-104 -380C-150 -330 -166 -280 -178 -220C-206 -170 -218 -80 -194 -22Q-186 4 -140 4H140Q186 4 194 -22C218 -80 206 -170 178 -220C166 -280 150 -330 104 -380Z';
+const BADAN = 'M-104 -380C-150 -330 -166 -280 -178 -220C-206 -170 -218 -80 -194 -22Q-186 4 -140 4H140Q186 4 194 -22C218 -80 206 -170 178 -220C166 -280 150 -330 104 -380Z';
 /** Kucing duduk. Tapak di y=0, tengah kepala y=-470. */
 export const KucingDuduk: React.FC<MukaKucing & { ekor?: number; angkat?: number; belakang?: boolean; miring?: number; children?: React.ReactNode }> = ({ ekor = 0, angkat = 0, belakang, miring = 0, children, ...m }) => {
   const w = m.w ?? OREN, L = LORENG(w), f = m.f ?? 0, e = Math.sin(f * 0.12) * 16 + ekor, nap = Math.sin(f * 0.13) * 3;
