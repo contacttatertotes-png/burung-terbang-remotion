@@ -27,3 +27,4 @@ Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu
 - **Badan penuh:** hindari orang bersila atau berdiri penuh kalau posenya nyerong. Pakai setengah badan di balik meja atau pagar (contoh `S6` dan `S8` di `src/kakiseribu/Shots.tsx`).
 - **Tangan:** jenisnya harus cocok dengan yang dikerjakan (`genggam`, `tapak`, `bawah`, `Tadah`). Zoom semua tangan satu-satu sebelum storyboard dikirim.
 - **VO jangan pecah:** arahan akting tidak berteriak, dan pilih take dengan angka `MENTOK` kecil dari `vo_para.py cek`.
+- **Rangka orang:** pakai `Setengah` di `src/tongseng/Orang.tsx`: badan ramping, lengan keluar dari bahu, dua ruas dengan siku bulat. Jangan pakai `Bust` lebar lalu lengannya ditempel di dada, hasilnya badan kegedean dan tangan kelihatan cacat. Bagian bawah badan selalu ketutup meja, sofa, atau pagar.

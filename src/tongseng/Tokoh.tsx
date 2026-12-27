@@ -8,9 +8,9 @@ export const COKLAT: Warna = { c: '#c98a4a', d: '#96602c', l: '#e3ad6e' };
 const KREM = '#f6e5c6';
 const KEPALA = 'M-118 -196C-60 -222 60 -222 118 -196C164 -168 178 -110 172 -50C168 -6 148 26 128 58C120 120 78 166 0 168C-78 166 -120 120 -128 58C-148 26 -168 -6 -172 -50C-178 -110 -164 -168 -118 -196Z';
 
-export type MukaAnjing = { f?: number; /** -1..1 arah hadap */ nengok?: number; mangap?: number; lid?: number; px?: number; py?: number; /** kena rabies: mata merah, busa, alis menukik */ gila?: number; lidah?: number; senyum?: number; sedih?: number; w?: Warna };
+export type MukaAnjing = { f?: number; /** -1..1 arah hadap */ nengok?: number; mangap?: number; lid?: number; px?: number; py?: number; /** kena rabies: mata merah, busa, alis menukik */ gila?: number; galak?: number; lidah?: number; senyum?: number; sedih?: number; w?: Warna };
 /** Kepala anjing kampung, tengah (0,0). Telinga setengah jatuh, moncong ikut geser waktu nengok */
-export const KepalaAnjing: React.FC<MukaAnjing> = ({ f = 0, nengok: n = 0, mangap = 0, lid = 0, px = 0, py = 0, gila = 0, lidah = 0, senyum = 0, sedih = 0, w = COKLAT }) => {
+export const KepalaAnjing: React.FC<MukaAnjing> = ({ f = 0, nengok: n = 0, mangap = 0, lid = 0, px = 0, py = 0, gila = 0, galak = 0, lidah = 0, senyum = 0, sedih = 0, w = COKLAT }) => {
   const id = React.useId().replace(/:/g, ''), X = n * 44, M = n * 66, m = Math.max(mangap, 0), bh = m * 96, g = Math.sin(f * 0.2) * 3;
   const telinga = (s: number) => { const k = s * n > 0 ? 1 - 0.32 * Math.abs(n) : 1; return <g key={s} transform={`translate(${s * 128 - X * 0.25} -160) scale(${s * k} 1) rotate(${g * 0.6 + sedih * 22})`}><path d="M-34 -18C-10 -92 48 -118 74 -96C112 -66 130 6 112 64C102 92 74 84 60 54C40 18 8 6 -20 34Z" fill={w.d} {...S} /><path d="M6 -46C36 -74 66 -72 78 -40C88 -8 88 20 84 44" stroke={INK} strokeWidth={6} fill="none" opacity={0.55} /></g>; };
   return (
@@ -26,20 +26,20 @@ export const KepalaAnjing: React.FC<MukaAnjing> = ({ f = 0, nengok: n = 0, manga
       {n === 0 ? [-1, 1].map(telinga) : telinga(n > 0 ? -1 : 1)}
       {[-1, 1].map((s) => { const cx = X + s * (74 - (s * n > 0 ? 14 * Math.abs(n) : 0)), rx = 37 * (s * n > 0 ? 1 - 0.22 * Math.abs(n) : 1), ry = 40, y = -66, t = Math.min(1, Math.max(lid, gila * 0.12)); return (
         <g key={s}><clipPath id={`${id}e${s}`}><ellipse cx={cx} cy={y} rx={rx} ry={ry} /></clipPath>
-          <ellipse cx={cx} cy={y} rx={rx} ry={ry} fill={gila > 0.5 ? '#ffd9c0' : '#fffaf0'} />
+          <ellipse cx={cx} cy={y} rx={rx} ry={ry} fill={gila > 0.5 ? '#ffd9c0' : galak > 0.5 ? '#ffe45c' : '#fffaf0'} />
           <g clipPath={`url(#${id}e${s})`}>
             {gila > 0.3 && <path d={`M${cx + s * rx} ${y - 8}l${-s * 20} 6l${-s * 6} -10M${cx + s * rx} ${y + 16}l${-s * 18} -4M${cx - s * rx} ${y + 6}l${s * 14} -4`} stroke="#d2301e" strokeWidth={5} fill="none" opacity={gila} />}
-            <circle cx={cx + px * 15} cy={y + py * 14} r={25 - gila * 12} fill={gila > 0.5 ? '#c32a17' : '#5a3216'} /><circle cx={cx + px * 15} cy={y + py * 14} r={15 - gila * 8} fill="#120a06" />{gila < 0.5 && <circle cx={cx + px * 15 - 8} cy={y + py * 14 - 9} r={7} fill="#fff" />}
+            <circle cx={cx + px * 15} cy={y + py * 14} r={25 - Math.max(gila, galak) * 12} fill={gila > 0.5 ? '#c32a17' : '#5a3216'} /><circle cx={cx + px * 15} cy={y + py * 14} r={15 - Math.max(gila, galak * 0.6) * 8} fill="#120a06" />{gila < 0.5 && galak < 0.5 && <circle cx={cx + px * 15 - 8} cy={y + py * 14 - 9} r={7} fill="#fff" />}
             <rect x={cx - 60} y={y - ry - 10} width={120} height={10 + 2 * ry * t} fill={w.d} /><path d={`M${cx - 60} ${y - ry + 2 * ry * t}h120`} stroke={INK} strokeWidth={8} />
           </g>
           <ellipse cx={cx} cy={y} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={9} />
-          <path d={`M${cx - s * 32} ${y - 62 + gila * 20 - sedih * 14}Q${cx} ${y - 78} ${cx + s * 34} ${y - 64 - gila * 16 + sedih * 16}`} stroke={INK} strokeWidth={13} fill="none" />
+          <path d={`M${cx - s * 32} ${y - 62 + gila * 20 + galak * 44 - sedih * 14}Q${cx} ${y - 78} ${cx + s * 34} ${y - 64 - Math.max(gila, galak) * 16 + sedih * 16}`} stroke={INK} strokeWidth={13} fill="none" />
         </g>); })}
       <g transform={`translate(${M} 20) scale(${1 - 0.06 * Math.abs(n)} 1)`}>
         {(m > 0.03 || lidah > 0) && <><path d={`M-78 66C-90 ${96 + bh * 0.7} -60 ${112 + bh} 0 ${116 + bh}C60 ${112 + bh} 90 ${96 + bh * 0.7} 78 66Z`} fill={KREM} {...S} /><path d={`M-62 64C-70 ${84 + bh * 0.7} -46 ${92 + bh} 0 ${94 + bh}C46 ${92 + bh} 70 ${84 + bh * 0.7} 62 64Z`} fill="#4d1018" stroke={INK} strokeWidth={7} />
           <path d={`M-34 ${72 + bh * 0.6}Q0 ${54 + bh * 0.6} 34 ${72 + bh * 0.6}L${32 + g} ${98 + bh + lidah * 46}Q${g} ${124 + bh + lidah * 50} ${-30 + g} ${98 + bh + lidah * 46}Z`} fill="#e57c84" stroke={INK} strokeWidth={7} /><path d={`M0 ${76 + bh * 0.6}V${94 + bh + lidah * 34}`} stroke="#b04c58" strokeWidth={6} />
           {m > 0.4 && <path d={`M-48 ${84 + bh * 0.72}l8 -34l14 36ZM48 ${84 + bh * 0.72}l-8 -34l-14 36Z`} fill="#fffdf2" stroke={INK} strokeWidth={5} />}</>}
-        {(gila > 0.2 || m > 0.4) && <path d={`M-62 60l${13} ${30 + m * 22}l15 -${26 + m * 18}M62 60l-13 ${30 + m * 22}l-15 -${26 + m * 18}`} fill="#fffdf2" stroke={INK} strokeWidth={7} />}
+        {(gila > 0.2 || galak > 0.4 || m > 0.4) && <path d={`M-62 60l${13} ${30 + m * 22}l15 -${26 + m * 18}M62 60l-13 ${30 + m * 22}l-15 -${26 + m * 18}`} fill="#fffdf2" stroke={INK} strokeWidth={7} />}
         <path d="M0 -20C-46 -20 -96 8 -100 48C-102 88 -52 92 0 66C52 92 102 88 100 48C96 8 46 -20 0 -20Z" fill={KREM} {...S} strokeWidth={9} />
         {senyum > 0 && m < 0.03 && <path d={`M-98 58Q-112 ${54 - senyum * 14} -116 ${44 - senyum * 14}M98 58Q112 ${54 - senyum * 14} 116 ${44 - senyum * 14}`} {...S} strokeWidth={9} fill="none" />}
         <path d="M0 30V64" {...S} strokeWidth={9} /><path d="M-42 -20C-44 -46 44 -46 42 -20C38 10 16 30 0 32C-16 30 -38 10 -42 -20Z" fill="#2b1c18" {...S} strokeWidth={7} /><path d="M-22 -26Q-8 -34 8 -30" stroke="#8a746c" strokeWidth={8} fill="none" />
