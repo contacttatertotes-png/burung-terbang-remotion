@@ -38,6 +38,7 @@ Baca sampai habis sebelum mulai episode, dan cek lagi sebelum setiap kiriman. Ka
 | Ganti adegan terlalu cepat | Rata-rata di atas 2 detik per adegan, kamera pelan |
 | Hampir semua muka dan adegan tampak lurus dari depan, tidak seperti referensi | Tambah sudut nyerong: `nengok` di kepala, `serong` di badan, `Nyerong` di latar |
 | Karakter digambar ulang jadi lebih realistis supaya mirip referensi | Ditolak. Karakter dan gaya lama tetap, cuma sudutnya yang ditambah |
+| Tangan cacat: jari seperti sosis ditumpuk, jempol tidak jelas, pergelangan patah, mengepal padahal lagi ngelap | Pakai `tgn`: `genggam` (pegang batang), `tapak` (nekan, ngelap, istirahat di lutut), `bawah` (menyangga kertas, jempolnya digambar di atas kertas), `Tadah` di `src/kakiseribu/Tangan.tsx` (telapak menengadah). Zoom semua tangan di awal, tengah, dan akhir adegan sebelum kirim |
 | Organ cacat: badan terpotong melayang, siku lancip, pergelangan kotak | Gambar badan sampai kaki, lihat tiap adegan yang ada orangnya di ukuran besar sebelum kirim |
 
 ## Dari produksi 2Ddua (episode lebah)

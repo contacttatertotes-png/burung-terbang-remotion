@@ -42,7 +42,7 @@ export const Orang: React.FC<{ tangan: [Lengan, Lengan]; kaki?: [Kaki, Kaki] | n
   return (
     <g>
       {k && !duduk && !sila && <Tubuh inti={[{ d: `M-112 ${-440 + pinggul}H112V-372Q0 -330 -112 -372Z`, c: celana.c }]} depan={[kaki(k[0], -1, celana, jas ? 0.98 : 0.46, !!sandal, jas), kaki(k[1], 1, celana, jas ? 0.98 : 0.46, !!sandal, jas)]} />}
-      <Tubuh inti={[{ d: `M-44 -760H44V${-640 + b}H-44Z`, c: KULIT.c }, { d: badan, c: w.c }, ...(jas ? [{ d: jubah, c: w.c }] : [])]} depan={[a0, a1]} atas={alat}>
+      <Tubuh inti={[{ d: `M-44 -760H44V${-640 + b}H-44Z`, c: KULIT.c }, { d: badan, c: w.c }, ...(jas ? [{ d: jubah, c: w.c }] : [])]} depan={q > 0 ? [a1, a0] : [a0, a1]} atas={alat}>
         <path d={`M-44 -730H44V${-672 + b}Q0 ${-640 + b} -44 ${-672 + b}Z`} fill={KULIT.d} />
         <path d={`M60 ${-650 + b}C96 -560 96 -460 78 -366L134 -380C138 -470 150 -540 138 ${-606 + b}C112 ${-642 + b} 86 ${-648 + b} 60 ${-650 + b}Z`} fill={w.d} opacity={0.7} />
         {jas ? <><path d={`M-46 ${-672 + b}L0 -520L46 ${-672 + b}Q0 ${-630 + b} -46 ${-672 + b}Z`} fill="#4b7ea3" stroke={INK} strokeWidth={7} /><path d="M0 -520V-146" stroke={INK} strokeWidth={6} /><path d={`M-46 ${-672 + b}L-78 -600L-40 -590L0 -520M46 ${-672 + b}L78 -600L40 -590L0 -520`} fill={w.c} stroke={INK} strokeWidth={7} /><path d="M40 -470h58v64q-29 14 -58 0Z" fill="none" stroke={INK} strokeWidth={6} /><path d="M52 -486v34M66 -490v38" stroke="#d8321f" strokeWidth={8} /></>
