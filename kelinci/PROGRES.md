@@ -3,12 +3,12 @@
 Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 
 ## Tahap 1
-- [ ] Naskah dikunci, fakta dicek (penutup "Jadi sekarang kamu tahu, kan..." untuk loop, bukan pertanyaan, sesuai naskah pemilik)
-- [ ] VO suara pemilik dipilih dan dirakit (rapikan_kata.py lalu vo_gabung_loop.py, BUKAN vo_gabung.py)
-- [ ] Semua adegan digambar, minimal lima angle, watermark di 2-3 adegan
-- [ ] Dibandingkan berdampingan dengan referensi dan episode sebelumnya
-- [ ] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
-- [ ] Terjemahan Inggris dibaca ulang
+- [x] Naskah dikunci, fakta dicek (penutup "Jadi sekarang kamu tahu, kan..." untuk loop, bukan pertanyaan, sesuai naskah pemilik)
+- [x] VO suara pemilik dipilih dan dirakit (rapikan_kata.py lalu vo_gabung_loop.py, BUKAN vo_gabung.py)
+- [x] Semua adegan digambar, minimal lima angle, watermark di 2-3 adegan
+- [x] Dibandingkan berdampingan dengan referensi dan episode sebelumnya
+- [x] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
+- [x] Terjemahan Inggris dibaca ulang
 - [ ] Storyboard bernomor dan VO dikirim, tunggu persetujuan
 - [ ] Disetujui pemilik
 
@@ -27,3 +27,5 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - Pelajaran yang dipakai dari awal: badan orang dan hewan utuh di semua adegan; hewan dicocokkan ke bentuk aslinya; pergelangan tanpa garis; benda yang dipegang berhenti di genggaman; kaki orang kelihatan; siluet pakai Orang; tanpa dokter/IGD; kelinci mati jangan sadis.
 
 Catatan fakta (dicek 27 Des): sumber dokter hewan nyebut 6-12 jam nggak makan udah darurat, wortel dan pelet kebanyakan bikin gas, kelinci nyembunyiin sakit. "Setengah hari" = mulai bahaya, bukan pasti langsung mati: sebutin ke pemilik.
+
+VO: P1=7 P2=7 P3=7 P4=42 P5=42, 46,4 detik. Watermark: adegan 3 (papan) dan 17 (kalender). Area gerak 3,8 persen, sedikit di bawah target 4. Storyboard dan VO dikirim 27 Des, tunggu persetujuan sebelum render penuh.

@@ -10,24 +10,24 @@ const Bulu: React.FC<{ k: string; n: number; x: P; y: P; dx: number; dy: number;
 /** kuping panjang, pangkal di 0,0, mengarah ke atas */
 const Kuping: React.FC<{ r: number; s?: number; sy?: number; gelap?: boolean; dalam?: boolean }> = ({ r, s = 1, sy = 1, gelap, dalam = true }) => (
   <g transform={`rotate(${r}) scale(${s} ${s * sy})`}>
-    <path d="M-20 10C-38-52-42-140-8-190C28-150 38-60 20 10Z" fill={gelap ? KL.d : KL.a} stroke={KL.g} strokeWidth={2.4} strokeOpacity={0.55} />
-    <path d="M-8-190C28-150 38-60 20 10H8C24-60 16-140-8-190Z" fill={KL.g} opacity={0.35} />
+    <path d="M-20 10C-38-52-42-140-8-190C28-150 38-60 20 10Q0 34-20 10Z" fill={gelap ? KL.d : KL.a} /><path d="M-22 0C-38-52-42-140-8-190C28-150 38-60 22 0" fill="none" stroke={KL.g} strokeWidth={2.4} strokeOpacity={0.55} />
+    <path d="M-8-190C28-150 38-60 20 10Q16-4 8-14C24-60 16-140-8-190Z" fill={KL.g} opacity={gelap || dalam ? 0.35 : 0.2} />
     {dalam && <><path d="M-8-8C-24-60-24-120-7-158C12-122 18-60 8-8Z" fill={KL.p} /><path d="M-7-158C12-122 18-60 8-8H1C10-60 6-120-7-158Z" fill={KL.pd} opacity={0.55} /></>}
   </g>
 );
 
 /** Tampak samping, duduk, menghadap kanan. telapak di y=0, panjang sekitar 400, puncak kepala -330, kuping sampai -520.
  *  lemas 0-1: kepala jatuh ke lantai. kembung 0-1: perut membesar. kuping 0 tegak .. 1 rebah ke belakang. children = isi perut (jendela bulat) */
-export const Kelinci: React.FC<{ k?: string; x: number; y: number; s: number; flip?: boolean; r?: number; kedip?: number; mata?: P; kuping?: number; kunyah?: number; lemas?: number; kembung?: number; angguk?: number; bayang?: boolean; bungkuk?: number; napas?: number; children?: React.ReactNode }> = ({ k = 'kl', x, y, s, flip, r = 0, kedip = 0.12, mata = [0.3, 0], kuping = 0, kunyah = 0, lemas: q = 0, kembung: b = 0, angguk = 0, bayang = true, bungkuk = 0, napas: np = 1, children }) => {
+export const Kelinci: React.FC<{ k?: string; x: number; y: number; s: number; flip?: boolean; r?: number; kedip?: number; mata?: P; kuping?: number; kunyah?: number; lemas?: number; kembung?: number; angguk?: number; bayang?: boolean; bungkuk?: number; napas?: number; lompat?: number; children?: React.ReactNode }> = ({ k = 'kl', x, y, s, flip, r = 0, kedip = 0.12, mata = [0.3, 0], kuping = 0, kunyah = 0, lemas: q = 0, kembung: b = 0, angguk = 0, bayang = true, bungkuk = 0, napas: np = 1, lompat = 0, children }) => {
   const id = kunci(), t = useT(), nf = S(t * 5 + x) * 0.014 * np, n = (a: number, c: number) => a + (c - a) * q;
   const badan = 'M-182-86C-206-190-136-268-30-266C52-264 118-238 146-196C172-146 166-66 132-26C60-10-90-8-150-18C-178-34-184-60-182-86Z';
   const lutut = 'M-172-40C-196-130-146-196-78-190C-14-184 20-126 4-66C-2-34-24-18-50-14H-150C-164-18-170-28-172-40Z';
   const hx = n(158 + bungkuk * 8, 214), hy = n(-256 + bungkuk * 46, -66), sk = kuping + (1 - kuping) * q;
-  const ear = (z: number) => -8 - sk * 92 + z * (16 - sk * 8) + S(t * 2.6 + z * 2 + x) * 3 * (1 - q);
-  const kd = Math.max(kedip, q * 0.62), kaki = (gelap: boolean) => <g transform={`translate(${n(gelap ? 122 : 94, gelap ? 128 : 104)} ${n(-96, -40)}) rotate(${n(0, -62)})`}><path d={`M-24-20C-24 24-18 54-17 ${n(80, 70)}H20C22 54 28 20 28-20Z`} fill={gelap ? KL.d : KL.w} /><path d={`M10-20C12 20 10 54 10 ${n(80, 70)}H20C22 54 28 20 28-20Z`} fill={gelap ? KL.g : KL.wd} opacity={0.6} /><path d={`M-19 ${n(76, 66)}H26Q42 ${n(80, 70)} 40 ${n(97, 86)}H-17Q-24 ${n(90, 80)}-19 ${n(76, 66)}Z`} fill={gelap ? KL.wd : KL.w} stroke={KL.g} strokeWidth={2} strokeOpacity={0.45} /><path d={`M20 ${n(86, 76)}v9M31 ${n(87, 77)}v8`} stroke={KL.g} strokeWidth={2.4} opacity={0.6} strokeLinecap="round" /></g>;
+  const ear = (z: number) => -8 - sk * 92 + z * (16 - sk * 8) + (S(t * 4.6 + z * 2 + x) * 6 + S(t * 11 + z) * 2) * (1 - q);
+  const sd = Math.min(1, Math.max(bungkuk, q, b)), putar = n(bungkuk * 10, 9) + angguk, kd = Math.max(kedip, q * 0.62), kaki = (gelap: boolean) => q > 0.35 ? <g transform={`translate(${(gelap ? 40 : 4) + q * 6} 0)`}><path d="M84-44C120-46 160-34 196-28Q216-24 214-8Q210 0 196 0H92C66-4 62-38 84-44Z" fill={gelap ? KL.wd : KL.w} stroke={KL.g} strokeWidth={2} strokeOpacity={0.4} /><path d="M196-20v12M206-18v10" stroke={KL.g} strokeWidth={2.4} opacity={0.6} strokeLinecap="round" /></g> : <g transform={`translate(${gelap ? 122 : 94} ${-96})`}><path d={`M-30-30C-26 24-18 54-17 80H20C22 54 34 16 32-34Q0-62-30-30Z`} fill={gelap ? KL.d : KL.w} /><path d="M24 0C20 30 12 54 10 80H20C22 54 30 24 31-6Z" fill={gelap ? KL.g : KL.wd} opacity={0.6} /><path d="M-19 76H26Q42 80 40 97H-17Q-24 90-19 76Z" fill={gelap ? KL.wd : KL.w} stroke={KL.g} strokeWidth={2} strokeOpacity={0.45} /><path d="M20 86v9M31 87v8" stroke={KL.g} strokeWidth={2.4} opacity={0.6} strokeLinecap="round" /></g>;
   return (
-    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${r})`}>
-      {bayang && <ellipse cx={n(10, 40)} cy={0} rx={250 + b * 40 + q * 50} ry={26} fill="url(#bay)" />}
+    <g transform={`translate(${x} ${y - lompat}) scale(${flip ? -s : s} ${s}) rotate(${r})`}>
+      {bayang && <ellipse cx={n(10, 40)} cy={lompat / s} rx={250 + b * 40 + q * 50} ry={26} fill="url(#bay)" />}
       {kaki(true)}
       <g transform={`scale(${1 + q * 0.1} ${(1 - q * 0.34) * (1 + nf)})`}>
         {/* ekor kapas */}
@@ -36,8 +36,8 @@ export const Kelinci: React.FC<{ k?: string; x: number; y: number; s: number; fl
         <g clipPath={`url(#${id}b)`}><rect x={-330} y={-460} width={660} height={480} fill={KL.a} />
           <path d={`M-260 ${-250 - b * 90}Q-40 ${-350 - b * 130} 170 ${-230 - b * 50}L160 ${-200 - b * 40}Q-40 ${-300 - b * 110}-250 ${-200 - b * 70}Z`} fill={KL.l} opacity={0.75} />
           <path d="M-230-110Q-40-30 90-90V20H-230Z" fill={KL.d} opacity={0.6} />
-          <path d="M74-280C130-220 126-120 84-10H220V-280Z" fill={KL.w} /><path d="M100-20Q150-60 158-140L190-10Z" fill={KL.wd} opacity={0.8} />
-          <Bulu k={`${k}b`} n={110} x={[-190, 84]} y={[-262 - b * 80, -30]} dx={-26} dy={9} /><Bulu k={`${k}c`} n={26} x={[96, 158]} y={[-210, -60]} dx={-6} dy={22} c={[KL.wd, '#fff']} /></g>
+          <path d="M112-206C116-150 112-90 84-10H220V-206Z" fill={KL.w} opacity={1 - q} /><path d="M100-20Q150-60 158-140L190-10Z" fill={KL.wd} opacity={0.8 * (1 - q)} />
+          <Bulu k={`${k}b`} n={110} x={[-190, 84]} y={[-262 - b * 80, -30]} dx={-26} dy={9} /><Bulu k={`${k}c`} n={q > 0.5 ? 0 : 26} x={[96, 158]} y={[-210, -60]} dx={-6} dy={22} c={[KL.wd, '#fff']} /></g>
         <path d={badan} fill="none" stroke={KL.g} strokeWidth={2.4} opacity={b > 0.05 ? 0 : 0.35} />{b > 0.05 && <ellipse cx={-12} cy={-128 - b * 50} rx={150 + b * 62} ry={118 + b * 56} fill="none" stroke={KL.g} strokeWidth={2.4} opacity={0.35} />}
         {b > 0.05 && <path d={`M${-120 - b * 40} ${-190 - b * 60}Q${-60} ${-262 - b * 90} 20 ${-252 - b * 90}`} stroke="#fff" strokeWidth={13} opacity={0.5 * b} fill="none" strokeLinecap="round" />}
         <clipPath id={`${id}l`}><path d={lutut} /></clipPath><path d={lutut} fill={KL.a} /><g clipPath={`url(#${id}l)`}><path d="M-180-60Q-80-10 20-90V0H-180Z" fill={KL.d} opacity={0.55} /><path d="M-160-120Q-120-186-60-184L-56-168Q-110-166-146-104Z" fill={KL.l} opacity={0.8} /><Bulu k={`${k}l`} n={36} x={[-150, 0]} y={[-180, -40]} dx={-20} dy={14} /></g><path d={lutut} fill="none" stroke={KL.g} strokeWidth={2.6} opacity={0.42} />
@@ -47,16 +47,16 @@ export const Kelinci: React.FC<{ k?: string; x: number; y: number; s: number; fl
       {kaki(false)}
       {children && <g transform={`translate(-14 ${-140 - b * 40})`}><circle r={118 + b * 26} fill="#5b2f2c" /><circle r={106 + b * 26} fill="#f3b8a4" /><clipPath id={`${id}i`}><circle r={106 + b * 26} /></clipPath><g clipPath={`url(#${id}i)`}>{children}</g><circle r={111 + b * 26} fill="none" stroke="#fff3df" strokeWidth={9} /></g>}
       {/* kepala: leher menyatu ke dada */}
-      <g transform={`translate(${hx} ${hy}) rotate(${n(bungkuk * 10, 9) + angguk + S(t * 2.2 + x) * 1.6 * (1 - q)})`}>
+      <g transform={`translate(${hx} ${hy}) rotate(${n(bungkuk * 10, 9) + angguk + S(t * 3.6 + x) * 3.4 * (1 - q)})`}>
         <g transform="translate(-16 -52)"><Kuping r={ear(1)} gelap dalam={false} /></g>
         <clipPath id={`${id}h`}><path d="M-74 4C-82-48-46-84 0-84C48-84 88-54 114-20C128-4 128 24 108 38C76 58 34 72-10 68C-50 64-70 40-74 4Z" /></clipPath>
         <g clipPath={`url(#${id}h)`}><rect x={-100} y={-100} width={250} height={190} fill={KL.a} /><path d="M-60-60Q0-92 70-52L62-38Q0-70-60-36Z" fill={KL.l} opacity={0.8} /><path d="M-90 10Q-30 74 60 40V100H-90Z" fill={KL.d} opacity={0.5} />
           <path d="M128-34C96-30 74-12 66 12C54 44 22 48-6 74H150V-34Z" fill={KL.w} /><path d="M10 74Q80 60 126 22V90H10Z" fill={KL.wd} opacity={0.75} /><Bulu k={`${k}h`} n={34} x={[-50, 60]} y={[-76, 50]} dx={-18} dy={8} /></g>
         <path d="M-40-70C-20-82 0-84 0-84C48-84 88-54 114-20C128-4 128 24 108 38C76 58 34 72-10 68" fill="none" stroke={KL.g} strokeWidth={2.4} opacity={0.4} />
         {/* hidung bergerak, mulut, kumis */}
-        <path d={`M102 ${-24 + S(t * 15) * 1.6}Q124 ${-24 + S(t * 15) * 1.6} 123-6Q112 0 104-8Z`} fill={KL.p} stroke={KL.pd} strokeWidth={2} /><path d={`M114-3Q112 10 ${100 - kunyah * 4} ${16 + kunyah * 5}Q84 ${24 + kunyah * 9} 70 ${17 + kunyah * 4}`} stroke={KL.g} strokeWidth={4} fill="none" strokeLinecap="round" />
-        <path d="M92 4Q130 0 166-12M92 10Q132 14 168 14M90 16Q124 28 156 38" stroke="#fffaf0" strokeWidth={2.6} fill="none" opacity={0.85} />
-        <g transform="translate(30 -20)"><ellipse rx={25} ry={24} fill={KL.w} opacity={0.85} /><ellipse rx={20} ry={20} fill="#1b110d" /><ellipse cx={3} cy={4} rx={13} ry={12} fill="#4a2a1b" /><circle cx={3} cy={3} r={9} fill="#0f0806" /><circle cx={6 + mata[0] * 5} cy={-7 + mata[1] * 5} r={5.500} fill="#fff" /><clipPath id={`${id}m`}><ellipse rx={26} ry={25} /></clipPath><path clipPath={`url(#${id}m)`} d={`M-30-40H30V${-24 + kd * 46}Q0 ${-16 + kd * 50}-30 ${-24 + kd * 46}Z`} fill={KL.a} /><path d={`M-24 ${-20 + kd * 40}Q0 ${-30 + kd * 66} 24 ${-20 + kd * 40}`} stroke={KL.g} strokeWidth={4.500} fill="none" strokeLinecap="round" /></g>
+        <path d={`M102 ${-24 + S(t * 15) * 1.6}Q124 ${-24 + S(t * 15) * 1.6} 123-6Q112 0 104-8Z`} fill={KL.p} stroke={KL.pd} strokeWidth={2} />
+        <path d="M104 4Q130 0 166-12M106 10Q132 14 168 14M104 18Q128 28 156 38" stroke="#fffaf0" strokeWidth={2.6} fill="none" opacity={0.85} /><path d={`M114-3Q112 10 ${100 - kunyah * 4} ${16 + kunyah * 5}Q84 ${24 - sd * 15 + kunyah * 9} 70 ${17 + sd * 9 + kunyah * 4}`} stroke={KL.g} strokeWidth={4} fill="none" strokeLinecap="round" />
+        <g transform="translate(30 -20)"><ellipse rx={25} ry={24} fill={KL.w} opacity={0.85} /><ellipse rx={20} ry={20} fill="#1b110d" /><ellipse cx={3} cy={4} rx={13} ry={12} fill="#4a2a1b" /><circle cx={3} cy={3} r={9} fill="#0f0806" /><circle cx={6 + mata[0] * 5} cy={-7 + mata[1] * 5} r={5.500} fill="#fff" /><clipPath id={`${id}m`}><ellipse rx={26} ry={25} /></clipPath><g transform={`rotate(${-putar - sd * 9})`}><path clipPath={`url(#${id}m)`} d={`M-30-50H30V${-4 + kd * 14}Q0 ${-42 + kd * 44 + Math.max(0, kd - 0.7) * 100} -30 ${-4 + kd * 14}Z`} fill={KL.a} /><path d={`M-23 ${-6 + kd * 15}Q0 ${-38 + kd * 44 + Math.max(0, kd - 0.7) * 100} 23 ${-6 + kd * 15}`} stroke={KL.g} strokeWidth={4.500} fill="none" strokeLinecap="round" /></g></g>
         <g transform="translate(-30 -58)"><Kuping r={ear(-1)} dalam={sk < 0.6} /></g>
       </g>
     </g>
@@ -65,7 +65,7 @@ export const Kelinci: React.FC<{ k?: string; x: number; y: number; s: number; fl
 
 /** Tampak depan. pusat muka 0,0 (lebar 240), telapak y=390. sakit 0-1: mata dipicing, kuping turun */
 export const KelinciDepan: React.FC<{ k?: string; x: number; y: number; s: number; miring?: number; kedip?: number; mata?: P; kunyah?: number; kuping?: number; sakit?: number; badan?: boolean; bayang?: boolean; kakiKanan?: boolean; depan?: React.ReactNode }> = ({ k = 'kd', x, y, s, miring = 0, kedip = 0.12, mata = [0, 0], kunyah = 0, kuping = 0, sakit = 0, badan = true, bayang = true, kakiKanan = true, depan }) => {
-  const id = kunci(), t = useT(), kd = Math.max(kedip, sakit * 0.8);
+  const id = kunci(), t = useT(), kd = Math.max(kedip, sakit);
   const muka = 'M-66-100C-28-126 28-126 66-100C106-70 122-8 114 40C104 92 56 114 0 114C-56 114-104 92-114 40C-122-8-106-70-66-100Z';
   const tubuh = 'M-86 40C-150 110-186 230-172 330C-166 376-130 392 0 392C130 392 166 376 172 330C186 230 150 110 86 40Z';
   return (
@@ -76,7 +76,7 @@ export const KelinciDepan: React.FC<{ k?: string; x: number; y: number; s: numbe
         {[-1, 1].map((z) => (z > 0 && !kakiKanan ? null : <g key={`d${z}`}><path d={`M${z * 14} 250C${z * 12} 300 ${z * 14} 344 ${z * 12} 370Q${z * 10} 394 ${z * 36} 394Q${z * 68} 394 ${z * 66} 368C${z * 64} 330 ${z * 74} 290 ${z * 72} 250`} fill={KL.w} stroke={KL.g} strokeWidth={2.4} strokeOpacity={0.4} /><path d={`M${z * 30} 392v-18M${z * 46} 392v-18`} stroke={KL.g} strokeWidth={3} opacity={0.5} strokeLinecap="round" /></g>))}
       </g>}
       <g transform={`rotate(${miring})`}>
-        {[-1, 1].map((z) => <g key={z} transform={`translate(${z * 46} -92) scale(${z} 1)`}><Kuping r={8 + kuping * 84 + S(t * 2.4 + z) * 3} s={1.16} sy={1 - kuping * 0.12} /></g>)}
+        {[-1, 1].map((z) => <g key={z} transform={`translate(${z * 46} -92) scale(${z} 1)`}><Kuping r={8 + kuping * 84 + S(t * 4.6 + z * 1.4) * 7} s={1.16} sy={1 - kuping * 0.12} /></g>)}
         <clipPath id={`${id}m`}><path d={muka} /></clipPath><path d={muka} fill={KL.a} />
         <g clipPath={`url(#${id}m)`}><path d="M40-120C100-60 110 40 40 120H140V-120Z" fill={KL.d} opacity={0.5} /><Bulu k={`${k}m`} n={56} x={[-108, 108]} y={[-90, 40]} dx={0} dy={-20} /><path d="M0-122C12-70 16-26 44 0C84 26 84 116 0 120C-84 116-84 26-44 0C-16-26-12-70 0-122Z" fill={KL.w} /></g>
         <path d={muka} fill="none" stroke={KL.g} strokeWidth={2.6} opacity={0.4} />
@@ -85,7 +85,7 @@ export const KelinciDepan: React.FC<{ k?: string; x: number; y: number; s: numbe
         <path d={`M0 40C${10 + kunyah * 5} 32 58 30 60 58C60 80 22 86 0 70C-22 86-60 80-60 58C-58 30-10 32 0 40Z`} fill="#fffaf0" stroke={KL.wd} strokeWidth={3} /><path d={`M0 44V66M-44 ${72 + sakit * 4}Q-20 ${82 - sakit * 14} 0 66Q20 ${82 - sakit * 14} 44 ${72 + sakit * 4}`} stroke={KL.g} strokeWidth={4.500} fill="none" strokeLinecap="round" />
         <path d={`M-19 ${24 + S(t * 15) * 1.5}Q0 ${14 + S(t * 15) * 1.5} 19 ${24 + S(t * 15) * 1.5}Q14 42 0 46Q-14 42-19 ${24 + S(t * 15) * 1.5}Z`} fill={KL.p} stroke={KL.pd} strokeWidth={2.400} />
         {[-1, 1].flatMap((z) => [0, 1, 2].map((i) => <path key={`${z}${i}`} d={`M${z * 48} ${52 + i * 8}Q${z * 100} ${42 + i * 14} ${z * 156} ${34 + i * 24}`} stroke="#fffaf0" strokeWidth={2.600} fill="none" opacity={0.85} />))}
-        {[-1, 1].map((z) => <g key={z} transform={`translate(${z * 76} -20)`}><ellipse rx={27} ry={28} fill={KL.w} opacity={0.8} /><ellipse rx={22} ry={24} fill="#1b110d" /><ellipse cy={5} rx={14} ry={14} fill="#4a2a1b" /><circle cx={mata[0] * 6} cy={3 + mata[1] * 5} r={10} fill="#0f0806" /><circle cx={5 + mata[0] * 6} cy={-8 + mata[1] * 5} r={6.500} fill="#fff" /><clipPath id={`${id}e${z}`}><ellipse rx={28} ry={29} /></clipPath><path clipPath={`url(#${id}e${z})`} d={`M-32-40H32V${-28 + kd * 56}Q0 ${-20 + kd * 58}-32 ${-28 + kd * 56}Z`} fill={KL.a} /><path d={`M-26 ${-24 + kd * 46}Q0 ${-36 + kd * 78} 26 ${-24 + kd * 46}`} stroke={KL.g} strokeWidth={5} fill="none" strokeLinecap="round" />{sakit > 0.2 && <path d={`M${z * -26}-52L${z * 20}-38`} stroke={KL.g} strokeWidth={8} strokeLinecap="round" opacity={sakit} />}</g>)}
+        {[-1, 1].map((z) => <g key={z} transform={`translate(${z * 76} -20)`}><ellipse rx={27} ry={28} fill={KL.w} opacity={0.8} /><ellipse rx={22} ry={24} fill="#1b110d" /><ellipse cy={5} rx={14} ry={14} fill="#4a2a1b" /><circle cx={mata[0] * 6} cy={3 + mata[1] * 5} r={10} fill="#0f0806" /><circle cx={5 + mata[0] * 6} cy={-8 + mata[1] * 5} r={6.500} fill="#fff" /><clipPath id={`${id}e${z}`}><ellipse rx={28} ry={29} /></clipPath><path clipPath={`url(#${id}e${z})`} d={`M-32-50H32V${-4 + kd * 16}Q0 ${-48 + kd * 52 + Math.max(0, kd - 0.7) * 107} -32 ${-4 + kd * 16}Z`} fill={KL.a} /><path d={`M-25 ${-6 + kd * 17}Q0 ${-44 + kd * 52 + Math.max(0, kd - 0.7) * 107} 25 ${-6 + kd * 17}`} stroke={KL.g} strokeWidth={5} fill="none" strokeLinecap="round" />{sakit > 0.2 && <path d={`M${z * -26}-52L${z * 20}-38`} stroke={KL.g} strokeWidth={8} strokeLinecap="round" opacity={sakit} />}</g>)}
       </g>
       {depan}
     </g>

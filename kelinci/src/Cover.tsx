@@ -9,7 +9,7 @@ import { Ruang } from './rumah';
 const SampulLatar: React.FC = () => (
   <Frame>
     <Ruang k="cv" h={1080} m="siang" jendela={false} jam={false} warna={['#bcd9d3', '#a9cbc4']}><g /></Ruang>
-    <Mangkuk x={860} y={1500} s={1.1} /><Kelinci k="cvk" x={430} y={1500} s={1.75} lemas={0.9} kedip={0.55} />
+    <Mangkuk x={950} y={1516} s={0.72} /><Kelinci k="cvk" x={385} y={1500} s={1.42} lemas={0.9} kedip={0.55} />
   </Frame>
 );
 
