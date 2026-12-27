@@ -11,6 +11,7 @@ import { TongsengCover } from './tongseng/Cover';
 import { KakiCover } from './kakiseribu/Cover';
 import { KakiBoard, KakiFilm } from './kakiseribu/Film';
 import { FILM_FRAMES as KAKI_FRAMES } from './kakiseribu/filmData';
+import { OrenCover } from './oren/Cover';
 import { OrenBoard, OrenFilm } from './oren/Film';
 import { FILM_FRAMES as OREN_FRAMES } from './oren/filmData';
 import { LalatCover } from './lalat/Cover';
@@ -43,6 +44,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="KakiStoryboard" component={KakiBoard} durationInFrames={120} fps={30} width={1080} height={1920} />
       <Composition id="Kaki" component={KakiFilm} durationInFrames={KAKI_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="OrenStoryboard" component={OrenBoard} durationInFrames={150} fps={30} width={1080} height={1920} />
+      <Composition id="OrenCover" component={OrenCover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="Oren" component={OrenFilm} durationInFrames={OREN_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="LalatStoryboard" component={LalatBoard} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="LalatCover" component={LalatCover} durationInFrames={1} fps={30} width={1080} height={1920} />
