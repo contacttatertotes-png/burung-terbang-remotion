@@ -41,8 +41,9 @@ VOC = f'apad=whole_dur={T},highpass=f=70,equalizer=f=3000:t=q:w=0.9:g=1.5,acompr
 subprocess.run(FF + ['-i', vo, '-af', VOC, '-c:a', 'pcm_f32le', f'{tmp}/vo.wav'], check=True)
 lv, ls = lufs(f'{tmp}/vo.wav')[0], lufs(f'{tmp}/sfx.wav')[0]
 TARGET, FXREL = -14.0, 7.5  # permintaan pemilik: volume VO sama dengan 2ddua (-14 LUFS), setara video acuan
-fx = lv - FXREL - ls; g = TARGET - lv + 2; lim = -2.0
+FXREL = globals().get('FXREL_EPISODE', FXREL); fx = lv - FXREL - ls; g = TARGET - lv + 2; lim = -2.0
 print('VO', lv, 'SFX', ls, 'geser SFX', round(fx, 1))
+if os.environ.get('STEM'): subprocess.run(FF + ['-i', f'{tmp}/sfx.wav', '-af', f'volume={fx}dB', '-c:a', 'pcm_f32le', os.environ['STEM'] + '_sfx.wav'], check=True); subprocess.run(['cp', f'{tmp}/vo.wav', os.environ['STEM'] + '_vo.wav'], check=True)
 for k in range(8):
     fc = f'[1]volume={g}dB,asplit[a][k];[2]volume={g + fx}dB[b0];[b0][k]sidechaincompress=threshold=0.06:ratio=2:attack=15:release=180[b];[a][b]amix=2:normalize=0:duration=first,aresample=192000,alimiter=limit={10 ** (lim / 20)}:attack=4:release=60:level=0,aresample=48000[m]'
     subprocess.run(FF + ['-i', video, '-i', f'{tmp}/vo.wav', '-i', f'{tmp}/sfx.wav', '-filter_complex', fc, '-map', '0:v', '-map', '[m]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-map_metadata', '-1', '-fflags', '+bitexact', '-movflags', '+faststart', out], check=True)

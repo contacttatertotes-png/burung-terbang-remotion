@@ -28,3 +28,4 @@ Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu
 - **Tangan:** jenisnya harus cocok dengan yang dikerjakan (`genggam`, `tapak`, `bawah`, `Tadah`). Zoom semua tangan satu-satu sebelum storyboard dikirim.
 - **VO jangan pecah:** arahan akting tidak berteriak, dan pilih take dengan angka `MENTOK` kecil dari `vo_para.py cek`.
 - **Rangka orang:** pakai `Setengah` di `src/tongseng/Orang.tsx`: badan ramping, lengan keluar dari bahu, dua ruas dengan siku bulat. Jangan pakai `Bust` lebar lalu lengannya ditempel di dada, hasilnya badan kegedean dan tangan kelihatan cacat. Bagian bawah badan selalu ketutup meja, sofa, atau pagar.
+- **Suara hewan utama:** harus jelas kedengeran sepanjang episode, bukan cuma tempelan. Ratakan dulu volumenya (contoh `_rata` di `audio/cues_lalat.py`), karena rekaman aslinya sering naik turun, lalu ukur di adegan yang penting.
