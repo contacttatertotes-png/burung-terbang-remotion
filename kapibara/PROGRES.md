@@ -17,7 +17,7 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Render dan mix selesai
 - [x] Kamera diukur dan masuk target
 - [x] Lembar gambar video jadi dilihat sendiri
-- [ ] Video, cover, dan caption dikirim bersama
+- [x] Video, cover, dan caption dikirim bersama
 
 ## Koreksi pemilik
 Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
