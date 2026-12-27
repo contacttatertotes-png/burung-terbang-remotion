@@ -36,17 +36,17 @@ const Gelas: React.FC<{ x: number; y: number }> = ({ x, y }) => <g transform={`t
 
 /** Makan nasi padang, lalat nempel di tangan kiri. t=0 = frame pertama film sekaligus frame setelah film habis; semua gerak lewat t.
  *  gelap 1 = lampu mati: lalatnya baru datang, cuma matanya yang nyala */
-const Makan: React.FC<{ t: number; gelap?: number; datang?: number }> = ({ t, gelap = 0, datang = 1 }) => {
+const Makan: React.FC<{ t: number; gelap?: number; datang?: number; intip?: number; lirik?: number }> = ({ t, gelap = 0, datang = 1, intip = 0, lirik = 0 }) => {
   const cam: Cam = { x: t * 0.25, y: 30 - t * 0.15, z: 1.05 + t * 0.001 }, h = Math.sin(t * 0.13), lihat = iv(t, [24, 34], [0, 1]);
-  const pos: Pt = [iv(datang, [0, 1], [1220, 262], lurus) + Math.sin(datang * 11) * 80 * (1 - datang), iv(datang, [0, 1], [420, 1152], masuk) + Math.cos(datang * 13) * 60 * (1 - datang)];
+  const pos: Pt = [890 + (262 + 40 - 890) * datang + Math.sin(datang * 3.14) * 60, 640 + (1120 - 640) * datang + Math.sin(datang * 6.28) * 90];
   return (
     <AbsoluteFill><Padang cam={cam} papan />
-      <Layer cam={cam} depth={1}><Setengah utuh x={570} y={540 + h * 2} s={0.86} r={Math.sin(t * 0.09) * 1.5} muka={<><Kepala f={t} nengok={-0.15 * lihat} lid={Math.max(0.3, blink(t, [14, 64]))} px={-0.05 - lihat * 0.6} py={0.5 + lihat * 0.3} /><Keringat f={t} o={0.95} /></>}
+      <Layer cam={cam} depth={1}><Setengah utuh x={570} y={540 + h * 2} s={0.86} r={Math.sin(t * 0.09) * 1.5} muka={<><Kepala f={t} nengok={-0.15 * lihat + 0.35 * lirik} lid={lirik > 0.3 ? 0.05 : Math.max(0.3, blink(t, [14, 64]))} px={-0.05 - lihat * 0.6 + lirik * 0.95} py={0.5 + lihat * 0.3 - lirik * 0.5} panic={lirik * 0.2} /><Keringat f={t} o={0.95} /></>}
         kiri={{ siku: [80, 1290], tuju: [330, 1250], tgn: 'tapak', cermin: true, putar: 6 }} kanan={{ siku: [1000, 1270], tuju: [872, 1130 - Math.abs(Math.sin(t * 0.07)) * 26], tgn: 'genggam', putar: -26 }}>
         <Meja /><Gelas x={985} y={1215} /><g transform="translate(700 1200)"><NasiPadang /><g transform="translate(-20 -120)"><Uap f={t} n={2} lebar={90} o={0.6} /></g></g></Setengah>
         {gelap < 0.5 && <G x={262} y={1206} s={0.52}><Lalat f={t} gosok={iv(t, [30, 38], [0, 1])} lid={0.34} px={0.5} py={0.2} /></G>}</Layer>
       {gelap > 0 && <AbsoluteFill style={{ background: '#080b1c', opacity: gelap * 0.8 }} />}
-      {gelap > 0.5 && <Layer cam={cam} depth={1}><G x={pos[0]} y={pos[1] - 62} s={0.52}>{datang < 0.99 && <ellipse cx={110} cy={0} rx={150} ry={130} fill="#ff3a1e" opacity={0.3} />}<g transform="translate(124 0)"><MataLalat rx={50} ry={57} lid={0.34} px={0.5} py={0.2} sisi={-1} /></g></G></Layer>}
+      {gelap > 0.5 && intip > 0 && <Layer cam={cam} depth={1}><G x={pos[0]} y={pos[1]} s={(0.54 - datang * 0.28) * intip} r={Math.sin(t * 0.3) * 6}><ellipse rx={400} ry={260} fill="#ff3a1e" opacity={0.2} /><ellipse rx={310} ry={190} fill="#ff3a1e" opacity={0.22} /><path d="M-60 -110C-140 -60 -150 80 -70 150Q0 200 70 150C150 80 140 -60 60 -110Q0 -140 -60 -110Z" fill="#2b2f3d" {...S} />{[-1, 1].map((q) => <g key={q} transform={`translate(${q * 150} -30) rotate(${q * 8})`}><MataLalat rx={112} ry={136} lid={0.2} px={datang > 0.05 ? -0.5 : -0.6} py={datang > 0.05 ? 0.6 : 0} marah={0.5} sisi={q < 0 ? -1 : 1} besar={1.2} /></g>)}<path d="M-50 120Q0 160 50 120" {...S} fill="none" /></G></Layer>}
       <Vignette /></AbsoluteFill>
   );
 };
@@ -72,7 +72,7 @@ export const S2: React.FC<P> = ({ len = 85, k }) => {
 /** 3A: mata lalat dekat banget, yang kepantul di matanya tangan kamu */
 export const S3A: React.FC<P> = ({ len = 45 }) => {
   const f = useCurrentFrame(), cam = kam(f, len, [0, 30, 1.0], [0, -10, 1.16]), l = iv(f, [8, 20], [0.62, 0.02]);
-  return <AbsoluteFill><Padang cam={cam} blur={16} /><Warnai c="#a7c48c" o={0.5} /><Layer cam={cam} depth={1}><G x={-10} y={1330} s={1.8} r={40}><path d="M0 0C-120 -300 -420 -520 -640 -420C-700 -260 -300 -20 0 0Z" fill="#dcebf2" fillOpacity={0.55} {...S} /></G><G x={1090} y={1330} s={1.8} r={-40} fx><path d="M0 0C-120 -300 -420 -520 -640 -420C-700 -260 -300 -20 0 0Z" fill="#dcebf2" fillOpacity={0.55} {...S} /></G><path d="M60 2200C60 1300 300 1120 540 1120S1020 1300 1020 2200Z" fill="#66707e" {...S} strokeWidth={15} /><path d="M820 2200C860 1500 800 1240 700 1160C900 1220 1020 1400 1020 2200Z" fill="#474f5c" /><G x={540} y={830} s={1.72} r={Math.sin(f * 0.12) * 2}><KepalaLalat f={f} lid={Math.max(l, blink(f, [44]))} px={Math.sin(f * 0.16) * 0.5} py={-0.1} besar={1.05} /></G></Layer><Vignette k={1.2} /></AbsoluteFill>;
+  return <AbsoluteFill><Bokeh f={f} cam={cam} a="#4f7f52" b="#cfd98a" c="#f4f3b0" /><Layer cam={cam} depth={1}><G x={-10} y={1330} s={1.8} r={40}><path d="M0 0C-120 -300 -420 -520 -640 -420C-700 -260 -300 -20 0 0Z" fill="#dcebf2" fillOpacity={0.55} {...S} /></G><G x={1090} y={1330} s={1.8} r={-40} fx><path d="M0 0C-120 -300 -420 -520 -640 -420C-700 -260 -300 -20 0 0Z" fill="#dcebf2" fillOpacity={0.55} {...S} /></G><path d="M60 2200C60 1300 300 1120 540 1120S1020 1300 1020 2200Z" fill="#66707e" {...S} strokeWidth={15} /><path d="M820 2200C860 1500 800 1240 700 1160C900 1220 1020 1400 1020 2200Z" fill="#474f5c" /><G x={540} y={830} s={1.72} r={Math.sin(f * 0.12) * 2}><KepalaLalat f={f} lid={Math.max(l, blink(f, [44]))} px={Math.sin(f * 0.16) * 0.5} py={-0.1} besar={1.05} /></G></Layer><Vignette k={1.2} /></AbsoluteFill>;
 };
 /** 3B: perbandingan: mata orang dapat 1 gambar, mata lalat 4 */
 const Gbr: React.FC<{ x: number; y: number; u: number; k: number }> = ({ x, y, u, k }) => <G x={x} y={y} s={k}><rect x={-88} y={-112} width={176} height={224} rx={16} fill="#fffaf0" {...S} /><clipPath id={`gb${Math.round(x)}${Math.round(y)}`}><rect x={-82} y={-106} width={164} height={212} rx={12} /></clipPath><g clipPath={`url(#gb${Math.round(x)}${Math.round(y)})`}><rect x={-90} y={66} width={180} height={60} fill="#d8b070" /><path d="M-90 66H90" {...S} strokeWidth={6} /><g transform={`translate(26 ${-100 + u * 96}) rotate(200) scale(1.15)`}><path d="M-13 90V14C-13 2 -20 -8 -21 -22L-24 -46C-25 -57 -14 -59 -11 -51C-12 -68 1 -71 2 -59C2 -74 15 -74 15 -60C17 -68 27 -65 26 -54L23 -28C28 -34 33 -42 39 -39C46 -35 40 -25 34 -17C27 -8 15 -2 13 14V90Z" fill={KULIT} {...S} strokeWidth={7} /></g></g></G>;
@@ -97,33 +97,26 @@ export const S4: React.FC<P> = ({ len = 95, k }) => {
       <svg viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}><defs><pattern id="sr" width={104} height={180} patternUnits="userSpaceOnUse"><path d="M0 30L52 0L104 30V90L52 120L0 90ZM52 120V180" fill="none" stroke="#7a1c18" strokeWidth={9} /></pattern><radialGradient id="srm"><stop offset="0.62" stopColor="#000" /><stop offset="1" stopColor="#fff" /></radialGradient><mask id="srk"><rect width={1080} height={1920} fill="url(#srm)" /></mask></defs><rect width={1080} height={1920} fill="url(#sr)" opacity={0.6} mask="url(#srk)" /></svg><Vignette k={1.1} /></AbsoluteFill>
   );
 };
-/** 5A: tangan makin dekat, kakinya ancang-ancang. Layar merah */
-export const S5A: React.FC<P> = ({ len = 75, k }) => {
-  const f = useCurrentFrame(), a = k?.['ancang-ancang'] ?? 48, cam = kam(f, len, [40, 20, 1.0], [-20, 0, 1.12]), j = iv(f, [a - 8, a + 2], [0, 1], back), u = iv(f, [0, len], [0, 1], masuk), o = iv(f, [a - 10, a - 6, len], [0, 1, 0.9]);
+/** 5: tangan makin dekat, kakinya ancang-ancang (layar merah), lalu loncat ke arah sebaliknya. Satu adegan nyambung */
+export const S5: React.FC<P> = ({ len = 135, k }) => {
+  const f = useCurrentFrame(), a = k?.['ancang-ancang'] ?? 57, L = k?.lompat ?? 86, h = L + 9, cam = kam(f, len, [40, 20, 1.0], [-20, 0, 1.08]);
+  const j = iv(f, [a - 10, a + 2], [0, 1], back), u = iv(f, [0, L], [0, 1], masuk), t = iv(f, [L, h], [0, 1], masuk), o = iv(f, [a - 10, a - 6, L - 2, L + 5], [0, 1, 0.92, 0]), v = iv(f, [L, L + 16], [0, 1], Easing.out(Easing.cubic)), q = iv(f, [L, L + 20], [0, 1], lurus);
+  const g = f >= h && f < h + 9 ? Math.sin(f * 2.4) * (h + 9 - f) * 1.8 : 0, d = iv(f, [L + 14, L + 24], [0, 1]), x = 530 - v * 150 + Math.sin(f * 0.15) * 14 * d, y = 1220 - v * 470 + Math.cos(f * 0.2) * 14 * d;
   return (
-    <Bahaya f={f} o={o}><Bokeh f={f} cam={cam} a="#5f8f86" b="#d9b98a" c="#f7e6b8" /><Layer cam={cam} depth={1}>
-      <path d="M-300 1240Q540 1180 1400 1240V2500H-300Z" fill={KULIT} {...S} strokeWidth={13} /><ellipse cx={600 - u * 60} cy={1236} rx={300 + u * 160} ry={34} fill="#5a2a12" opacity={0.25 + u * 0.3} />
-      <Tangan bahu={[1800, -420]} r={120} panjang={0.1} g={{ siku: [1420, -60], tuju: [1050 - u * 120, 230 + u * 320], tgn: 'tapak', putar: -14 }} />
-      <G x={530} y={1220 + (j > 0.5 ? Math.sin(f * 2.3) * 3 : 0)} s={1.42}><Lalat f={f} jongkok={j} lid={0.05} marah={j * 0.7} px={0.5} py={-0.7} belalai={0.2} /></G>
-      {j > 0.4 && [[210, 1180, -30], [760, 1190, 24]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`} opacity={0.6 + Math.sin(f * 0.9) * 0.4}><path d="M0 0V-64M-34 6L-56 -44M34 6L56 -44" {...S} strokeWidth={22} /><path d="M0 0V-64M-34 6L-56 -44M34 6L56 -44" stroke="#ffd24a" strokeWidth={11} strokeLinecap="round" /></g>)}</Layer><Vignette k={1.2} /></Bahaya>
-  );
-};
-/** 5B: loncat ke arah sebaliknya, tangannya nepok angin */
-export const S5B: React.FC<P> = ({ len = 45, k }) => {
-  const f = useCurrentFrame(), a = 3, h = 12, cam = kam(f, len, [30, 20, 1.02], [-30, 0, 1.1]), v = iv(f, [a, a + 16], [0, 1], Easing.out(Easing.cubic)), u = iv(f, [0, h], [0, 1], masuk), P0: Pt = [600, 1190], x = P0[0] - v * 190, y = P0[1] - Math.sin(v * 2.0) * 500, p = iv(f, [a, a + 18], [0, 1], lurus), g = f >= h && f < h + 9 ? Math.sin(f * 2.4) * (h + 9 - f) * 1.8 : 0; void k;
-  return (
-    <AbsoluteFill><Bokeh f={f} cam={cam} a="#5f8f86" b="#d9b98a" c="#f7e6b8" /><Layer cam={cam} depth={1}><g transform={`translate(0 ${g})`}><path d="M-300 1240Q540 1180 1400 1240V2500H-300Z" fill={KULIT} {...S} strokeWidth={13} />
-      <path d="M560 1000C520 700 380 560 180 640" pathLength={1} strokeDasharray={`${p} 2`} fill="none" stroke="none" />{range(8).map((i) => { const q = i / 7.5; return q < p && <circle key={i} cx={P0[0] - 20 - q * 190} cy={P0[1] - 80 - Math.sin(q * 2) * 440} r={13} fill="#ffd24a" {...S} strokeWidth={6} />; })}
-      <Bintang x={700} y={1130} k={iv(f, [h, h + 3, h + 9, h + 12], [0, 1.1, 1, 0])} s={1.2} />
-      <Tangan bahu={[1800, -100]} r={112} panjang={0.1} g={{ siku: [1420, 420], tuju: [1010 - u * 160, 700 + u * 360], tgn: 'tapak', putar: -10 }} />
-      <G x={x + Math.sin(f * 0.15) * 14} y={y + Math.cos(f * 0.2) * 14} s={0.98} r={-20 + v * 12}><Lalat f={f} terbang={1} lid={iv(f, [18, 26], [0, 0.45])} px={0.6} py={0.5} /></G></g></Layer><Vignette /></AbsoluteFill>
+    <Bahaya f={f} o={o}><Bokeh f={f} cam={cam} a="#5f8f86" b="#d9b98a" c="#f7e6b8" /><Layer cam={cam} depth={1}><g transform={`translate(0 ${g})`}>
+      <path d="M-300 1240Q540 1180 1400 1240V2500H-300Z" fill={KULIT} {...S} strokeWidth={13} /><ellipse cx={600 + t * 180} cy={1236} rx={300 + u * 160 - t * 200} ry={34} fill="#5a2a12" opacity={0.25 + u * 0.3} />
+      {f >= L && range(8).map((i) => { const w = i / 7.5; return w < q && <circle key={i} cx={560 - w * 150} cy={1130 - Math.sin(w * 1.5) * 330} r={13} fill="#ffd24a" {...S} strokeWidth={6} />; })}
+      <Bintang x={760} y={1130} k={iv(f, [h, h + 3, h + 9, h + 12], [0, 1.1, 1, 0])} s={1.2} />
+      <Tangan bahu={[1800, -420 + t * 320]} r={116} panjang={0.1} g={{ siku: [1420, -60 + t * 480], tuju: [1050 - u * 100 - t * 70, 230 + u * 290 + t * 540], tgn: 'tapak', putar: -14 + t * 4 }} />
+      <G x={x} y={y + (j > 0.5 && f < L ? Math.sin(f * 2.3) * 3 : 0)} s={1.4 - v * 0.42} r={-Math.sin(v * 3.14) * 22 - v * 8}><Lalat f={f} jongkok={f < L ? j : 0} terbang={f < L ? 0 : 1} lid={iv(f, [L + 16, L + 24], [0.05, 0.45])} marah={j * 0.7 * (1 - v)} px={0.5} py={-0.7 + d * 1.2} belalai={0.2} /></G>
+      {j > 0.4 && f < L && [[210, 1180, -30], [790, 1190, 24]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`} opacity={0.6 + Math.sin(f * 0.9) * 0.4}><path d="M0 0V-64M-34 6L-56 -44M34 6L56 -44" {...S} strokeWidth={22} /><path d="M0 0V-64M-34 6L-56 -44M34 6L56 -44" stroke="#ffd24a" strokeWidth={11} strokeLinecap="round" /></g>)}</g></Layer><Vignette k={1.1} /></Bahaya>
   );
 };
 /** 6A: diusir */
 export const S6A: React.FC<P> = ({ len = 60, k }) => {
   const f = useCurrentFrame(), a = k?.usir ?? 34, cam = kam(f, len, [30, 20, 1.0], [-20, 10, 1.09]), o = iv(f, [a - 10, a - 2], [0, 1]), w = Math.sin((f - a) * 0.55) * 16 * o, v = iv(f, [a + 2, a + 18], [0, 1], masuk);
   return (
-    <AbsoluteFill><Nyerong d={12} z={1.1}><Padang cam={cam} blur={6} /></Nyerong><Layer cam={cam} depth={1}>
+    <AbsoluteFill><Nyerong d={12} z={1.1}><Yard f={f} cam={cam} blur={6} /></Nyerong><Layer cam={cam} depth={1}>
       <Setengah utuh x={400} y={560} s={0.86} r={2} muka={<><Kepala f={f} nengok={0.5} lid={Math.max(0.36, blink(f, [16]))} px={0.7} py={0.3 - v * 0.8} /><Keringat f={f} o={0.8} /></>} kanan={{ siku: [800, 1230], tuju: [830 + w * 2.4, 960], tgn: 'buka', putar: w }}><Meja /><g transform="translate(330 1200)"><NasiPadang /></g></Setengah>
       <G x={900 + Math.sin(f * 0.2) * 24 + v * 420} y={690 + Math.cos(f * 0.26) * 26 - v * 460} s={0.55} r={-v * 24} fx={v < 0.05}><Lalat f={f} terbang={1} lid={0.3} px={0.5} /></G>
       {o > 0.5 && [-1, 1].map((s) => <path key={s} d={`M${850 + s * 130} 760q${s * 26} 50 0 104`} {...S} stroke="#fffaf0" strokeWidth={12} fill="none" opacity={0.8} />)}</Layer><Vignette /></AbsoluteFill>
@@ -134,9 +127,9 @@ const Jam: React.FC<{ x: number; y: number; u: number }> = ({ x, y, u }) => <g t
 export const S6B: React.FC<P> = ({ len = 60, k }) => {
   const f = useCurrentFrame(), a = k?.balik ?? 38, cam = kam(f, len, [-20, 0, 1.06], [20, -20, 1.2]), u = iv(f, [2, (k?.semenit ?? 20) + 8], [0, 1], lurus), v = iv(f, [a - 14, a + 8], [0, 1], io), d = v >= 1, m = iv(f, [a + 2, a + 10], [0, 1]);
   return (
-    <AbsoluteFill><Padang cam={cam} blur={9} /><Layer cam={cam} depth={0.8}><Jam x={850} y={330} u={Math.min(1, u)} /></Layer><Layer cam={cam} depth={1}>
+    <AbsoluteFill><Yard f={f + 90} cam={cam} blur={8} /><Layer cam={cam} depth={0.8}><Jam x={850} y={330} u={Math.min(1, u)} /></Layer><Layer cam={cam} depth={1}>
       <Setengah utuh x={500} y={690} s={1.06} r={m * -2} muka={<><Kepala f={f} lid={d ? 0.42 : Math.max(0.3, blink(f, [10]))} px={0.5 * (1 - m)} py={0.2 + m * 0.6} /><Keringat f={f} o={0.8} /></>}><Meja y={1330} /></Setengah>
-      <G x={1200 - v * 690 + Math.sin(v * 9) * 60 * (1 - v)} y={300 + v * 462 + (d ? 0 : Math.sin(f * 0.4) * 16)} s={0.42} fx><Lalat f={f} terbang={d ? 0 : 1} gosok={d ? 1 : 0} lid={d ? 0.42 : 0.2} px={0.4} /></G></Layer><Vignette /></AbsoluteFill>
+      <G x={1200 - v * 690 + Math.sin(v * 9) * 60 * (1 - v)} y={300 + v * 494 + (d ? 0 : Math.sin(f * 0.4) * 16)} s={0.34} fx><Lalat f={f} terbang={d ? 0 : 1} gosok={d ? 1 : 0} lid={d ? 0.42 : 0.2} px={0.4} /></G></Layer><Vignette /></AbsoluteFill>
   );
 };
 /** 7: bukan dendam (dicoret), ternyata laper */
@@ -155,21 +148,16 @@ export const S7: React.FC<P> = ({ len = 95, k }) => {
 /** kulit dari dekat, keringatnya isi garam dan protein */
 const Kulit: React.FC<{ y?: number }> = ({ y = 1190 }) => <g><path d={`M-300 ${y + 40}Q540 ${y - 40} 1400 ${y + 40}V2600H-300Z`} fill={KULIT} {...S} strokeWidth={14} /><path d={`M-300 ${y + 260}Q540 ${y + 180} 1400 ${y + 260}V2600H-300Z`} fill="#b57846" /><path d={`M-300 ${y + 470}Q540 ${y + 390} 1400 ${y + 470}V2600H-300Z`} fill="#a3653a" />{range(8).map((i) => <path key={i} d={`M${20 + i * 150} ${y + 20 - Math.sin((i / 7) * 3.14) * 34}C${10 + i * 150} ${y - 90} ${40 + i * 150} ${y - 170} ${90 + i * 150} ${y - 210 - (i % 3) * 30}`} {...S} strokeWidth={9} fill="none" opacity={0.75} />)}{range(12).map((i) => <ellipse key={i} cx={(i * 211) % 1080} cy={y + 90 + ((i * 97) % 200)} rx={15} ry={6} fill="#8f5630" opacity={0.6} />)}</g>;
 const Buih: React.FC<{ x: number; y: number; s: number; children?: React.ReactNode }> = ({ x, y, s, children }) => <G x={x} y={y} s={s}><path d="M0 -330C90 -190 190 -90 190 30A190 170 0 0 1 -190 30C-190 -90 -90 -190 0 -330Z" fill="#9adcf5" fillOpacity={0.9} {...S} strokeWidth={13} />{children}<path d="M-138 30Q-138 -50 -84 -126M-120 88q10 26 34 42" stroke="#fff" strokeWidth={18} fill="none" strokeLinecap="round" /></G>;
-export const S8A: React.FC<P> = ({ len = 85, k }) => {
-  const f = useCurrentFrame(), a = k?.garam ?? 28, b = k?.['protein-nya'] ?? 42, cam = kam(f, len, [-20, 30, 1.0], [20, 0, 1.1]), n = iv(f, [0, 12], [0.3, 1], back), p = pop(f, a - 3), q = pop(f, b - 3);
+/** 8: isi keringat, lalu dua tetes jadi satu dan lalatnya nyicipin pakai kaki; rasanya jalan dari kaki ke kepala */
+export const S8: React.FC<P> = ({ len = 124, k }) => {
+  const f = useCurrentFrame(), gr = k?.garam ?? 26, pr = k?.['protein-nya'] ?? 42, m0 = (k?.dan ?? 71) - 6, b = k?.kaki ?? 104, a = Math.max(m0 + 18, k?.nyicipinnya ?? 81), cam = kam(f, len, [-20, 20, 1.0], [20, 0, 1.08]), n = iv(f, [0, 12], [0.3, 1], back), p = pop(f, gr - 3), q = pop(f, pr - 3);
+  const m = iv(f, [m0, m0 + 14], [0, 1], io), c = iv(f, [a - 2, a + 8], [0, 1], io), r = iv(f, [b - 12, b], [0, 1]), jl: Pt[] = [[786, 1173], [666, 1105], [575, 1071], [604, 1001], [661, 952]], sk = (1.16 - m * 0.5) * n, by = 1010 + m * 126;
   return (
-    <AbsoluteFill style={{ background: '#e8b98a' }}><Bokeh f={f} cam={cam} a="#e8875f" b="#f6d2a0" c="#fff0c8" /><Layer cam={cam} depth={1}><Kulit />
-      <Buih x={300} y={1010 + Math.sin(f * 0.1) * 6} s={1.16 * n}>{range(7).map((i) => <g key={i} transform={`translate(${[-70, 10, 78, -30, 52, -88, 0][i]} ${[70, 96, 60, 10, -14, 0, -84][i] + Math.sin(f * 0.12 + i) * 9}) rotate(${i * 25 + f * 0.6}) scale(${p})`} {...S} strokeWidth={7}><rect x={-25} y={-25} width={50} height={50} rx={5} fill="#fff" /><path d="M-25 -5H5V25" fill="none" strokeWidth={4} opacity={0.5} /></g>)}</Buih>
-      <Buih x={780} y={1020 + Math.cos(f * 0.1) * 6} s={1.16 * n}>{range(5).map((i) => <g key={i} transform={`translate(${[-66, 60, 0, -50, 46][i]} ${[78, 70, 10, -30, -56][i] + Math.cos(f * 0.12 + i) * 9}) rotate(${i * 50 + Math.sin(f * 0.1) * 14}) scale(${q})`} {...S} strokeWidth={7}><path d="M-34 0C-34 -26 -6 -26 0 -8S34 10 34 -14" fill="none" strokeWidth={26} /><path d="M-34 0C-34 -26 -6 -26 0 -8S34 10 34 -14" fill="none" stroke="#e8627a" strokeWidth={13} /></g>)}</Buih>
-      <G x={300} y={520} s={p} r={-4}><rect x={-170} y={-70} width={340} height={130} rx={26} fill="#fffaf0" {...S} /><Teks x={0} y={28} s={92} c="#3f8a78">garam</Teks></G><G x={780} y={520} s={q} r={4}><rect x={-190} y={-70} width={380} height={130} rx={26} fill="#fffaf0" {...S} /><Teks x={0} y={28} s={92} c="#d83f5c">protein</Teks></G></Layer><Vignette /></AbsoluteFill>
-  );
-};
-/** 8B: nyicipin pakai kaki, rasanya jalan dari kaki ke kepala */
-export const S8B: React.FC<P> = ({ len = 70, k }) => {
-  const f = useCurrentFrame(), b = k?.kaki ?? 48, a = k?.nyicipinnya ?? 16, cam = kam(f, len, [-30, 10, 1.0], [30, 0, 1.12]), c = iv(f, [a - 4, a + 8], [0, 1], io), r = iv(f, [b - 14, b], [0, 1]), jl: Pt[] = [[786, 1173], [666, 1105], [575, 1071], [604, 1001], [661, 952]];
-  return (
-    <AbsoluteFill><Bokeh f={f} cam={cam} a="#e8875f" b="#f6d2a0" c="#fff0c8" /><Layer cam={cam} depth={1}><Kulit y={1200} /><Buih x={860} y={1140} s={0.62} />
-      <G x={500} y={1196} s={1.3}><Lalat f={f} cicip={c} lid={r > 0.6 ? 0.2 : 0.15} pejam={r > 0.8 ? 1 : 0} px={0.6} py={0.7} belalai={0.1} /></G>
+    <AbsoluteFill><Bokeh f={f} cam={cam} a="#e8875f" b="#f6d2a0" c="#fff0c8" /><Layer cam={cam} depth={1}><Kulit y={1194} />
+      {m < 1 && <Buih x={300 + m * 560} y={by + Math.sin(f * 0.1) * 6 * (1 - m)} s={sk}>{range(7).map((i) => <g key={i} transform={`translate(${[-70, 10, 78, -30, 52, -88, 0][i]} ${[70, 96, 60, 10, -14, 0, -84][i] + Math.sin(f * 0.12 + i) * 9}) rotate(${i * 25 + f * 0.6}) scale(${p})`} {...S} strokeWidth={7}><rect x={-25} y={-25} width={50} height={50} rx={5} fill="#fff" /><path d="M-25 -5H5V25" fill="none" strokeWidth={4} opacity={0.5} /></g>)}</Buih>}
+      <Buih x={780 + m * 80} y={by + Math.cos(f * 0.1) * 6 * (1 - m)} s={sk}>{range(5).map((i) => <g key={i} transform={`translate(${[-66, 60, 0, -50, 46][i]} ${[78, 70, 10, -30, -56][i] + Math.cos(f * 0.12 + i) * 9}) rotate(${i * 50 + Math.sin(f * 0.1) * 14}) scale(${q})`} {...S} strokeWidth={7}><path d="M-34 0C-34 -26 -6 -26 0 -8S34 10 34 -14" fill="none" strokeWidth={26} /><path d="M-34 0C-34 -26 -6 -26 0 -8S34 10 34 -14" fill="none" stroke="#e8627a" strokeWidth={13} /></g>)}{m >= 1 && range(7).map((i) => <g key={i} transform={`translate(${[-70, 10, 78, -30, 52, -88, 0][i]} ${[70, 96, 60, 10, -14, 0, -84][i] + Math.sin(f * 0.12 + i) * 9}) rotate(${i * 25 + f * 0.6}) scale(.62)`} {...S} strokeWidth={7}><rect x={-25} y={-25} width={50} height={50} rx={5} fill="#fff" /><path d="M-25 -5H5V25" fill="none" strokeWidth={4} opacity={0.5} /></g>)}</Buih>
+      {m < 1 && <g opacity={1 - m}><G x={300} y={520} s={p} r={-4}><rect x={-170} y={-70} width={340} height={130} rx={26} fill="#fffaf0" {...S} /><Teks x={0} y={28} s={92} c="#3f8a78">garam</Teks></G><G x={780} y={520} s={q} r={4}><rect x={-190} y={-70} width={380} height={130} rx={26} fill="#fffaf0" {...S} /><Teks x={0} y={28} s={92} c="#d83f5c">protein</Teks></G></g>}
+      {m > 0 && <G x={-420 + iv(f, [m0 + 2, m0 + 16], [0, 1], Easing.out(Easing.cubic)) * 920} y={1196 - Math.abs(Math.sin((f - m0) * 0.7)) * 14 * (1 - c) * (f < m0 + 16 ? 1 : 0)} s={1.3}><Lalat f={f} cicip={c} lid={0.15} pejam={r > 0.8 ? 1 : 0} px={0.6} py={0.7} belalai={0.1} /></G>}
       {c > 0.9 && range(3).map((i) => { const v = ((f * 0.045 + i / 3) % 1) * 3.999, n = Math.floor(v), q = v - n, p = jl[n], z = jl[n + 1]; return <circle key={i} cx={p[0] + (z[0] - p[0]) * q} cy={p[1] + (z[1] - p[1]) * q} r={20 + Math.sin(f * 0.5) * 4} fill="#ffd24a" {...S} strokeWidth={7} />; })}
       {r > 0.5 && range(3).map((i) => { const u = ((f - b) * 0.028 + i / 3 + 1) % 1; return <path key={i} transform={`translate(${670 + (i - 1) * 90 + Math.sin(f * 0.1 + i) * 14} ${700 - u * 260}) scale(${0.8 + u * 0.6})`} opacity={Math.sin(u * 3.14)} d="M0 34C-60 -6 -44 -52 -14 -46Q-2 -42 0 -28Q2 -42 14 -46C44 -52 60 -6 0 34Z" fill="#e0483a" {...S} />; })}</Layer><Vignette /></AbsoluteFill>
   );
@@ -190,7 +178,7 @@ export const S9: React.FC<P> = ({ len = 95, k }) => {
 const Bidik: React.FC<{ x: number; y: number; c: string; k: number; f: number }> = ({ x, y, c, k, f }) => k > 0 ? <G x={x} y={y} s={k} r={f * 0.8}>{[INK, c].map((w, i) => <g key={w} fill="none" stroke={w} strokeWidth={i ? 18 : 34} strokeLinecap="round"><circle r={190} /><path d="M0 -240V-140M0 240V140M-240 0H-140M240 0H140" /></g>)}</G> : null;
 /** 10: jangan bidik lalatnya, bidik arah kaburnya */
 export const S10: React.FC<P> = ({ len = 110, k }) => {
-  const f = useCurrentFrame(), a = k?.lalatnya ?? 26, b = k?.arah ?? 58, h = Math.min((k?.kaburnya ?? 74) + 6, len - 24), cam = kam(f, len, [30, 20, 1.0], [-20, 0, 1.08]), x = iv(f, [a, a + 8], [0, 1]), hil = iv(f, [b - 14, b - 8], [1, 0]), p = iv(f, [b - 8, b + 6], [0, 1]), t = iv(f, [h - 10, h - 5, h], [0, -0.12, 1], masuk), v = iv(f, [h - 7, h], [0, 1], lurus), kena = f >= h, g = kena && f < h + 10 ? Math.sin(f * 2.4) * (h + 10 - f) * 1.8 : 0, lepas = iv(f, [h + 9, h + 18], [0, 1], io);
+  const f = useCurrentFrame(), a = k?.lalatnya ?? 26, b = a + 15, h = k?.kaburnya ?? 75, cam = kam(f, len, [30, 20, 1.0], [-20, 0, 1.08]), x = iv(f, [a, a + 8], [0, 1]), hil = iv(f, [b - 5, b], [1, 0]), p = iv(f, [b, b + 14], [0, 1]), t = iv(f, [h - 10, h - 5, h], [0, -0.12, 1], masuk), v = iv(f, [h - 7, h], [0, 1], lurus), kena = f >= h, g = kena && f < h + 10 ? Math.sin(f * 2.4) * (h + 10 - f) * 1.8 : 0, lepas = iv(f, [h + 4, h + 12], [0, 1], io);
   const L: Pt = [760, 1190], T: Pt = [330, 1010], j = iv(f, [h - 16, h - 8], [0, 1]);
   return (
     <AbsoluteFill><Nyerong d={-10} z={1.1}><RuangTamu f={f} cam={cam} blur={7} /></Nyerong><Layer cam={cam} depth={1}><g transform={`translate(0 ${g})`}><Meja y={1140} />
@@ -216,7 +204,7 @@ export const S11A: React.FC<P> = ({ len = 60, k }) => {
 export const S11B: React.FC<P> = ({ len = 75, k }) => {
   const f = useCurrentFrame(), a = k?.lawan ?? 46, cam = kam(f, len, [-30, 10, 1.0], [20, 0, 1.1]), v = iv(f, [a, a + 24], [0, 1], masuk), g = Math.sin(f * 1.7) * 7;
   return (
-    <AbsoluteFill><Padang cam={{ ...cam, x: cam.x - f * 0.8 }} blur={12} /><Warnai c="#bfe0f2" o={0.4} /><Layer cam={cam} depth={1}><Meja y={1240} /><G x={1010} y={1300} s={1.3}><Kipas a={f * 36} cepat={1} nyala r={-4} /></G>
+    <AbsoluteFill><Bokeh f={f * 3} cam={{ ...cam, x: cam.x - f * 0.8 }} a="#5fa9c9" b="#cfeaf0" c="#ffffff" /><Layer cam={cam} depth={1}><Meja y={1240} /><G x={1010} y={1300} s={1.3}><Kipas a={f * 36} cepat={1} nyala r={-4} /></G>
       {range(11).map((i) => { const u = (f * 0.052 + i * 0.193) % 1, y = 420 + ((i * 173) % 760); return <path key={i} d={`M${860 - u * 1150} ${y}h${180 + (i % 3) * 70}${i % 3 === 0 ? 'q50 0 50 -30t-34 -28' : ''}`} transform={i % 3 === 0 ? `translate(${2 * (860 - u * 1150) + 200} 0) scale(-1 1)` : undefined} stroke="#fff" strokeWidth={i % 2 ? 10 : 15} strokeLinecap="round" fill="none" opacity={0.85 * Math.sin(u * 3.14)} />; })}
       <G x={400 + Math.sin(f * 0.12) * 34 + g - v * 1000} y={940 + Math.cos(f * 0.21) * 22 - v * 330} s={1.24} r={-14 + g * 0.5 - v * 300}><Lalat f={f} terbang={1} lid={0.1} marah={0.8} pejam={f % 26 < 13 || v > 0 ? 1 : 0} px={0.8} belalai={0.6} /></G>
       {v === 0 && range(3).map((i) => { const u = (f * 0.06 + i / 3) % 1; return <Tetes key={i} x={540 - u * 300} y={610 - Math.sin(u * 3.14) * 60 + i * 20} s={0.9} o={1 - u} />; })}</Layer><Vignette /></AbsoluteFill>
@@ -236,7 +224,7 @@ export const S13A: React.FC<P> = ({ len = 90, k }) => {
   return <AbsoluteFill><Tenang f={m ? a : f} cam={kam(f, len, [-40, 10, 1.05], [-90, 0, 1.18])} a={putar} cepat={f < a ? 1 : 1 - q} mati={m} lega={1 - m} /><AbsoluteFill style={{ background: '#0a1030', opacity: kedip * 0.62 }} /><Vignette k={1 + m * 0.3} /></AbsoluteFill>;
 };
 /** 13B: gelap, keringetan, ada mata merah mendekat. Lampu nyala lagi persis di frame pertama film */
-export const S13B: React.FC<P> = ({ len = 70, k }) => {
-  const f = useCurrentFrame(), a = Math.min(k?.terus ?? 40, len - 16), T = f - len + 1, d = iv(f, [6, len - 14], [0, 1], io), s = len - 9, g = f < s ? 1 : f < s + 2 ? 0.2 : f < s + 4 ? 1 : f < s + 5 ? 0.3 : 0; void a;
-  return <Makan t={T} gelap={g} datang={d} />;
+export const S13B: React.FC<P> = ({ len = 66, k }) => {
+  const f = useCurrentFrame(), s = len - 17, a = Math.min(k?.terus ?? 32, s - 14), g = f < s ? 1 : f < s + 2 ? 0.2 : f < s + 4 ? 1 : f < s + 5 ? 0.3 : 0;
+  return <Makan t={f - len + 1} gelap={g} intip={iv(f, [6, 14], [0, 1], back)} lirik={iv(f, [14, 19, s - 3, s], [0, 1, 1, 0])} datang={iv(f, [a, s - 1], [0, 1], io)} />;
 };
