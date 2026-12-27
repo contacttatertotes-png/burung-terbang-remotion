@@ -62,8 +62,7 @@ export const S1B: React.FC<P> = ({ len = 45 }) => {
     <AbsoluteFill><Miring r={-5 + f * 0.05}>
       <KasurAtas cam={cam} selimut={<>
         <clipPath id="atasSelimut"><path d="M130 896Q540 826 950 896H1300V2100H-200V896Z" /></clipPath><g clipPath="url(#atasSelimut)" opacity={0.999}><Tubuh inti={[]} belakang={tgn} /></g>
-        <ellipse cx={540} cy={1240} rx={230} ry={60} fill="#1b1530" opacity={0.45} /><G x={540} y={1262} s={0.8}><KucingDuduk belakang f={f} miring={Math.sin(f * 0.1) * 3} /></G>
-        <Bunyi x={540} y={680} r={-90} f={f} s={0.62} />
+        <ellipse cx={540} cy={1250} rx={158} ry={40} fill="#1b1530" opacity={0.45} /><G x={540} y={1262} s={0.8}><KucingDuduk belakang f={f} miring={Math.sin(f * 0.1) * 3} /></G>
       </>}>
         <Tubuh depan={tgn} inti={[{ d: 'M470 560H610V760H470Z', c: KULIT.c }, { d: 'M470 660C400 690 320 700 290 760V1080H790V760C760 700 680 690 610 660Z', c: KAOS.c }]}><path d="M462 664Q540 730 618 664" stroke={INK} strokeWidth={17} fill="none" /><path d="M462 664Q540 730 618 664" stroke={KAOS.l} strokeWidth={8} fill="none" /></Tubuh>
         <G x={540} y={420} s={0.72}><Kepala lid={0.45 + blink(f, [20]) * 0.5} marah={0.7} px={0} py={0.5 + 0.4 * m} f={f} /></G>
@@ -325,11 +324,11 @@ export const S12A: React.FC<P> = ({ len = 70 }) => {
 };
 /** 12B: kucing dongak dan ngeong ke kamu di dapur */
 export const S12B: React.FC<P> = ({ len = 52, k }) => {
-  const f = useCurrentFrame(), a = k?.manusia ?? 30, cam = kam(f, len, [-60, 60, 1.12], [40, 10, 1]), m = buka(f, [2, 18], [a, a + 18]);
+  const f = useCurrentFrame(), a = k?.manusia ?? 30, cam = kam(f, len, [-20, 50, 1.08], [20, 10, 1]), m = buka(f, [2, 18], [a, a + 18]);
   return (
     <AbsoluteFill><Miring r={3}><Dapur f={f} cam={cam} blur={5} />
-      <Layer cam={cam} depth={0.9}><Shadow x={770} y={1236} rx={180} ry={24} /><G x={770} y={1226} s={0.98}><Orang f={f} miring={-12} nunduk={-12} muka={{ px: -0.9, py: 0.8, lid: 0.15, panic: 0.12 }} tangan={[{ siku: [-206, -440], tuju: [-112, -452], tgn: 'genggam', putar: 24 }, { siku: [212, -452], tuju: [150, -350], tgn: 'kepal', putar: -14 }]} alat={<g stroke={INK} strokeWidth={10} strokeLinejoin="round"><path d="M-170 -500H-26L-48 -424H-148Z" fill="#c9452f" /><path d="M-170 -500Q-98 -548 -26 -500Z" fill="#b98a4e" /></g>} /></G></Layer>
-      <Layer cam={cam} depth={1.06}><Shadow x={320} y={1300} rx={270} ry={34} /><G x={320} y={1290} s={1.16}><KucingDuduk f={f} miring={9 + Math.sin(f * 0.12) * 2} px={0.75} py={-0.9} pupil={0.85} ngeong={m} lid={blink(f, [24])} /></G><Bunyi x={520} y={640} r={-24} f={f} s={0.8} /></Layer></Miring><Vignette /></AbsoluteFill>
+      <Layer cam={cam} depth={0.9}><Shadow x={800} y={1236} rx={180} ry={24} /><G x={800} y={1226} s={0.96}><Orang f={f} miring={-12} nunduk={-12} muka={{ px: -0.9, py: 0.8, lid: 0.15, panic: 0.12 }} tangan={[{ siku: [-206, -440], tuju: [-112, -452], tgn: 'genggam', putar: 24 }, { siku: [212, -452], tuju: [150, -350], tgn: 'kepal', putar: -14 }]} alat={<g stroke={INK} strokeWidth={10} strokeLinejoin="round"><path d="M-170 -500H-26L-48 -424H-148Z" fill="#c9452f" /><path d="M-170 -500Q-98 -548 -26 -500Z" fill="#b98a4e" /></g>} /></G></Layer>
+      <Layer cam={cam} depth={1.06}><Shadow x={350} y={1300} rx={250} ry={34} /><G x={350} y={1290} s={1.06}><KucingDuduk f={f} miring={9 + Math.sin(f * 0.12) * 2} px={0.75} py={-0.9} pupil={0.85} ngeong={m} lid={blink(f, [24])} /></G><Bunyi x={560} y={680} r={-24} f={f} s={0.7} /></Layer></Miring><Vignette /></AbsoluteFill>
   );
 };
 /** 13A: ngeong ke pojok */

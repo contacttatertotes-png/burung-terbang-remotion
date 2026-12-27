@@ -8,7 +8,7 @@ export const BOARD: Panel[] = [
   p('1A', 1, S.S1A, 'Kamar, jam 2 malam', 9, [['Jam dua malam', "It's 2 a.m."]], 0, 'Close-up depan, zoom masuk', 'Kucing ngeong ke kamera, jam merah kedip', 'Ngeong keras, jangkrik, detik jam', 'Sambungan dari 13C (looping)'),
   p('1B', 1, S.S1B, 'Kasur dari atas', 10, [['kucing kamu', 'and your cat'], ['ngeong terus', "won't stop meowing"]], 1, 'Tegak dari atas, miring', 'Kucing duduk di dada, ngadep muka kamu', 'Ngeong bertubi, kasur berderit'),
   p('1C', 1, S.S1C, 'Kamar', 14, [['Kamu tanya kenapa', 'You ask it why']], 0, 'Dari balik kepala kucing, geser', 'Kamu duduk, dua tangan bertanya', 'Selimut kesibak'),
-  p('1D', 1, S.S1D, 'Kamar', 28, [['jawabnya cuma', 'and all it says is'], ['Meong', 'Meow']], 1, 'Close-up ekstrem, miring, zoom masuk', 'Muka datar, mulut buka sedikit di kata meong', 'Hening, lalu meong pendek'),
+  p('1D', 1, S.S1D, 'Kamar', 37, [['jawabnya cuma', 'and all it says is'], ['Meong', 'Meow']], 1, 'Close-up ekstrem, miring, zoom masuk', 'Muka datar, mulut buka sedikit di kata meong', 'Hening, lalu meong pendek'),
   p('2A', 2, S.S2A, 'Kamar, mood merah', 16, [['Kamu kesel', "You're so annoyed"]], 0, 'Close-up, zoom cepat', 'Mata kedutan, urat kesel muncul', 'Geraman pelan, gitar tegang pendek'),
   p('2B', 2, S.S2B, 'Ruang tamu', 24, [['jadi kamu ajarin dia ngomong', 'you teach it to talk']], 0, 'Wide, geser kanan', 'Kamu nunjuk huruf A I U E O, kucing duduk di bangku', 'Ketukan tongkat di papan'),
   p('3A', 3, S.S3A, 'Ruang tamu, kilat merah', 12, [['Jangan', "Don't bother"], ['soalnya sampai pagi pun', 'even by morning']], 0, 'Close-up miring, guncang', 'Layar merah bahaya, jari nunjuk, kucing natap kosong', 'Alarm pendek, rekaman berhenti'),
