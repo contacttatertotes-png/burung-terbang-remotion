@@ -39,6 +39,7 @@ Baca sampai habis sebelum mulai episode, dan cek lagi sebelum setiap kiriman. Ka
 | Hampir semua muka dan adegan tampak lurus dari depan, tidak seperti referensi | Tambah sudut nyerong: `nengok` di kepala, `serong` di badan, `Nyerong` di latar |
 | Karakter digambar ulang jadi lebih realistis supaya mirip referensi | Ditolak. Karakter dan gaya lama tetap, cuma sudutnya yang ditambah |
 | Tangan cacat: jari seperti sosis ditumpuk, jempol tidak jelas, pergelangan patah, mengepal padahal lagi ngelap | Pakai `tgn`: `genggam` (pegang batang), `tapak` (nekan, ngelap, istirahat di lutut), `bawah` (menyangga kertas, jempolnya digambar di atas kertas), `Tadah` di `src/kakiseribu/Tangan.tsx` (telapak menengadah). Zoom semua tangan di awal, tengah, dan akhir adegan sebelum kirim |
+| Badan penuh berdiri nyerong atau bersila: kaki buntung, lutut kotak, siku benjol (ditolak dua kali) | Pakai setengah badan dekat (`Separo`, atau `Bust` + `Kepala nengok`), bagian bawah ditutup benda yang wajar: meja, pagar tanaman, kasur |
 | Organ cacat: badan terpotong melayang, siku lancip, pergelangan kotak | Gambar badan sampai kaki, lihat tiap adegan yang ada orangnya di ukuran besar sebelum kirim |
 
 ## Dari produksi 2Ddua (episode lebah)

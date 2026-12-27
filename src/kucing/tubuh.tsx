@@ -144,7 +144,7 @@ export const tangan = (jenis: JenisTangan, [x, y]: Pt, sudut: number, s = 1.6, c
 };
 export type Lengan = { siku: Pt; tuju: Pt; tgn?: JenisTangan; putar?: number; cermin?: boolean; /** panjang lengan baju 0-1 */ panjang?: number };
 /** lengan orang: bahu ke pergelangan, dengan lengan baju */
-export const lengan = (bahu: Pt, g: Lengan, baju: Warna, sisi: 1 | -1, o: { r?: number; panjang?: number; s?: number; kulit?: Warna; mulai?: number } = {}): Anggota => {
+export const lengan = (bahu: Pt, g: Lengan, baju: Warna, sisi: 1 | -1, o: { r?: number; panjang?: number; s?: number; kulit?: Warna; mulai?: number; /** kelengkungan siku */ R?: number } = {}): Anggota => {
   const r = o.r ?? 30, arah = (Math.atan2(g.tuju[1] - g.siku[1], g.tuju[0] - g.siku[0]) * 180) / Math.PI + 90 + (g.putar ?? 0);
-  return { t: luwes(bahu, g.siku, g.tuju, ((arah - 90) * Math.PI) / 180, r), r: (u) => r * (1 - 0.3 * u), w: o.kulit ?? KULIT, sisi, mulai: o.mulai, kain: { sampai: (g.panjang ?? o.panjang ?? 0.42) * 0.79, w: baju, tebal: r * 1.42 }, ujung: tangan(g.tgn ?? 'buka', g.tuju, arah, o.s ?? (r / 30) * 1.6, g.cermin ?? sisi > 0, o.kulit ?? KULIT) };
+  return { t: luwes(bahu, g.siku, g.tuju, ((arah - 90) * Math.PI) / 180, r, o.R), r: (u) => r * (1 - 0.3 * u), w: o.kulit ?? KULIT, sisi, mulai: o.mulai, kain: { sampai: (g.panjang ?? o.panjang ?? 0.42) * 0.79, w: baju, tebal: r * 1.42 }, ujung: tangan(g.tgn ?? 'buka', g.tuju, arah, o.s ?? (r / 30) * 1.6, g.cermin ?? sisi > 0, o.kulit ?? KULIT) };
 };
