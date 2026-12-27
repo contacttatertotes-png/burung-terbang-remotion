@@ -138,7 +138,7 @@ export const S3B: React.FC<P> = ({ len = 60 }) => {
         <G x={250} y={1212} s={0.98}><KucingDuduk f={f} px={0} py={0} pupil={0.3} lid={Math.max(0.12, blink(f, [20, 48]))} /></G>
         <g stroke={INK} strokeWidth={8}><path d="M470 1212V1130H580V1212Q525 1226 470 1212Z" fill="#f3ead2" /><path d="M580 1146q46 0 36 34q-8 22 -36 18" fill="none" strokeWidth={20} /><path d="M580 1146q46 0 36 34q-8 22 -36 18" fill="none" stroke="#f3ead2" strokeWidth={7} /></g>
         {[0, 1, 2].map((i) => { const u = ((f / 40 + i / 3) % 1); return <G key={i} x={820 + u * 110} y={560 - u * 230} s={0.5 + u * 0.7}><Teks x={0} y={0} s={86} c="#fff" garis={18}>z</Teks></G>; })}
-      </Layer><Vignette />
+      </Layer><Layer cam={cam} depth={1.35} blur={3}><Buku x={850} y={1730} /></Layer><Vignette />
     </AbsoluteFill>
   );
 };
@@ -163,7 +163,7 @@ export const S5A: React.FC<P> = ({ len = 50 }) => {
         {/* layar x-ray di depan kepala monyet */}
         <g strokeLinejoin="round"><path d="M800 60V420" stroke={INK} strokeWidth={42} /><path d="M800 60V420" stroke="#a9b6bc" strokeWidth={24} /><rect x={580} y={410} width={440} height={470} rx={24} fill="none" stroke={INK} strokeWidth={46} /><rect x={580} y={410} width={440} height={470} rx={24} fill="#0d3566" fillOpacity={0.88} stroke="#d5dde0" strokeWidth={28} />
           <clipPath id="layar"><rect x={594} y={424} width={412} height={442} /></clipPath><g clipPath="url(#layar)"><G x={790} y={640} s={0.6}><Profil jenis="monyet" f={f} otak={false} /></G></g><rect x={596} y={sc} width={408} height={16} fill="#bfeaff" opacity={0.8} /></g>
-      </Layer><Vignette />
+      </Layer><Layer cam={cam} depth={1.35} blur={3}><Toples x={170} y={1800} c="#4b7ea3" /><Toples x={480} y={1850} c="#d9727a" /></Layer><Vignette />
     </AbsoluteFill>
   );
 };
@@ -294,7 +294,7 @@ export const S11A: React.FC<P> = ({ len = 32 }) => {
   const f = useCurrentFrame(), cam = kam(f, len, [-70, -70, 1.16], [50, 20, 1.04]), h = iv(f, [0, 12], [0, 1]);
   return (
     <AbsoluteFill><Teras f={f} cam={cam} blur={3} /><Layer cam={cam} depth={1}><Shadow x={540} y={1296} rx={380} ry={40} />
-      <G x={540} y={1590} s={1.2}><Orang sila f={f} miring={-9} nunduk={-4 - h * 12} muka={{ lid: Math.max(0.45, blink(f, [18])), px: 0.6, py: 0.7 }} tangan={[{ siku: [-214, -462], tuju: [-196, -340], tgn: 'buka', putar: 6 }, { siku: [214, -462], tuju: [196, -340], tgn: 'buka', putar: -6 }]} /></G></Layer><Vignette />
+      <G x={540} y={1590} s={1.2}><Orang sila f={f} miring={-9} nunduk={-4 - h * 12} muka={{ lid: Math.max(0.45, blink(f, [18])), px: 0.6, py: 0.7 }} tangan={[{ siku: [-214, -462], tuju: [-196, -340], tgn: 'buka', putar: 6 }, { siku: [214, -462], tuju: [196, -340], tgn: 'buka', putar: -6 }]} /></G></Layer><Layer cam={cam} depth={1.4} blur={5}>{[[40, 1790, 230], [980, 1770, 240]].map(([x, y, r], i) => <Puff key={i} c={[[x, y, r], [x + 90, y + 60, r * 0.8]]} base="#41692f" light="#6f9a45" />)}</Layer><Vignette />
     </AbsoluteFill>
   );
 };

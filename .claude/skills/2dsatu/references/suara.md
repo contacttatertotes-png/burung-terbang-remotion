@@ -17,5 +17,8 @@ Nama file bisa menipu: klip `hiss-*` terbaca sebagai angin atau cambuk, sedangka
 Hanya klip CC0 dari tiga paket di `setup.sh`. Jangan membuat noise sintetis; setelah dikeraskan jadinya mendesis.
 
 ## Mix
-`mix.py` mengatur VO (potong nada rendah 70 Hz, kompresor 2.5:1, sedikit kejernihan) dan menurunkan SFX otomatis saat ada suara. Target sekitar -8,5 LUFS dengan puncak di bawah -1,5 dBTP, hasil permintaan pemilik supaya VO lebih kencang. Panduan awalnya -9,5.
-Kalau VO kurang maju, ubah `FXREL` (makin besar makin pelan SFX-nya) sebelum menaikkan `TARGET`. Lewat dari -8,5 limiter mulai merusak suara. Di episode lebah, -8,5 dengan VO per paragraf terdengar tertekan dan dipakai -14 (`TARGET, FXREL = -14.0, 7.5`). Kalau gejala itu muncul, turunkan `TARGET` dan sampaikan ke pemilik.
+`mix.py` mengatur VO (potong nada rendah 70 Hz, kompresor 2.5:1, sedikit kejernihan) dan menurunkan SFX otomatis saat ada suara. Target -14 LUFS, puncak di bawah -1,5 dBTP, sama dengan 2ddua (permintaan pemilik di episode kucing). Target lama -8,5 bikin suara tertekan, jangan dipakai lagi.
+Kalau VO kurang maju, naikkan `FXREL` (sekarang 7,5; makin besar makin pelan SFX-nya), bukan `TARGET`.
+
+## Looping
+Latar 13C dan 1A harus satu klip yang menyambung: `off` di adegan terakhir = `off` di adegan pertama dikurangi lama adegan terakhir, tanpa fade di ujung file. Contohnya di `audio/cues_kucing.py`.
