@@ -32,6 +32,6 @@ export const BOARD: Panel[] = [
   p('11A', 11, S.MukaKalem, 'Permukaan sungai', [['Jadi jangan ketipu', 'So don\'t be fooled'], ['muka kalemnya', 'by that calm face']], 1, 'Makro muka, zoom 11%/dtk', 'Mata merem lalu melek', 'Dengus air'),
   p('11B', 11, S.Jauhin, 'Sungai dari atas', [['kamu jauhin perahunya', 'you ease the boat away'], ['pelan-pelan', 'nice and slow']], 0, 'Tegak lurus dari atas', 'Perahu menjauh', 'Dayung pelan'),
   p('12', 12, S.KamuAman, 'Di perahu', [['Dan sekarang kamu aman', 'And now you\'re safe']], 0, 'Mundur 5%/dtk', 'Ngelap keringat', 'Hembus napas, burung'),
-  p('13A', 13, S.BaruBelok, 'Tikungan sungai', [['Tapi baru belok', 'But just around']], 0, 'Dari belakang kamu', 'Dayung, perahu mulai belok', 'Dayung, air'),
+  p('13A', 13, S.BaruBelok, 'Tikungan sungai', [['Tapi baru belok', 'But just around']], 0, 'Samping, perahu ke arah semak', 'Dayung, perahu masuk tikungan', 'Dayung, air'),
   p('13B', 13, S.Tikungan, 'Dari mata kamu, haluan perahu', [['di tikungan sungai', 'the river bend'], ['eh', 'wait']], 1, 'Dari dalam perahu, nyambung ke 1A', 'Semak kesibak, mereka kelihatan', 'Daun gesek, lanjut ke adegan 1'),
 ];

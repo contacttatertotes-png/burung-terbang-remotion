@@ -32,3 +32,9 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - Adegan 12 "kapibaranya kecilin lagi terus di atas badan buaya, kaya lagi naik buaya": SUDAH
 - "benerin yg menurut kamu kurang": latar sungai bervariasi, adegan 14 dan 18 kependekan, pengantin Betawi: SUDAH
 - Adegan jadi 27 (14 dan 15 lama digabung): nomor lama 16-28 sekarang 15-27. Pengantin Betawi di adegan 17. Loop: adegan 27 ke 1.
+- Adegan 17 "masa cowo sama cowo yg nikah, ganti": pengantin wanita harus jelas perempuan (muka, rambut, badan, baju): SUDAH
+- Adegan 26 "masih aneh": jangan sudut dari belakang lagi, ganti sudut samping kayak adegan 3, dua orang ada di perahu: SUDAH
+- "benerin yg menurut km kurang": baju pengantin lengan panjang, cek kecepatan kamera: SUDAH
+- Ukuran draf: kamera pas target, tapi objek kurang gerak (tengah 1%, target 4-7%). Napas, goyang pohon, perahu ombak, daun jatuh ditambah: SUDAH
+- Gerakan objek sekarang diukur pakai `bash ukur.sh <skill>` (draf kecil, 1 menit) sebelum storyboard dikirim.
+- Logo di badan perahu ada di adegan 3 dan 26, papan di 17.

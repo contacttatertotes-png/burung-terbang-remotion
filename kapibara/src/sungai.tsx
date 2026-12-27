@@ -7,7 +7,7 @@ import { DaunLebar, Pakis } from './hutan';
 export const KY = ['#a06a3c', '#7a4c28', '#c48f57', '#4c2d16'];
 const RP = ['#4d7a31', '#b7c766', '#7ea043'];
 /** riak kecil di permukaan air */
-export const Riak: React.FC<{ k: string; y: [number, number]; n?: number; v?: number }> = ({ k, y, n = 22, v = 40 }) => { const t = useT(); return <g>{range(n).map((i) => { const u = rnd(`${k}y${i}`, 0, 1), b = y[0] + u * (y[1] - y[0]), L = 30 + u * 120, X = ((rnd(`${k}x${i}`, 0, 1400) + v * t * (0.4 + u)) % 1400) - 160; return <path key={i} d={`M${X} ${b}q${L / 2} ${-6 - u * 8} ${L} 0`} stroke="#d8eff5" strokeWidth={3 + u * 5} fill="none" strokeLinecap="round" opacity={0.55} />; })}</g>; };
+export const Riak: React.FC<{ k: string; y: [number, number]; n?: number; v?: number }> = ({ k, y, n = 30, v = 95 }) => { const t = useT(); return <g>{range(n).map((i) => { const u = rnd(`${k}y${i}`, 0, 1), b = y[0] + u * (y[1] - y[0]), L = 30 + u * 120, X = ((rnd(`${k}x${i}`, 0, 1400) + v * t * (0.4 + u)) % 1400) - 160; return <path key={i} d={`M${X} ${b}q${L / 2} ${-6 - u * 8} ${L} 0`} stroke="#d8eff5" strokeWidth={3 + u * 5} fill="none" strokeLinecap="round" opacity={0.55} />; })}</g>; };
 export type Gaya = 'hutan' | 'bukit' | 'kelapa' | 'bambu' | 'alang';
 /** latar jauh selain hutan rapat, supaya tiap adegan beda tempat */
 const Latar: React.FC<{ k: string; h: number; gaya: Gaya }> = ({ k, h, gaya }) => { const t = useT(); return (
@@ -17,15 +17,20 @@ const Latar: React.FC<{ k: string; h: number; gaya: Gaya }> = ({ k, h, gaya }) =
     {gaya === 'bambu' && range(5).map((r) => <g key={r} transform={`translate(${40 + r * 250} ${h + 40})`}>{range(9).map((i) => { const a = (i - 4) * 6 + rnd(`${k}ba${r}${i}`, -3, 3) + S(t * 1.4 + i + r) * 0.8, L = rnd(`${k}bl${r}${i}`, 420, 640); return <g key={i} transform={`translate(${(i - 4) * 11} 0) rotate(${a})`}><path d={`M0 0V${-L}`} stroke={['#7fa03c', '#5f8432', '#9cb954'][i % 3]} strokeWidth={15} strokeLinecap="round" />{range(8).map((j) => <path key={j} d={`M-8 ${-40 - j * 66}h16`} stroke="#46632a" strokeWidth={4} />)}{range(8).map((j) => { const z = j % 2 ? 1 : -1, y = -L * 0.42 - j * L * 0.075; return <path key={j} d={`M0 ${y}q${z * 40}-34 ${z * 104}-8q${-z * 50} 34 ${-z * 104} 8Z`} fill={['#4b8f43', '#7cb552', '#2f6b3c'][(i + j) % 3]} />; })}</g>; })}</g>)}
     {gaya === 'alang' && <><Tajuk k={`${k}A1`} x={-20} y={h - 40} w={240} h={150} c={HIJAU} n={110} /><Tajuk k={`${k}A2`} x={1100} y={h - 60} w={260} h={180} c={HIJAU} n={120} />{range(70).map((i) => { const x = rnd(`${k}ax${i}`, 120, 980), L = rnd(`${k}al${i}`, 120, 270), g = S(t * 2 + x * 0.01) * 10; return <g key={i}><path d={`M${x} ${h + 50}Q${x + g * 0.4} ${h - L * 0.5} ${x + g} ${h + 40 - L}`} stroke={['#6f9a34', '#94b446', '#4d7a31'][i % 3]} strokeWidth={8} fill="none" strokeLinecap="round" />{i % 3 === 0 && <path d={`M${x + g} ${h + 46 - L}v-46`} stroke="#8a5a30" strokeWidth={17} strokeLinecap="round" />}</g>; })}</>}
   </g>); };
+/** angin: bagian atas ikut condong, pangkal diam */
+const Goyang: React.FC<{ y: number; children: React.ReactNode }> = ({ y, children }) => { const t = useT(); return <g transform={`translate(0 ${y}) skewX(${S(t * 2.6) * 1.8}) translate(0 ${-y})`}>{children}</g>; };
+/** daun kebawa angin, digambar di depan latar */
+const DaunJatuh: React.FC<{ k: string }> = ({ k }) => { const t = useT(); return <g>{range(9).map((i) => { const v = rnd(`${k}dv${i}`, 90, 170), X = ((rnd(`${k}dx${i}`, 0, 1300) + t * v) % 1300) - 110, Y = ((rnd(`${k}dy${i}`, 0, 1200) + t * v * 0.9) % 1200) + 60 + S(t * 4 + i) * 26; return <path key={i} transform={`translate(${X} ${Y}) rotate(${i * 50 + S(t * 4 + i) * 50}) scale(${rnd(`${k}ds${i}`, 0.7, 1.25)})`} d="M-24 0Q0-17 26 0Q0 17-24 0Z" fill={['#8fbf45', '#d2b13c', '#5d9440'][i % 3]} stroke="#3f6a2c" strokeWidth={1.5} />; })}</g>; };
 /** tepi sungai: hutan di belakang, tanah berumput dari h sampai air */
 export const TepiSungai: React.FC<{ k: string; h?: number; air?: number; m?: Suasana; geser?: number; rimbun?: boolean; pinggir?: boolean; gaya?: Gaya; children?: React.ReactNode }> = ({ gaya = 'hutan', k, h = 660, air = 1120, m = 'siang', geser = 0, rimbun = true, pinggir = true, children }) => (
   <g>
     <Kampung h={h} k={k} m={m} air={air} pohon={false}>
-      {gaya !== 'hutan' && <g transform={`translate(${geser * 0.4} 0)`}><Latar k={k} h={h} gaya={gaya} /></g>}
+      {gaya !== 'hutan' && <g transform={`translate(${geser * 0.4} 0)`}><Goyang y={h + 50}><Latar k={k} h={h} gaya={gaya} /></Goyang></g>}
       {rimbun && gaya === 'hutan' && range(9).map((i) => <g key={i} transform={`translate(${geser * 0.4} 0)`}><rect x={-40 + i * 160 + rnd(`${k}bx${i}`, -30, 30)} y={h - 200} width={rnd(`${k}bw${i}`, 20, 34)} height={230} fill={i % 2 ? '#5f4934' : '#7a6147'} /><Tajuk k={`${k}t${i}`} x={-30 + i * 160} y={h - 190 + rnd(`${k}ty${i}`, -60, 40)} w={190} h={rnd(`${k}th${i}`, 130, 190)} c={HIJAU} n={95} /></g>)}
       {range(9).map((i) => <Tajuk key={i} k={`${k}s${i}`} x={i * 140 + geser * 0.6} y={h + 14} w={110} h={54} c={['#33603a', '#42783f', '#5b9148', '#7cab50', '#a2c661', '#b9d470']} n={40} />)}
       <g transform={`translate(${geser} 0)`}><Pakis k={`${k}f`} x={40} y={h + 110} s={0.62} n={8} /><Pakis k={`${k}g`} x={1030} y={h + 120} s={0.7} n={8} /><Rumpun k={`${k}h`} n={70} x={[-200, 1280]} y={[h + 70, air - 20]} h={[20, 54]} c={RP} /></g>
       <path d={`M-300 ${air - 34}Q200 ${air - 52} 540 ${air - 36}T1380 ${air - 40}V${air + 40}H-300Z`} fill="#8a6f42" /><path d={`M-300 ${air - 14}Q200 ${air - 30} 540 ${air - 14}T1380 ${air - 18}V${air + 40}H-300Z`} fill="#5f4a2b" />
+      {k !== 'lp' && <DaunJatuh k={k} />}
       {children}
     </Kampung>
     <Riak k={`${k}r`} y={[air + 40, 1900]} />

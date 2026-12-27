@@ -54,7 +54,7 @@ export const Tgn: React.FC<{ jenis: Tangan; l: Look; cermin?: boolean }> = ({ je
   );
 };
 
-export type Baju = { l: Look; baju: [string, string, string, string]; celana: [string, string, string]; sepatu: string; kemeja?: boolean; caping?: boolean; peci?: boolean; sandal?: boolean };
+export type Baju = { l: Look; baju: [string, string, string, string]; celana: [string, string, string]; sepatu: string; kemeja?: boolean; caping?: boolean; peci?: boolean; sandal?: boolean; panjang?: boolean };
 export type Lgn = { tuju: P2; arah?: 1 | -1; tgn?: Tangan; putar?: number; tegak?: boolean; cermin?: boolean; siku?: P2; atas?: boolean };
 const L1 = 106, L2 = 100;
 /** ayunan tangan orang lari ke arah kamera: siku keluar, kepalan naik turun di depan badan */
@@ -62,11 +62,11 @@ export const ayunDepan = (f: number): [Lgn, Lgn] => ([-1, 1] as const).map((z) =
 /** ayunan tangan dilihat dari belakang: kepalan ada di balik badan */
 export const ayunBelakang = (f: number): [Lgn, Lgn] => ([-1, 1] as const).map((z) => { const a = Math.sin(f) * z; return { siku: [z * (132 + a * 4), -420 - a * 16], tuju: [z * (92 - a * 12), -480 - a * 60], tgn: 'kepal' } as Lgn; }) as [Lgn, Lgn];
 /** Satu lengan: bahu ke target. Panjang selalu sama, tangan ikut arah lengan bawah. */
-export const Lengan: React.FC<{ b: Baju; bahu: P2; g: Lgn; sisi: 1 | -1; bagian?: 'pangkal' | 'ujung' }> = ({ b: { l, baju: [c, , d, o] }, bahu, g, sisi, bagian }) => {
+export const Lengan: React.FC<{ b: Baju; bahu: P2; g: Lgn; sisi: 1 | -1; bagian?: 'pangkal' | 'ujung' }> = ({ b: { l, panjang, baju: [c, , d, o] }, bahu, g, sisi, bagian }) => {
   const [e, w] = g.siku ? [g.siku, g.tuju] : tekuk(bahu, g.tuju, L1, L2, g.arah ?? sisi);
   const t = jalur(bahu, e, w, g.atas ? 46 : 30), sd = (Math.atan2(w[1] - e[1], w[0] - e[0]) * 180) / Math.PI + 90, n = 11, R = (u: number) => 21 - u * 8.5;
   const tangan = <g transform={`translate(${w[0]} ${w[1]}) rotate(${(g.tegak ? 0 : sd) + (g.putar ?? 0)})`}><Tgn jenis={g.tgn ?? 'buka'} l={l} cermin={g.cermin ?? sisi > 0} /></g>;
-  const lengan = <Badan t={jalur(bahu, e, w, 30).slice(0, n)} r={(u) => 31 - u * 4.5} c={c} d={d} o={o} sisi={-sisi} />;
+  const lengan = <Badan t={jalur(bahu, e, w, 30).slice(0, panjang ? 25 : n)} r={(u) => 31 - u * (panjang ? 6 : 4.5)} c={c} d={d} o={o} sisi={-sisi} />;
   // lengan yang nekuk ke depan: lengan bawah dan tangan ada di atas lengan baju, bukan ketutup
   return g.atas
     ? <>{bagian !== 'ujung' && <><Badan t={t.slice(0, 18)} r={(u) => R(u * 0.65)} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{lengan}</>}{bagian !== 'pangkal' && <><circle cx={t[n + 1][0]} cy={t[n + 1][1]} r={R(0.45)} fill={l.skin} /><Badan t={t.slice(n + 1)} r={(u) => R(0.45 + u * 0.55)} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{tangan}</>}</>
