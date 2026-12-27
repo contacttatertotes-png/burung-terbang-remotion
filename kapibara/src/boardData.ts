@@ -3,7 +3,7 @@ import * as S from './Adegan';
 
 export type Panel = { no: string; lokasi: string; line: number; early?: boolean; shot: React.FC; rep: number; subs: [string, string][]; show: number; kamera: string; gerak: string; transisi: string; sfx: string };
 /** frame yang dipotret buat storyboard */
-const REP: Record<string, number> = { '1A': 12, '1B': 14, '2A': 14, '2B': 22, '3A': 10, '3B': 18, '4A': 70, '4B': 26, '5A': 24, '5B': 14, '6A': 22, '7A': 20, '7C': 22, '8A': 24, '8B': 44, '8C': 20, '9A': 10, '9B': 40, '9C': 28, '10A': 56, '10B': 56, '11A': 20, '11B': 24, '12': 14, '13B': 31 };
+const REP: Record<string, number> = { '1A': 12, '1B': 14, '2A': 14, '2B': 22, '3A': 10, '3B': 18, '4A': 70, '4B': 26, '5A': 36, '5B': 14, '6A': 22, '7A': 20, '7B': 44, '8A': 24, '8B': 28, '8C': 42, '9A': 10, '9B': 40, '9C': 28, '10A': 56, '10B': 56, '11A': 20, '11B': 24, '12': 14, '13B': 31 };
 const p = (no: string, line: number, shot: React.FC, lokasi: string, subs: [string, string][], show: number, kamera: string, gerak: string, sfx: string, transisi = 'Hard cut'): Panel => ({ no, line, shot, lokasi, subs, show, kamera, gerak, sfx, transisi, rep: REP[no] ?? 14 });
 
 export const BOARD: Panel[] = [
@@ -20,11 +20,10 @@ export const BOARD: Panel[] = [
   p('6A', 6, S.KamuPikir, 'Di perahu', [['Kamu pikir', 'You think'], ['oh', 'oh']], 0, 'Medium close-up', 'Mikir, balon pikiran muncul', 'Pop, hmm'),
   p('6B', 6, S.Temenan, 'Dunia khayalan, pelangi', [['berarti mereka temenan', 'so they\'re friends']], 0, 'Samping', 'Kapibara mantul di punggung buaya', 'Harpa, bel kecil'),
   p('7A', 7, S.Enggak, 'Di perahu, merah', [['Ternyata enggak', 'Nope']], 0, 'Close-up muka', 'Kalem lalu panik, kepala goyang', 'Teriakan pendek, bum'),
-  p('7B', 7, S.AnakKapibara, 'Tepi sungai', [['soalnya anak kapibara', 'baby capybaras']], 0, 'Samping, ikut jalan', 'Tiga anak ngikutin induknya', 'Langkah kecil, cit cit'),
-  p('7C', 7, S.BisaDimakan, 'Tepi sungai, merah', [['tetap bisa dimakan', 'can still get eaten']], 0, 'Rendah, dari air', 'Mata buaya makin deket', 'Dengung rendah, air'),
+  p('7B', 7, S.AnakKapibara, 'Tepi sungai, lalu merah', [['soalnya anak kapibara', 'baby capybaras'], ['tetap bisa dimakan', 'can still get eaten']], 1, 'Rendah, dari air', 'Anaknya ngikutin induk, mata buaya nongol', 'Langkah kecil, lalu dengung rendah dan air'),
   p('8A', 8, S.DatangBetina, 'Tepi sungai sore', [['Terus datang buaya betina', 'Then a female shows up']], 0, 'Samping', 'Buaya betina berbunga masuk', 'Langkah berat, kling'),
-  p('8B', 8, S.NikahanBetawi, 'Tenda nikahan Betawi', [['dan kamu keinget', 'and you think of'], ['roti buaya', 'the crocodile bread'], ['di nikahan Betawi', 'at Betawi weddings']], 2, 'Depan meja', 'Sepasang roti buaya di nampan', 'Rebana, piring'),
-  p('8C', 8, S.LambangSetia, 'Meja nikahan', [['lambang setia', 'a symbol of loyalty']], 0, 'Close-up', 'Dua roti hadap-hadapan, hati muncul', 'Kling'),
+  p('8B', 8, S.RotiBuaya, 'Meja nikahan', [['dan kamu keinget', 'and you think of'], ['roti buaya', 'the crocodile bread']], 1, 'Close-up, zoom', 'Kamu melototin sepasang roti', 'Nampan, uap'),
+  p('8C', 8, S.NikahanBetawi, 'Tenda nikahan Betawi', [['di nikahan Betawi', 'at Betawi weddings'], ['lambang setia', 'a symbol of loyalty']], 0, 'Depan pelaminan', 'Pengantin saling lirik, hati muncul', 'Rebana, kling'),
   p('9A', 9, S.DiAmerika, 'Rawa Louisiana', [['Di Amerika', 'In America']], 0, 'Lebar, geser', 'Dua aligator berenang', 'Katak, air rawa'),
   p('9B', 9, S.TujuhDariSepuluh, 'Rawa Louisiana', [['sampai tujuh dari sepuluh', 'up to seven in ten'], ['aligator betina', 'female alligators']], 0, 'Papan', 'Tujuh dari sepuluh nyala', 'Tik tujuh kali'),
   p('9C', 9, S.BalikLagi, 'Rawa Louisiana', [['emang balik', 'really do go back'], ['ke jantan yang sama', 'to the same male']], 1, 'Samping', 'Betina berenang ke jantan lama', 'Air, detak jantung'),
