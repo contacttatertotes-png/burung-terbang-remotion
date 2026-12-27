@@ -22,4 +22,4 @@ Alur lengkap, script, dan template ada di skill `2dsatu` (`.claude/skills/2dsatu
 - **Efek merah bahaya:** tiap episode ada, 2 sampai 3 kali di momen puncak (`Bahaya` di `src/kucing/Shots.tsx`): seluruh layar jadi merah, berdenyut, guncang sedikit.
 - **Pose:** arah kaki dan badan harus cocok dengan arah hadap tokoh. Hindari sudut dari atas dan jongkok yang badannya jadi gepeng. Cek pose satu-satu sebelum dikirim.
 - **VO kata "ngeong":** tulis dengan ejaan bunyi di teks VO dan dengarkan ulang, jangan cuma percaya pengenal suara.
-- **Tempo potongan:** jangan ganti adegan terlalu cepat, penonton bisa pusing. Rata-rata di atas 2 detik per adegan, sekitar 19 adegan untuk 40 sampai 45 detik, gerak kamera pelan. Gabungkan beberapa potongan kalimat dalam satu adegan yang isinya berubah.
+- **Tempo potongan:** jangan ganti adegan terlalu cepat, penonton bisa pusing. Rata-rata di atas 2 detik per adegan, sekitar 17 adegan untuk 43 detik, gerak kamera pelan. Gabungkan beberapa potongan kalimat dalam satu adegan yang isinya berubah.
