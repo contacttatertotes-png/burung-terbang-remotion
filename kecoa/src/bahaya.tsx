@@ -14,9 +14,9 @@ export const Merah: React.FC<{ t0?: number; sisa?: number; puncak?: number; kila
   return <g><rect x={-300} y={-300} width={1700} height={2600} fill="#e01a10" opacity={sisa + (puncak - sisa) * (1 - jepit(d / reda)) + S(d * 16) * 0.05} style={{ mixBlendMode: 'multiply' }} />{kilat && d < 0.07 && <rect x={-300} y={-300} width={1700} height={2600} fill="#fff4dc" opacity={d < 0.03 ? 0.7 : 0.3} />}</g>;
 };
 /** satu gambar tanpa potongan: muka orang memenuhi layar, kalem dulu, lalu panik mulai detik `mulai`. depan digambar di atas orang */
-export const Panik: React.FC<{ b: Baju; mulai: number; x?: number; lihat?: [number, number]; hadap?: number; latar: React.ReactNode; depan?: React.ReactNode; sisa?: number }> = ({ b, mulai, x = 540, lihat = [0, 0], hadap = 0, latar, depan, sisa = 0.3 }) => {
+export const Panik: React.FC<{ b: Baju; mulai: number; x?: number; lihat?: [number, number]; hadap?: number; latar: React.ReactNode; depan?: React.ReactNode; sisa?: number; angkat?: number }> = ({ b, mulai, x = 540, lihat = [0, 0], hadap = 0, latar, depan, sisa = 0.3, angkat = 0 }) => {
   const t = useT(), d = Math.max(0, t - mulai), on = t >= mulai, f = d * 24, k = 1 - (1 - jepit(f / 6)) ** 3, z = 1.05 + t * 0.045 + 0.09 * k, w = S(f * 0.95) * k, n = (a: number, c: number) => a + (c - a) * k;
-  const lengan = ([-1, 1] as const).map((q) => ({ siku: [q * n(100, 124), n(-384, -408)], tuju: [q * n(98, 88) + w * 2, n(-262, -548) + q * S(f * 1.3) * -3 * k], tgn: 'buka', atas: true, putar: q * -10 * k }) as Lgn) as [Lgn, Lgn];
+  const lengan = ([-1, 1] as const).map((q) => ({ siku: [q * n(100, 124), n(-384, -408)], tuju: [q * n(98, 88) + w * 2, n(-262, -548 - angkat) + q * S(f * 1.3) * -3 * k], tgn: 'buka', atas: true, putar: q * -10 * k }) as Lgn) as [Lgn, Lgn];
   return (
     <g>
       <g transform={`translate(${540 + S(f * 1.9) * 7 * k} ${760 + (Math.cos(f * 2.3) - 1) * 5 * k}) rotate(${3 * k}) scale(${z}) translate(-540 -760)`}>

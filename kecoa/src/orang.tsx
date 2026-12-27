@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { Kepala, Look, Mulut, range } from './kit';
 
 export type P2 = [number, number];
@@ -42,13 +42,16 @@ export const Tgn: React.FC<{ jenis: Tangan; l: Look; cermin?: boolean }> = ({ je
         : [[-10, -31, 9, -31, 9.6], [-11, -23, 10, -23, 9.600], [-10.500, -15, 9, -15, 9.600], [-9, -7.500, 7, -7.500, 9]];
   const jempol: J | null = jenis === 'kepal' ? [13, -9, -4, -11, 10] : jenis === 'tunjuk' ? [12, -8, -3, -12, 10] : jenis === 'jempol' ? [8, -30, 6, -50, 15] : jenis === 'genggam' ? [8, -33, -7, -37, 9.500] : null;
   const telapak = 'M-12.500 6C-14-6-17-14-16-26Q-15-33-8-33H8Q15-33 15.500-25C16-13 14-4 12.500 6Z';
+  // telapak menyatu ke lengan: warnanya memudar di pergelangan dan tanpa garis potong, biar nggak kayak sarung tangan
+  const gid = 'tg' + useId().replace(/:/g, '');
   const grs = (a: J[], c: string, plus: number) => a.map(([x, y, u, v, w], i) => <path key={i} d={`M${x} ${y}L${u} ${v}`} stroke={c} strokeWidth={w + plus} strokeLinecap="round" />);
   return (
     <g transform={cermin ? 'scale(-1 1)' : undefined}>
-      <path d={telapak} fill={l.tepi} stroke={l.tepi} strokeWidth={2} opacity={0.75} />{grs(jari, l.tepi, 1.8)}
-      <path d={telapak} fill={l.skinL} />
+      <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={0} y1={6} x2={0} y2={-13}><stop offset="0" stopColor={l.skinL} stopOpacity={0} /><stop offset="1" stopColor={l.skinL} /></linearGradient>
+      <path d="M-12.500 1C-14-6-17-14-16-26Q-15-33-8-33H8Q15-33 15.500-25C16-13 14-4 12.500 1" fill="none" stroke={l.tepi} strokeWidth={2} opacity={0.6} />{grs(jari, l.tepi, 1.8)}
+      <path d={telapak} fill={l.skin} /><path d={telapak} fill={`url(#${gid})`} />
       {jari.map((j, i) => <g key={i}>{grs([j], l.tepi, 1.2)}{grs([j], l.skinL, 0)}</g>)}
-      {jenis === 'buka' && <><path d={telapak} fill={l.skinL} /><path d="M-9-15Q0-22 9-13M5-26Q0-14 2-3" stroke={l.skinD} strokeWidth={1.500} fill="none" opacity={0.6} strokeLinecap="round" /></>}
+      {jenis === 'buka' && <><path d="M-15.500-15Q-17-22-15-28Q-13-32-8-32H8Q14-32 15-26Q16-20 15-14Z" fill={l.skinL} /><path d="M-9-15Q0-22 9-13M5-26Q0-14 2-3" stroke={l.skinD} strokeWidth={1.500} fill="none" opacity={0.6} strokeLinecap="round" /></>}
       {jempol && <>{grs([jempol], l.tepi, 1.8)}{grs([jempol], l.skinL, 0)}</>}
     </g>
   );
@@ -70,7 +73,7 @@ export const Lengan: React.FC<{ b: Baju; bahu: P2; g: Lgn; sisi: 1 | -1; bagian?
   // lengan yang nekuk ke depan: lengan bawah dan tangan ada di atas lengan baju, bukan ketutup
   return g.atas
     ? <>{bagian !== 'ujung' && <><Badan t={t.slice(0, 18)} r={(u) => R(u * 0.65)} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{lengan}</>}{bagian !== 'pangkal' && <><circle cx={t[n + 1][0]} cy={t[n + 1][1]} r={R(0.45)} fill={l.skin} /><Badan t={t.slice(n + 1)} r={(u) => R(0.45 + u * 0.55)} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{tangan}</>}</>
-    : <>{tangan}<Badan t={t} r={R} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{lengan}</>;
+    : <><Badan t={t} r={R} c={l.skin} d={l.skinD} o={l.tepi} sisi={-sisi} />{tangan}{lengan}</>;
 };
 
 const Muka: React.FC<{ panik?: number; b: Baju; mulut: Mulut; mata: P2; hadap?: number; bengkak?: boolean; basah?: boolean; x?: number; y?: number; r?: number; punggung?: boolean; tenang?: boolean }> = ({ panik, tenang, b, mulut, mata, hadap, bengkak, basah, punggung, x = 0, y = -660, r = -2 }) => (

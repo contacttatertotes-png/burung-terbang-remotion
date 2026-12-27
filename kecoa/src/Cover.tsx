@@ -2,16 +2,15 @@ import React from 'react';
 import { AbsoluteFill, continueRender, delayRender, staticFile } from 'remotion';
 import { Logo } from './kit';
 import { Frame } from './Scenes';
-import { KecoaSamping, Sandal } from './kecoa';
-import { Dapur, Meja } from './rumah';
+import { KecoaSamping } from './kecoa';
+import { Mandi } from './rumah';
 
 /** gambar cover: satu subjek besar di y 1000-1500, area logo dan judul bersih */
 const SampulLatar: React.FC = () => (
   <Frame>
-    <Dapur k="cv" h={1000}><Meja y={1230} k="cv" /></Dapur>
-    <rect width={1080} height={1920} fill="#0d2338" opacity={0.12} />
-    <Sandal x={870} y={1330} s={1.15} r={62} />
-    <KecoaSamping k="cvk" x={560} y={1530} s={2.45} kepala={false} plester={1.1} />
+    <Mandi k="cv" h={1000} besar={1.6} polos><g /></Mandi>
+    <rect width={1080} height={1920} fill="#0d2338" opacity={0.1} />
+    <KecoaSamping k="cvk" x={545} y={1450} s={2.3} kepala={false} plester={1.1} />
   </Frame>
 );
 
