@@ -16,10 +16,10 @@ import { LenganTadah } from './Tangan';
 import { gel, gulung, KakiSeribu, Kelabang, MukaKelabang, MukaKS, rata, Siput, Stopwatch } from './Serangga';
 
 /** kamera lebih kalem dari episode kucing: pemilik minta penonton tidak pusing */
-const kam: typeof kamAsli = (f, len, a, b, e = Easing.inOut(Easing.sin)) => { const m = a.map((v, i) => (v + b[i]) / 2), d = (q: number[]) => q.map((v, i) => m[i] + (v - m[i]) * 0.6) as [number, number, number]; return kamAsli(f, len, d(a), d(b), e); };
+export const kam: typeof kamAsli = (f, len, a, b, e = Easing.inOut(Easing.sin)) => { const m = a.map((v, i) => (v + b[i]) / 2), d = (q: number[]) => q.map((v, i) => m[i] + (v - m[i]) * 0.6) as [number, number, number]; return kamAsli(f, len, d(a), d(b), e); };
 const S = { stroke: INK, strokeWidth: 10, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
 /** sudut kamera nyerong: bidang diputar ke samping dengan perspektif. + = sisi kanan menjauh */
-const Nyerong: React.FC<{ d: number; z?: number; children: React.ReactNode }> = ({ d, z = 1.16, children }) => <AbsoluteFill style={{ transform: `perspective(1500px) rotateY(${d}deg) scale(${z})` }}>{children}</AbsoluteFill>;
+export const Nyerong: React.FC<{ d: number; z?: number; children: React.ReactNode }> = ({ d, z = 1.16, children }) => <AbsoluteFill style={{ transform: `perspective(1500px) rotateY(${d}deg) scale(${z})` }}>{children}</AbsoluteFill>;
 
 /** Bayangan misterius di tembok malam, disorot senter. t=0 adalah frame pertama film dan frame setelah film habis:
  *  semua gerak menyambung lewat t. */
@@ -71,7 +71,7 @@ export const S3: React.FC<P> = ({ len = 125, k }) => {
   );
 };
 /** setengah badan nyerong dengan satu lengan menengadah, dipakai adegan 4, 5A, dan 6 */
-const Separo: React.FC<{ f: number; muka: React.ComponentProps<typeof Kepala>; siku: Pt; tuju: Pt; putar: number; atas: React.ReactNode; gemetar?: number }> = ({ f, muka, siku, tuju, putar, atas, gemetar }) => (
+export const Separo: React.FC<{ f: number; muka: React.ComponentProps<typeof Kepala>; siku: Pt; tuju: Pt; putar: number; atas: React.ReactNode; gemetar?: number }> = ({ f, muka, siku, tuju, putar, atas, gemetar }) => (
   <><G x={370} y={520} s={0.9}><g transform="translate(0 390) scale(1 1.35)"><Bust cloth={KAOS.c} /></g><G x={16} y={0} r={3}><Kepala nengok={0.85} f={f} {...muka} /></G></G>
     <LenganTadah depan bahu={[70, 1150]} siku={siku} tuju={tuju} putar={putar} r={56} kain={0.44} gemetar={gemetar} atas={atas} /></>
 );
@@ -104,7 +104,7 @@ export const S5B: React.FC<P> = ({ len = 90, k }) => {
 };
 const Kertas: React.FC<{ children?: React.ReactNode }> = ({ children }) => <g {...S}><path d="M-190 -20L-150 -84H150L190 -20Q0 14 -190 -20Z" fill="#fffdf4" /><path d="M-120 -40H110M-110 -60H60" stroke="#b9c3cf" strokeWidth={5} />{children}</g>;
 /** 6: diangkat pakai kertas, lalu dibuang ke semak. Orangnya di balik pagar tanaman, menghadap kiri */
-const Pagar: React.FC<{ y: number; c: string; l: string; d: number }> = ({ y, c, l, d }) => { const n = range(16), h = (i: number) => 58 + ((i * 37 + d * 19) % 34); return <g><path d={`M-320 2300V${y}${n.map((i) => `q55 ${-h(i)} 110 0`).join('')}V2300Z`} fill={c} {...S} />{range(46).map((i) => { const x = -290 + ((i * 211 + d * 70) % 1680), yy = y + 40 + ((i * 97) % 560); return <path key={i} d={`M${x} ${yy}q16 -30 34 0M${x + 22} ${yy + 4}q16 -26 32 2`} stroke={l} strokeWidth={9} fill="none" strokeLinecap="round" />; })}</g>; };
+export const Pagar: React.FC<{ y: number; c: string; l: string; d: number }> = ({ y, c, l, d }) => { const n = range(16), h = (i: number) => 58 + ((i * 37 + d * 19) % 34); return <g><path d={`M-320 2300V${y}${n.map((i) => `q55 ${-h(i)} 110 0`).join('')}V2300Z`} fill={c} {...S} />{range(46).map((i) => { const x = -290 + ((i * 211 + d * 70) % 1680), yy = y + 40 + ((i * 97) % 560); return <path key={i} d={`M${x} ${yy}q16 -30 34 0M${x + 22} ${yy + 4}q16 -26 32 2`} stroke={l} strokeWidth={9} fill="none" strokeLinecap="round" />; })}</g>; };
 export const S6: React.FC<P> = ({ len = 90, k }) => {
   const f = useCurrentFrame(), b = k?.buang ?? 50, ay = iv(f, [b - 9, b - 3, b + 4], [0, -0.35, 1], Easing.inOut(Easing.quad)), nn = Math.sin(f * 0.2) * 5, cam = kam(f, len, [-30, 20, 1.0], [30, 10, 1.1]), u = iv(f, [b + 2, b + 20], [0, 1], Easing.linear), x0 = 391, y0 = 938 + nn * 0.78 - ay * 96, x = x0 - u * 190, y = y0 - Math.sin(u * Math.PI) * 330 + u * (1214 - y0), jt = iv(f, [b + 20, b + 23, b + 27], [0, 1, 0]);
   return (

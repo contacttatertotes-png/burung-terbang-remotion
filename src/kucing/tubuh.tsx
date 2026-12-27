@@ -137,7 +137,7 @@ export const tangan = (jenis: JenisTangan, [x, y]: Pt, sudut: number, s = 1.6, c
     ink: <g transform={T}><path d={TELAPAK} fill={INK} stroke={INK} strokeWidth={(tb * 2) / s} strokeLinejoin="round" />{j.map((q, i) => g1(q, INK, (tb * 2) / s, i))}</g>,
     isi: <g transform={T}><path d={TELAPAK} fill={w.c} />
       {j.map((q, i) => <g key={i}>{jenis !== 'buka' && g1(q, INK, tipis)}{g1(q, w.c, 0)}</g>)}
-      {jenis === 'buka' && <><path d={TELAPAK} fill={w.c} /><path d="M-11 -18Q0 -27 12 -16M-8 -31Q-1 -18 2 -4" stroke={w.d} strokeWidth={2.4} fill="none" strokeLinecap="round" /></>}
+      {jenis === 'buka' && <><path d={TELAPAK} fill={w.c} /><path d="M-11 -18Q0 -27 12 -16M-9 -7Q-1 -11 0 -19" stroke={w.d} strokeWidth={2.4} fill="none" strokeLinecap="round" /></>}
       {jp && <>{g1(jp, INK, tipis)}{g1(jp, w.c, 0)}</>}
     </g>,
   };

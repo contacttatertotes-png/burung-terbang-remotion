@@ -126,7 +126,7 @@ export const ManHead: React.FC<{ ibu?: boolean; muda?: boolean; /** alis menukik
       )}
       </g>
       {/* kumis + hidung */}
-      {stache && <path d="M0 122C-40 106 -96 128 -118 172C-80 158 -40 166 0 156C40 166 80 158 118 172C96 128 40 106 0 122Z" fill="#2b2420" stroke={INK} strokeWidth={8} />}
+      {stache && <path transform={n ? `translate(${X * 1.15} 0) scale(${1 - 0.12 * N} 1)` : undefined} d="M0 122C-40 106 -96 128 -118 172C-80 158 -40 166 0 156C40 166 80 158 118 172C96 128 40 106 0 122Z" fill="#2b2420" stroke={INK} strokeWidth={8} />}
       <g transform={n ? `translate(${X * 1.05} 0) skewX(${n * 15})` : undefined}>
       <g transform={ibu ? 'translate(0 34) scale(.62)' : muda ? 'translate(0 14) scale(.82)' : undefined}>
       <path d="M-22 -10C-30 40 -62 62 -56 92C-50 122 -20 116 0 124C20 116 50 122 56 92C60 70 36 56 28 34" fill={S.base} stroke={INK} strokeWidth={10} />
