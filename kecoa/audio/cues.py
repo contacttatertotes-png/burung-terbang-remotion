@@ -8,7 +8,7 @@ def teriak(t, db, pan=0., d=.55, off=.38):
 def latar(n, a, b, db, off=0):
     """latar yang jalan terus lewat beberapa adegan (a sampai b detik, b boleh lewat T)"""
     put(n, a, db - 3, -.9, b - a, .08, .1, off); put(n, a, db - 3, .9, b - a, .08, .1, off + .011)
-def kaki(t, n, dt=.07, pan=0., arah=0., db=-29):
+def kaki(t, n, dt=.07, pan=0., arah=0., db=-31):
     """kaki kecoa kecil di lantai, klipnya gantian"""
     q = ('impactGeneric_light_000', 'click-hover-soft', 'impactGeneric_light_002', 'foley-plastic-touch', 'impactGeneric_light_003', 'click-tap-soft', 'impactGeneric_light_001', 'tick_002')
     for i in range(n): put(q[(i + int(t * 7)) % 8], t + i * dt, db - (i % 2) * 2, pan + arah * i, .08)
@@ -24,9 +24,9 @@ put('dishes-2', t + .7, -30, .6, .6); put('metalPot2', t + 1.2, -30, .5, .4); pu
 # 3 kulit dicolek terus ditekan
 t = p['2A']; g = w('2A', 'lentur', 1.9) - .25; amb('fridge-2', '2A', -36)
 for i in range(4): put(('impactPlate_light_001', 'impactWood_light_002', 'impactPlate_light_003', 'click-tap-firm')[i], t + .12 + i * .483, M, .1)
-put('transform-stretch', g, L, 0, .4); put('087-boing', g + .5, L, .1, .6); put('foley-fabric-touch', t + .05, L, .5); kaki(t + 2.35, 3, .09, .4)
+put('transform-stretch', g, L, 0, .4); put('spring-5', g + .5, L, .1, .5); put('foley-fabric-touch', t + .05, L, .5); kaki(t + 2.35, 3, .09, .4)
 # 4 pelat nekuk bolak-balik
-t = p['2B']; amb('forest-2', '2B', -35); put('impactMetal_light_001', t + .03, L, -.3); put('spring-2', t + .3, L, 0, .5); put('clang-2', t + .5, M, 0, .4); put('creak2', t + .12, L, .3, .4); put('087-boing', t + .98, L, .1, .4); put('impactMetal_medium_002', t + 1.45, L, .2); put('bird-3', t + .5, -33, .8, .8); put('cloth2', t + .7, L, -.4)
+t = p['2B']; amb('forest-2', '2B', -35); put('impactMetal_light_001', t + .03, L, -.3); put('spring-2', t + .3, L, 0, .5); put('clang-2', t + .5, M, 0, .4); put('metalClick', t + .2, L, .3); put('spring-1', t + .98, L, .1, .4); put('impactMetal_medium_002', t + 1.45, L, .2); put('bird-3', t + .5, -33, .8, .8); put('cloth2', t + .7, L, -.4)
 # 5 diinjak
 t = p['3A']; g = w('3A', 'ketindih', .3) + .12; latar('drip-2', p['3A'], p['3A'] + 4.0, -33); put('whoosh-medium-medium', g - .04, L, 0, peak=True); put('footstep_concrete_004', g, K, 0); put('impactSoft_heavy_002', g, M, -.1); put('foley-fabric-slide', g - .3, L, -.3, .3); put('eat-2', g + .12, L, .2, .3); put('impactGlass_light_002', g + .3, -30, .6, .2)
 # 6 gepeng
@@ -38,9 +38,9 @@ t = p['4A']; amb('clock_tick-2', '4A', -34)
 for i in range(11): put(('chips-stack-1', 'money-coin-stack', '103-coin', 'chips-collide-2', 'chips-stack-4', '105-coin', 'chip-lay-1', 'chips-stack-6', 'money-coin-drop', 'chips-collide-4', 'chip-lay-3')[i], t + .08 + i * .135, L, (-.25, .25)[i % 2], .22)
 put('creak2', t + 1.62, L, 0, .5); put('breath-1', w('4A', 'nahan', 1.1), -30, 0, .5); put('impactGeneric_light_004', t + 1.95, L, .3); put('foley-wood-slide', t + 2.05, -30, -.3, .2)
 # 9 timbangan
-t = p['4B']; amb('wind-1', '4B', -35); put('impactBell_heavy_002', t + .03, L, 0, .7); put('creak1', t + .25, L, -.3, .6); put('chain-2', t + .55, L, .4, .5); put('mechanical-ratchet-light', t + .9, L, 0, .5); kaki(t + .15, 22, .08, .45, 0, -30); put('impactMetal_light_003', t + 1.35, L, -.5); put('036-ding', w('4B', 'sendiri', 1.25) + .3, L, -.3); put('bird-1', t + .4, -33, -.8, .7)
+t = p['4B']; amb('wind-1', '4B', -35); put('impactBell_heavy_002', t + .03, L, 0, .7); put('creak1', t + .25, L, -.3, .6); put('chain-2', t + .55, L, .4, .5); put('mechanical-ratchet-light', t + .9, L, 0, .5); kaki(t + .15, 22, .08, .45); put('impactMetal_light_003', t + 1.35, L, -.5); put('036-ding', w('4B', 'sendiri', 1.25) + .3, L, -.3); put('bird-1', t + .4, -33, -.8, .7)
 # 10 temen nunjuk
-t = p['5A']; amb('crickets-2', '5A', -34); put('swish-hard', t + .04, L, -.4); put('swish-soft', t + .5, L, .1); put('foley-plastic-touch', t + .75, L, -.1); put('swish-medium', t + 1.0, L, -.1); put('cloth3', t + .25, L, .4); put('052-pop', w('5A', 'geprek', 1.0), L, .5); put('footstep_wood_002', t + .6, L, .6); put('footstep_wood_000', t + 1.35, L, -.5); put('electric-1', t + .1, -35, .1, 1.)
+t = p['5A']; amb('crickets-2', '5A', -34); put('swish-hard', t + .04, L, -.4); put('swish-soft', t + .5, L, .1); put('foley-plastic-touch', t + .75, L, -.1); put('swish-medium', t + 1.0, L, -.1); put('cloth3', t + .25, L, .4); put('052-pop', w('5A', 'geprek', 1.0), L, .5); put('footstep_wood_002', t + .6, L, .6); put('footstep_wood_000', t + 1.35, L, -.5)
 # 11 kepala putus (bahaya)
 t = p['5B']; g = w('5B', 'putus', .25) + .04; amb('wind-2', '5B', -35, 2); put('reverse-whoosh-short-strong', g - .02, M, 0, peak=True);
 put('mechanical-latch-heavy', g, K, 0, .3, peak=True); put('wood_chop-2', g, M, -.1, .3, peak=True); put('089-boing', g + .1, L, .4, .5); put('impactSoft_medium_004', g + .76, L, .6); put('whoosh-slow-medium', g + .15, L, .5, .5)
@@ -66,7 +66,7 @@ t = p['8B']; g = w('8B', 'nutup', .9); latar('drip-2', p['8B'], p['9A'], -34, 1)
 t = p['9A']; amb('fridge-1', '9A', -35, 3); put('drink-2', t + .08, L, .4, .35); put('gasp-2', t + .5, L, .3, .5); put('171-cup-clink', t + .72, M, .5, .4); put('foley-glass-touch', t + .95, L, .4); kaki(t + .15, 16, .085, -.5, .03); put('cloth4', t + .55, L, .2); put('foley-fabric-slide', t + 1.2, L, -.3, .3); put('cooking-3', t + .1, -35, -.7, 1.3)
 # 21 siang malam di jendela
 t = p['9B']; amb('crickets-1', '9B', -34, 4)
-put('rooster-3', t + .55, -32, .7, .7); put('006-whoosh-slow', t + .3, L, -.5, .6); put('007-whoosh-slow', t + 1.05, L, .5, .6); put('owl-2', t + 1.5, -31, -.7, .6); put('time-clock-fast', t + .1, -31, 0, 2.1); put('shimmer-medium-soft', t + .05, L, .3, .8); kaki(t + .2, 10, .2, -.4, .05); put('005-whoosh-slow', t + 1.75, L, 0, .5)
+put('bird-4', t + .55, -32, .7, .7); put('006-whoosh-slow', t + .3, L, -.5, .6); put('007-whoosh-slow', t + 1.05, L, .5, .6); put('owl-2', t + 1.5, -31, -.7, .6); put('time-clock-fast', t + .1, -31, 0, 2.1); put('shimmer-medium-soft', t + .05, L, .3, .8); kaki(t + .2, 10, .2, -.4, .05); put('005-whoosh-slow', t + 1.75, L, 0, .5)
 # 22 kalender dicoret
 t = p['9C']; amb('clock_tick-1', '9C', -34)
 for i in range(5): put(('writing-marker-tick', 'writing-marker-draw', '165-pencil-write', 'writing-chalk-draw', 'writing-highlighter')[i], t + .06 + i * .125, L, -.3 + i * .1, .12)
