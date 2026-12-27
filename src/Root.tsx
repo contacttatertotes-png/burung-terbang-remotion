@@ -11,6 +11,8 @@ import { TongsengCover } from './tongseng/Cover';
 import { KakiCover } from './kakiseribu/Cover';
 import { KakiBoard, KakiFilm } from './kakiseribu/Film';
 import { FILM_FRAMES as KAKI_FRAMES } from './kakiseribu/filmData';
+import { LalatBoard, LalatFilm } from './lalat/Film';
+import { FILM_FRAMES as LALAT_FRAMES } from './lalat/filmData';
 import { TongsengBoard, TongsengFilm } from './tongseng/Film';
 import { FILM_FRAMES as TONGSENG_FRAMES } from './tongseng/filmData';
 import { Storyboard, SubTest, ULAR_TEST_FRAMES, UlarTest } from './ular/Board';
@@ -37,6 +39,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="KakiCover" component={KakiCover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="KakiStoryboard" component={KakiBoard} durationInFrames={120} fps={30} width={1080} height={1920} />
       <Composition id="Kaki" component={KakiFilm} durationInFrames={KAKI_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="LalatStoryboard" component={LalatBoard} durationInFrames={150} fps={30} width={1080} height={1920} />
+      <Composition id="Lalat" component={LalatFilm} durationInFrames={LALAT_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="TongsengStoryboard" component={TongsengBoard} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="Tongseng" component={TongsengFilm} durationInFrames={TONGSENG_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SubTest" component={SubTest} durationInFrames={1} fps={30} width={1080} height={1920} />
