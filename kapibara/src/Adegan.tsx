@@ -335,8 +335,8 @@ export const DiAmerika: React.FC = () => {
         <g transform="translate(0 150)">
         <g transform={`rotate(${S(t * 2) * 1.2} 540 300)`}><path d="M330 470V330M750 470V330" stroke="#4d3018" strokeWidth={10} /><rect x={260} y={236} width={560} height={112} rx={12} fill="#2c6b4f" stroke="#f5efd8" strokeWidth={8} /><text x={540} y={312} textAnchor="middle" fontFamily="Sub" fontWeight={900} fontSize={62} fill="#fffbe9">LOUISIANA, AS</text></g>
         </g>
-        <Buaya k="dab" x={290 + t * 60} y={1010} s={0.6} w={BETINA} bunga bayang={false} renang fase={t * 5} kedip={0.3} /><path d="M-200 985Q80 972 300 985T800 984T1280 980V1120H-200Z" fill="#4f7f96" opacity={0.9} />
-        <BuayaDepan k="dac" air x={780 - t * 46} y={1200 + S(t * 3) * 10} s={0.95} w={TUA} kedip={0.3} lirik={-0.6} />
+        <Buaya k="dab" x={250 + t * 110} y={1010} s={0.6} w={BETINA} bunga bayang={false} renang fase={t * 5} kedip={0.3} /><path d="M-200 985Q80 972 300 985T800 984T1280 980V1120H-200Z" fill="#4f7f96" opacity={0.9} />
+        <BuayaDepan k="dac" air x={800 - t * 80} y={1200 + S(t * 3) * 10} s={0.95} w={TUA} kedip={0.3} lirik={-0.6} />
       </Rawa>
     </Kam></Frame>
   );

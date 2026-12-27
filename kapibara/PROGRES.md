@@ -38,3 +38,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - Ukuran draf: kamera pas target, tapi objek kurang gerak (tengah 1%, target 4-7%). Napas, goyang pohon, perahu ombak, daun jatuh ditambah: SUDAH
 - Gerakan objek sekarang diukur pakai `bash ukur.sh <skill>` (draf kecil, 1 menit) sebelum storyboard dikirim.
 - Logo di badan perahu ada di adegan 3 dan 26, papan di 17.
+- Storyboard disetujui ("Produksi"). Tahap 2 jalan: film.sh, audio/cues.py baru, mix nyambung ujung ke awal.

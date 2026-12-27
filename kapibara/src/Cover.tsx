@@ -8,9 +8,9 @@ import { TepiSungai } from './sungai';
 /** gambar cover: satu subjek besar di y 1000-1500, area logo dan judul bersih */
 const SampulLatar: React.FC = () => (
   <Frame>
-    <TepiSungai k="cv" h={860} air={1500} pinggir={false} />
-    <rect width={1080} height={1920} fill="#0d2338" opacity={0.3} />
-    <BuayaDepan k="cvb" x={730} y={1560} s={1.5} kedip={0.3} /><KapiDepan x={330} y={1280} s={1.15} />
+    <TepiSungai k="cv" h={860} air={1800} pinggir={false} />
+    <rect width={1080} height={1920} fill="#0d2338" opacity={0.12} />
+    <BuayaDepan k="cvb" x={720} y={1570} s={1.42} kedip={0.3} /><KapiDepan x={310} y={1270} s={1.1} />
   </Frame>
 );
 
@@ -18,7 +18,7 @@ if (typeof document !== 'undefined') {
   const h = delayRender('font Poppins');
   new FontFace('PoppinsCover', `url(${staticFile('fonts/poppins-latin-800-normal.woff2')})`, { weight: '800' }).load().then((x) => { (document.fonts as unknown as Set<FontFace>).add(x); continueRender(h); });
 }
-const JUDUL: [string, number, number, string][] = [['TEMENAN SAMA BUAYA?', 757, 88, '#ffffff'], ['JANGAN KETIPU', 868, 101, '#f5c518'], ['MUKA KALEMNYA!', 975, 88, '#ffffff']];
+const JUDUL: [string, number, number, string][] = [['TEMENAN BUAYA?', 757, 94, '#ffffff'], ['JANGAN KETIPU', 868, 101, '#f5c518'], ['MUKA KALEMNYA!', 975, 88, '#ffffff']];
 
 /** Posisi logo dan judul ikut contoh cover channel. */
 export const Cover: React.FC<{ lapis: 'semua' | 'gambar' | 'teks' }> = ({ lapis }) => (
