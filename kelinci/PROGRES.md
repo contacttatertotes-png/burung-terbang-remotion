@@ -13,11 +13,11 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Disetujui pemilik
 
 ## Tahap 2
-- [ ] SFX variatif, semua klip dicek bunyinya
-- [ ] Render dan mix selesai
-- [ ] Kamera diukur dan masuk target
-- [ ] Lembar gambar video jadi dilihat sendiri
-- [ ] Video, cover, dan caption dikirim bersama
+- [x] SFX variatif, semua klip dicek bunyinya
+- [x] Render dan mix selesai
+- [x] Kamera diukur dan masuk target
+- [x] Lembar gambar video jadi dilihat sendiri
+- [x] Video, cover, dan caption dikirim bersama
 
 ## Koreksi pemilik
 Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
@@ -39,4 +39,6 @@ VO: P1=7 P2=7 P3=7 P4=42 P5=42, 46,4 detik. Watermark: adegan 3 (papan) dan 17 (
 VO baru: P1=7 (baris 02), P1b=510 (baris 03-04, ditulis "ber serat"), P2=7 P3=5 P4=77 P5=42, 47,0 detik. Kelinci tidak melompat di adegan mana pun. Area gerak 3,6 persen, masih di bawah target 4. Storyboard dan VO revisi dikirim 27 Des, tunggu persetujuan sebelum render penuh.
 
 ## Koreksi 2 (27 Des), kata pemilik
-- "Cakep vo. Produksi. Dan benerin yg menurut km kurang. Dan lgs produksi": VO disetujui, jangan diubah. Tambah gerakan (area di bawah 4 persen, terutama adegan 4 9 14 22 23 dan yang paling diam), judul cover jadi "kelinci bisa mati", lalu langsung render sampai video jadi (belum)
+- "Cakep vo. Produksi. Dan benerin yg menurut km kurang. Dan lgs produksi": VO disetujui, jangan diubah. Tambah gerakan (area di bawah 4 persen, terutama adegan 4 9 14 22 23 dan yang paling diam), judul cover jadi "kelinci bisa mati", lalu langsung render sampai video jadi (beres, sudah dicek)
+
+Final: 47,0 detik, 175 bunyi dari 145 jenis, -13,9 LUFS, area gerak 5,0 persen, sambungan loop mulus. Dikirim 27 Des bersama cover dan caption.
