@@ -29,3 +29,6 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - VO: PA=7, PB=7 (04, 05), PD=11 (06, 07), PC=7. Total 49,8 detik, 30 adegan. "congkel" di detik 20,9 kebaca alat sebagai "congel" di semua rekaman termasuk yang direkam ulang, minta pemilik dengar.
 - Watermark di adegan 18 (papan) dan 19 (kalender). Zoom 4,5 persen per detik, sambungan loop di gambar mulus.
 - Menunggu persetujuan pemilik buat render penuh.
+- "Vo aman": VO dikunci, jangan disentuh lagi.
+- "Di beberapa yang ada manusia dan tokek perbandingannya nggak realistis, tokeknya kaya gede banget" (beres, dicek di 30 panel dan zoom): tokek asli 25-35 cm, orang 170 cm. Skala tokek = 0,2 x skala orang di SEMUA adegan. Kamera yang didekatkan.
+- "Benerin yang menurut kamu kurang" (beres, dicek di panel dan zoom): gigitan samping kebanyakan (6, 14, 28 ganti sudut), pose 12 dan 24 mirip (24 jadi patung).
