@@ -1,7 +1,7 @@
 /** Episode ular naga jawa. SA = "kamu" (kaos oranye), SB = temennya (peci, kemeja tosca). */
 import React from 'react';
 import { Sequence, useCurrentFrame } from 'remotion';
-import { Papan, range, rnd } from './kit';
+import { Papan, range, rnd, Tajuk } from './kit';
 import { Frame } from './Scenes';
 import { Lengan, Lgn, Orang, Tangan } from './orang';
 import { jepit, Kam, kata, naik, pop, S, SA, SB, useT } from './alat';
@@ -188,7 +188,7 @@ export const CariKatak: React.FC = () => { const t = useT(), m = kata('10C', 'ka
 /* ---------- 11 ---------- */
 export const HutanRusak: React.FC = () => { const t = useT(), m = kata('11A', 'rusak', 1.1), u = jepit((t - Math.max(0.2, m - 0.55)) / 0.6) ** 2, d = t - (Math.max(0.2, m - 0.55) + 0.6); return <Frame><Kam laju={0.055} fy={860} dx={-18}><g transform={`translate(0 ${d > 0 ? S(t * 70) * 12 * Math.exp(-d * 7) : 0})`}><Gundul k="hr" h={800}>
   <path d="M760 1210C790 1190 796 1140 798 1080H922C924 1140 930 1190 966 1212C900 1200 870 1222 850 1206C820 1224 790 1200 760 1210Z" fill="#7a5238" /><ellipse cx={860} cy={1080} rx={62} ry={20} fill="#e6bd85" />
-  <g transform={`rotate(${-84 * u + S(t * 30) * (1 - u) * 0.8} 800 1080)`}><path d="M800 1080L812 380H908L922 1080Z" fill="#7a5a3e" /><path d="M870 380H908L922 1080H880Z" fill="#4f3826" />{range(7).map((i) => <path key={i} d={`M${826 + (i % 3) * 22} ${430 + i * 90}q8 34-4 66`} stroke="#9a7753" strokeWidth={8} fill="none" strokeLinecap="round" />)}{range(14).map((i) => <circle key={i} cx={860 + C(i * 2.4) * (60 + (i % 4) * 44)} cy={270 + S(i * 2.4) * (50 + (i % 4) * 36)} r={92} fill={['#2f6a45', '#4f9a55', '#7cb552'][i % 3]} />)}</g>
+  <g transform={`rotate(${-84 * u + S(t * 30) * (1 - u) * 0.8} 800 1080)`}><path d="M800 1080L812 380H908L922 1080Z" fill="#7a5a3e" /><path d="M870 380H908L922 1080H880Z" fill="#4f3826" />{range(7).map((i) => <path key={i} d={`M${826 + (i % 3) * 22} ${430 + i * 90}q8 34-4 66`} stroke="#9a7753" strokeWidth={8} fill="none" strokeLinecap="round" />)}<Tajuk k="hrj" x={860} y={270} w={250} h={190} c={['#2a5a3a', '#3f7f48', '#5f9f50', '#8cc060']} n={120} /></g>
   <Naga k="hrn" P={melata(300 - t * 60, 1240, 420, 24, t * 14, 9, 11, -1)} R={33} mulut={0.1} lihat={[-0.6, -0.6]} besar={1.2} /><Debu x={350} y={1150} d={d} n={10} c="#d8a67c" w={150} /></Gundul></g><Merah t0={Math.max(0.2, m - 0.55) + 0.6} sisa={0.12} puncak={0.4} /></Kam></Frame>; };
 export const SusahDitemuin: React.FC = () => { const t = useT(), w = S(t * 3.4), a = 14 * w; const senter = (k: string) => <g><defs><linearGradient id={`st${k}`} x1="0" x2="1"><stop offset="0" stopColor="#fff2b0" stopOpacity={0.85} /><stop offset="1" stopColor="#fff2b0" stopOpacity={0} /></linearGradient></defs><path d="M34-20L760-190V190L34 20Z" fill={`url(#st${k})`} /><rect x={-60} y={-15} width={76} height={30} rx={7} fill="#33383f" /><path d="M14-15L38-25V25L14 15Z" fill="#c9302a" /></g>;
   return <Frame><Kam laju={0.055} fy={860} dx={22}><Gundul k="sd" h={740} m="malam" asap={false}><g transform="translate(650 60)"><path d="M210 520h44v700h-44Z" fill="#5b3d20" /><Papan x={232} y={486} s={1.36} r={w * 2} /></g>

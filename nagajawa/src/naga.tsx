@@ -60,7 +60,7 @@ export const Naga: React.FC<Np> = ({ k, P, R, w = NG, pandang = 'samping', sisi,
   const sudut = (Math.atan2(T[1][1], T[1][0]) * 180) / Math.PI + putar, ks = (R / 30) * 0.98 * besar, C = 6;
   return (
     <g>
-      {bayang > 0 && <path d={`M${Q.map(([x, y]) => `${x} ${y + R * bayang}`).join('L')}`} stroke="#14100c" strokeOpacity={0.28} strokeWidth={R * 1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+      {bayang > 0 && <path d={`M${Q.slice(0, -10).map(([x, y]) => `${x} ${y + R * bayang}`).join('L')}`} stroke="#14100c" strokeOpacity={0.28} strokeWidth={R * 1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
       {range(C * 2).map((c) => { const q = C * 2 - 1 - c, a = Math.round((q * (n - 1)) / (C * 2)), b = Math.min(n - 1, Math.round(((q + 1) * (n - 1)) / (C * 2)) + 1);
         return <g key={c} strokeLinejoin="round">
           <path d={sisi2(a, b, 1)} stroke={w.o} strokeWidth={R * 0.17} fill="none" /><path d={sisi2(a, b, -1)} stroke={w.o} strokeWidth={R * 0.17} fill="none" />
