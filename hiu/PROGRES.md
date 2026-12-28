@@ -32,3 +32,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - "Benerin yang menurut kamu kurang" (beres, diperiksa di rekaman dan gambar jadinya): "gimana" di baris 08 lebur, adegan 2 kependekan, hiu dari depan kebanyakan, kaca pembesar nggak membesarkan, adegan 20 dan 21 mirip, jaring kurang jelas, "ikut arus" jadi "melawan arus" (fakta). Rekaman lama di kerja/para_lama.
 - VO sekarang gabungan kerja/clean/pG: 11,12,01 seed 5 lama; 02 seed 5 baru; 03-07 seed 7 lama; 08,09 seed 7 baru; 10 seed 101 lama. Total 49,4 detik, 27 adegan. "diam" 0,34 detik dan ada jeda 0,38 detik sesudahnya.
 - Menunggu persetujuan pemilik buat render penuh.
+- Pemilik setuju ("Ok aman produksi"), lanjut render penuh.
