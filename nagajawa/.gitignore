@@ -1,0 +1,7 @@
+node_modules/
+out/
+
+# rekaman suara pemilik: jangan pernah masuk repo
+*.wav
+*.mp3
+kerja/
