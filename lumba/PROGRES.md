@@ -27,3 +27,7 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - Fakta: buntal buat mabuk itu dugaan dari film dokumenter BBC 2013, peneliti ragu. Naskah aman karena pakai "katanya sih". Nyerang pesut kecil tanpa dimakan: ada penelitiannya.
 - Cek gambar ringan tanpa Chrome (boleh sambil VO jalan): scratchpad/ringan/go.sh.
 - VO: P1=7 P2=42 P3=5 P4=42 P5=7, total 49,5 detik. Watermark di 2B (poster) dan 6A (papan).
+- VO baris 1 ke 2, "aneh pas masuk ke scene berikutnya yang wajahnya, kurang natural" (belum): jeda 0 dan beda rekaman. Rekam 11, 12, 01, 02, 03 dalam satu tarikan.
+- "VO lain yang kurang bener, benerin yang menurut kamu kurang" (belum)
+- "Storyboard benerin yang menurut kamu kurang" (belum)
+- Adegan 4 "embernya nyaru ama lantai" (belum)
