@@ -13,11 +13,11 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Disetujui pemilik
 
 ## Tahap 2
-- [ ] SFX variatif, semua klip dicek bunyinya
-- [ ] Render dan mix selesai
-- [ ] Kamera diukur dan masuk target
-- [ ] Lembar gambar video jadi dilihat sendiri
-- [ ] Video, cover, dan caption dikirim bersama
+- [x] SFX variatif, semua klip dicek bunyinya
+- [x] Render dan mix selesai
+- [x] Kamera diukur dan masuk target
+- [x] Lembar gambar video jadi dilihat sendiri
+- [x] Video, cover, dan caption dikirim bersama
 
 ## Koreksi pemilik
 Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
@@ -31,4 +31,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - "VO lain yang kurang bener, benerin yang menurut kamu kurang" (beres dan sudah dicek)
 - "Storyboard benerin yang menurut kamu kurang" (beres dan sudah dicek)
 - Adegan 4 "embernya nyaru ama lantai" (beres dan sudah dicek)
-- "Ok produksi": render final, SFX, caption (sedang jalan)
+- "Ok produksi": beres dan sudah dicek. 51,1 detik, 175 jenis bunyi, -13,9 LUFS, sambungan loop mulus. Dikirim bersama cover, caption, klip sambungan.
