@@ -29,3 +29,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - Sudah dibenahi sebelum storyboard dikirim: celah putih di kaki gunung, bekas buram di tengkuk ular, gelas menutup rahang (10), jari menempel ke ular (16), ujung ular di gua (24), palang papan (28), kaki orang di atas subtitle (7, 28).
 - Untuk tahap 2: gerakan adegan 4, 6, 7, 11, 18, 24, 26, 28 masih di bawah 4 persen, tambah gerakan orang/latar.
 - Status kerja: storyboard dan VO siap kirim, menunggu persetujuan pemilik. Render penuh setelah disetujui.
+- "Benerin yg menurut kamu kurang" (setelah storyboard pertama): beres dan sudah dicek. Gerakan ditambah (4, 6, 7, 8, 11, 18, 21, 23, 24, 26, 28), logo dan orang 28 terang, bayangan naga 3 mulutnya kebuka, rahang belakang ular rapi, tekukan leher 10 rapi, "sangarnya" diukur: tidak ada bunyi g. Render penuh tunggu kata produksi.
