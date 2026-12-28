@@ -9,8 +9,8 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Dibandingkan berdampingan dengan referensi dan episode sebelumnya
 - [x] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
 - [x] Terjemahan Inggris dibaca ulang
-- [ ] Storyboard bernomor dan VO dikirim, tunggu persetujuan
-- [ ] Disetujui pemilik
+- [x] Storyboard bernomor dan VO dikirim, tunggu persetujuan
+- [x] Disetujui pemilik ("Oke produksi")
 
 ## Tahap 2
 - [ ] SFX variatif, semua klip dicek bunyinya
