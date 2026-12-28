@@ -3,7 +3,7 @@ import * as S from './Adegan';
 
 export type Panel = { no: string; line: number; shot: React.FC; loc: string; subs: [string, string][]; show: number; cam: string; act: string; sfx: string; rep: number };
 /** frame yang dipotret buat storyboard */
-const REP: Record<string, number> = {"1A": 30, "1B": 14, "1C": 18, "2A": 20, "2B": 20, "3A": 50, "3B": 24, "4A": 22, "4B": 22, "4C": 16, "5A": 16, "5B": 38, "6A": 34, "6B": 16, "6C": 18, "7A": 16, "7B": 16, "7C": 16, "8A": 30, "9A": 16, "9B": 24, "9C": 28, "10A": 34, "10B": 16, "11A": 48, "11B": 24, "12A": 12};
+const REP: Record<string, number> = {"1A": 30, "1B": 14, "1C": 18, "2A": 20, "2B": 20, "3A": 50, "3B": 24, "4A": 22, "4B": 22, "4C": 16, "5A": 16, "5B": 38, "6A": 48, "6B": 16, "6C": 18, "7A": 16, "7B": 16, "7C": 16, "8A": 30, "9A": 16, "9B": 24, "9C": 28, "10A": 34, "10B": 16, "11A": 48, "11B": 24, "12A": 12};
 const p = (no: string, line: number, shot: React.FC, loc: string, subs: [string, string][], show: number, cam: string, act: string, sfx: string): Panel => ({ no, line, shot, loc, subs, show, cam, act, sfx, rep: REP[no] ?? 12 });
 export const BOARD: Panel[] = [
   p("1A", 1, S.LoopHiu, "Laut cerah", [["Kalau hiu putih", "If a great white shark"], ["berhenti berenang", "stops swimming"]], 1, "Depan, nyambung dari 12", "Berenang ke arah kamera lalu mendadak diam", "Air, hentakan"),
@@ -17,7 +17,7 @@ export const BOARD: Panel[] = [
   p("4B", 4, S.TanpaKantong, "Gambar rontgen", [["nggak punya kantong udara pelampung", "has no built-in air bag"]], 0, "Samping, rontgen", "Tempatnya kosong, dicoret", "Cap"),
   p("4C", 4, S.KayakIkan, "Laut senja", [["kayak ikan biasa", "like regular fish do"]], 0, "Close-up", "Kantong udara di perut ikan", "Balon"),
   p("5A", 5, S.EkorBerhenti, "Laut hijau toska", [["Begitu ekornya berhenti gerak", "The moment its tail stops"]], 0, "Makro ekor", "Kibasannya mendadak berhenti", "Kibasan, rem"),
-  p("5B", 5, S.Melorot, "Laut dalam", [["badannya langsung melorot", "its body slides right down"], ["ke dasar laut", "to the seafloor"]], 0, "Kamera ikut turun", "Turun terus lalu mendarat di pasir", "Siulan jatuh, gedebuk"),
+  p("5B", 5, S.Melorot, "Laut dalam", [["badannya langsung melorot", "its body slides right down"], ["ke dasar laut", "to the seafloor"]], 1, "Kamera ikut turun", "Turun terus lalu mendarat di pasir", "Siulan jatuh, gedebuk"),
   p("6A", 6, S.DuoHiu, "Layar dibagi dua", [["Kedua hiu putih", "Second great whites"], ["dan hiu martil", "and hammerheads"]], 1, "Depan, dua hiu", "Muncul gantian", "Hentakan"),
   p("6B", 6, S.NggakBisaPompa, "Dermaga siang", [["nggak bisa memompa air", "can't pump water"]], 0, "Medium", "Kamu mompa, airnya nggak keluar", "Pompa besi"),
   p("6C", 6, S.LewatInsang, "Laut", [["lewat insangnya", "through their gills"]], 0, "Makro insang", "Insangnya diam, dicoret", "Cap"),
@@ -30,7 +30,7 @@ export const BOARD: Panel[] = [
   p("9C", 9, S.MataTerbuka, "Laut dalam", [["dengan mata tetap terbuka", "with their eyes still open"]], 0, "Close-up", "Matanya melotot", "Ding"),
   p("10A", 10, S.HiuDasar, "Celah karang", [["Beda sama hiu dasar laut", "Unlike bottom-dwelling sharks"], ["yang masih bisa diam", "which can stay still"]], 0, "Rendah", "Hiu cokelat rebahan, papan channel", "Pasir"),
   p("10B", 10, S.SambilPompa, "Laut senja", [["sambil memompa air", "while pumping water"]], 0, "Makro", "Mulut dan insang gantian buka", "Pompa"),
-  p("11A", 11, S.BuatHiuPutih, "Dermaga senja", [["Jadi buat hiu putih", "So for a great white"], ["berhenti gerak itu", "stopping"]], 0, "Medium, dua orang", "Siripnya berhenti lalu tenggelam", "Ombak"),
+  p("11A", 11, S.BuatHiuPutih, "Dermaga senja", [["Jadi buat hiu putih", "So for a great white"], ["berhenti gerak itu", "stopping"]], 1, "Medium, dua orang", "Siripnya berhenti lalu tenggelam", "Ombak"),
   p("11B", 11, S.NyawaTerancam, "Laut malam", [["bisa bikin nyawanya terancam", "can put its life in danger"]], 0, "Samping, efek merah", "Nyangkut di jaring", "Tali, alarm"),
   p("12A", 12, S.JanganHeran, "Laut cerah", [["Makanya jangan heran", "So don't be surprised"]], 0, "Nyambung ke 1A", "Berenang mendekat ke kamera", "Air"),
 ];

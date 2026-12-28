@@ -35,7 +35,7 @@ export const Hiu: React.FC<PHiu> = ({ k, x, y, s, r = 0, flip, fase = 0, lemas =
   const badan = `${halus(at)}L${bw[bw.length - 1].join(' ')}${halus([...bw].reverse(), false)}Z`;
   const pita = (f: (u: number) => number, a = 0, b = 1) => U.filter((u) => u >= a && u <= b).map((u) => di(u, f(u)));
   const isi = (a: XY[], b: XY[]) => `${halus(a)}L${b[b.length - 1].join(' ')}${halus([...b].reverse(), false)}Z`;
-  const ek = 0.62 + 0.38 * C(fase), st = { stroke: w.o, strokeWidth: 6, strokeLinejoin: 'round' as const };
+  const ek = 0.75 + 0.25 * C(fase), st = { stroke: w.o, strokeWidth: 6, strokeLinejoin: 'round' as const };
   const pec = (z: number) => <g transform={`${fr(0.36, -50)} translate(${z * 34} ${z * -14}) rotate(${sirip + S(fase * 0.5 + z) * 5})`}><path d={ds ? 'M40-14C38 30 6 78-60 104C-80 108-88 96-80 82C-56 56-48 20-40-10Z' : 'M46-14C34 50-30 130-126 176C-138 180-142 170-136 160C-96 112-66 52-44-10Z'} fill={w.g} {...st} /><path d={ds ? 'M20 0C10 40-16 64-50 80' : 'M20 4C-6 60-50 112-106 148'} stroke={w.s} strokeWidth={10} fill="none" opacity={0.6} strokeLinecap="round" /></g>;
   const id = `hu${k}`, mU = ds ? 0.075 : 0.18;
   return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -s : s} ${s})`}>
