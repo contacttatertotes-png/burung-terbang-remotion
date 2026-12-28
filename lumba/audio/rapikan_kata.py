@@ -1,6 +1,6 @@
 """Samakan kata hasil pengenal suara dengan ejaan naskah (ke hausan -> kehausan, nafas -> napas). Cuma label waktunya, suara tidak disentuh."""
 import json, re
-f = 'kerja/clean/vF/r.json'; R = json.load(open(f)); L = dict(l.rstrip('\n').split('\t') for l in open('kerja/lines.txt') if l.strip()); nz = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+f = 'kerja/clean/vG/r.json'; R = json.load(open(f)); L = dict(l.rstrip('\n').split('\t') for l in open('kerja/lines.txt') if l.strip()); nz = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
 for i, r in R.items():
     ref = [w.strip(' .,?!') for w in L[i].split()]; q = [list(x) for x in r['words']]; out = []
     # satu label buat dua kata naskah (seringkali = sering kali): bagi dua waktunya

@@ -49,6 +49,7 @@ hp = {}
 for k, v in hits.items(): no, wd = k.split(":", 1); hp.setdefault(no, {})[wd] = F(v) - pf[[b["no"] for b in B].index(no)]
 S = lambda a: a if a + 1 not in pf else a + 1
 SB = [[S(max(0, F(x) - 1)), F(b), c, d] for x, b, c, d in subs]
+SB[0][0] = 0  # loop: subtitle pertama langsung ada
 # subtitle ganti tepat di potongan adegan, tidak nyangkut ke gambar berikutnya
 for i in range(1, len(SB)):
     q = [z for z in pf if SB[i - 1][0] < z <= SB[i][0] and SB[i][0] - z < 15]

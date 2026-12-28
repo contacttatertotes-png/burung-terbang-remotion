@@ -3,7 +3,7 @@ import * as S from './Adegan';
 
 export type Panel = { no: string; line: number; shot: React.FC; loc: string; subs: [string, string][]; show: number; cam: string; act: string; sfx: string; rep: number };
 /** frame yang dipotret buat storyboard */
-const REP: Record<string, number> = {"1A": 14, "1B": 20, "2A": 32, "2B": 20, "3A": 20, "3B": 30, "3C": 20, "4A": 32, "4B": 14, "4C": 20, "5A": 34, "5B": 20, "5C": 16, "6A": 28, "6B": 20, "6C": 20, "6D": 20, "7A": 26, "7B": 20, "7C": 20, "8A": 22, "8B": 24, "8C": 34, "9A": 20, "9B": 24, "10A": 40, "11A": 30, "11B": 20, "11C": 14, "11D": 20, "12A": 20, "12B": 4};
+const REP: Record<string, number> = {"1A": 14, "1B": 20, "2A": 32, "2B": 20, "3A": 20, "3B": 30, "3C": 20, "4A": 32, "4B": 14, "4C": 20, "5A": 34, "5B": 20, "5C": 16, "6A": 28, "6B": 20, "6C": 20, "6D": 20, "7A": 26, "7B": 20, "7C": 20, "8A": 22, "8B": 24, "8C": 34, "9A": 20, "9B": 30, "10A": 66, "11A": 30, "11B": 20, "11C": 14, "11D": 20, "12A": 20, "12B": 4};
 const p = (no: string, line: number, shot: React.FC, loc: string, subs: [string, string][], show: number, cam: string, act: string, sfx: string): Panel => ({ no, line, shot, loc, subs, show, cam, act, sfx, rep: REP[no] ?? 12 });
 export const BOARD: Panel[] = [
   p("1A", 1, S.LoopManis, "Laut cerah", [["Kamu masih kira", "You still think"], ["lumba-lumba itu", "dolphins are"]], 1, "Zoom masuk, nyambung dari 12", "Muka manis, senyum ke kamera", "Gelembung, laut"),

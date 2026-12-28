@@ -35,6 +35,9 @@ for n,p in PARA.items():
         a,b=int(g(off[q])),int(g(off[q+1])); hasil.append((i,y[a:b])); t=lambda s:round(max(0,float(g(min(len(x),s*sr+off[q]))-a)/sr),2)
         rep[i]=dict(R[i],dur=round((b-a)/sr,2),words=[(z,t(s),t(e)) for z,s,e in R[i]['words']])
     print(n,pk[n],round(len(x)/sr,2),'->',round(len(y)/sr,2))
+# kalimat yang kepelanan / kekencengan diratakan 80 persen (cuma volume, batasnya jatuh di jeda)
+def keras(y,h=480): f=np.sqrt((y[:len(y)//h*h].reshape(-1,h)**2).mean(1)); return 20*np.log10(np.sqrt((f[f>f.max()*.05]**2).mean()))
+tg=np.median([keras(y) for _,y in hasil]); hasil=[(i,y*10**(.8*(tg-keras(y))/20)) for i,y in hasil]
 pk_=max(np.abs(y).max() for _,y in hasil)
 for i,y in hasil: sf.write(f'{D}/{i}.wav',y*(.85/pk_),sr,subtype='PCM_16')
 json.dump(rep,open(D+'/r.json','w'))
