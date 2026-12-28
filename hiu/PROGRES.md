@@ -10,14 +10,14 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
 - [x] Terjemahan Inggris dibaca ulang
 - [x] Storyboard bernomor dan VO dikirim, tunggu persetujuan
-- [ ] Disetujui pemilik
+- [x] Disetujui pemilik
 
 ## Tahap 2
-- [ ] SFX variatif, semua klip dicek bunyinya
-- [ ] Render dan mix selesai
-- [ ] Kamera diukur dan masuk target
-- [ ] Lembar gambar video jadi dilihat sendiri
-- [ ] Video, cover, dan caption dikirim bersama
+- [x] SFX variatif, semua klip dicek bunyinya
+- [x] Render dan mix selesai
+- [x] Kamera diukur dan masuk target
+- [x] Lembar gambar video jadi dilihat sendiri
+- [x] Video, cover, dan caption dikirim bersama
 
 ## Koreksi pemilik
 Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
@@ -33,3 +33,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - VO sekarang gabungan kerja/clean/pG: 11,12,01 seed 5 lama; 02 seed 5 baru; 03-07 seed 7 lama; 08,09 seed 7 baru; 10 seed 101 lama. Total 49,4 detik, 27 adegan. "diam" 0,34 detik dan ada jeda 0,38 detik sesudahnya.
 - Menunggu persetujuan pemilik buat render penuh.
 - Pemilik setuju ("Ok aman produksi"), lanjut render penuh.
+- Video jadi: 49,4 detik, 168 bunyi (162 jenis), -14,1 LUFS. Ujung sirip hiu martil yang ngintip di adegan 13 dan tanda tanya yang nempel ekor di adegan 11 sudah dirender ulang (tambal.sh).
