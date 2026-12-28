@@ -1,0 +1,3 @@
+Take episode lebah (seed per paragraf): P1=101 P2=701 P3=101 P4=42 P5=7 P6=7 P7=7
+P2 ("Nyebur, bego!") direkam bareng kalimat sebelumnya, lalu dipotong.
+Ending pertanyaan yang diuji: P7=302, "Kalau lu di situ... lu ikut nyebur, apa ikut ke warung?"
