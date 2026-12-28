@@ -9,8 +9,8 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Dibandingkan berdampingan dengan referensi dan episode sebelumnya
 - [x] Semua orang di semua adegan di-zoom (tangan, siku, bahu, pinggul, kaki, mata)
 - [x] Terjemahan Inggris dibaca ulang
-- [ ] Storyboard bernomor dan VO dikirim, tunggu persetujuan
-- [ ] Disetujui pemilik
+- [x] Storyboard bernomor dan VO dikirim, tunggu persetujuan
+- [x] Disetujui pemilik
 
 ## Tahap 2
 - [ ] SFX variatif, semua klip dicek bunyinya
@@ -31,3 +31,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - "VO lain yang kurang bener, benerin yang menurut kamu kurang" (beres dan sudah dicek)
 - "Storyboard benerin yang menurut kamu kurang" (beres dan sudah dicek)
 - Adegan 4 "embernya nyaru ama lantai" (beres dan sudah dicek)
+- "Ok produksi": render final, SFX, caption (sedang jalan)
