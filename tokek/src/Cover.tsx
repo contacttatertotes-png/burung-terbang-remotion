@@ -8,7 +8,7 @@ import { Ruang } from './rumah';
 /** gambar cover: satu subjek besar di y 1000-1500, area logo dan judul bersih */
 const SampulLatar: React.FC = () => (
   <Frame>
-    <Ruang k="cv" h={1660} m="malam" jendela={false} jam={false}>
+    <Ruang k="cv" h={1660} m="siang" warna={["#f0a860", "#e6964a"]} jendela={false} jam={false}>
       <Tokek k="cv" x={470} y={1300} s={1.75} r={0} jatuh={58} lentur={0.5} kaki="panik" mata="takut" lihat={[-0.7, 0]} mulut={0.45} bagian="belakang" />
       <TanganDekat x={610} y={1302} s={7.6} r={90} />
       <Tokek k="cv" x={470} y={1300} s={1.75} r={0} jatuh={58} lentur={0.5} kaki="panik" mata="takut" lihat={[-0.7, 0]} mulut={0.45} bagian="depan" />
