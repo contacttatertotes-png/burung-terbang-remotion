@@ -13,11 +13,11 @@ Centang hanya yang sudah dicek beneran, bukan yang baru dikerjakan.
 - [x] Disetujui pemilik
 
 ## Tahap 2
-- [ ] SFX variatif, semua klip dicek bunyinya
-- [ ] Render dan mix selesai
-- [ ] Kamera diukur dan masuk target
-- [ ] Lembar gambar video jadi dilihat sendiri
-- [ ] Video, cover, dan caption dikirim bersama
+- [x] SFX variatif, semua klip dicek bunyinya
+- [x] Render dan mix selesai
+- [x] Kamera diukur dan masuk target
+- [x] Lembar gambar video jadi dilihat sendiri
+- [x] Video, cover, dan caption dikirim bersama
 
 ## Koreksi pemilik
 Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
@@ -33,3 +33,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - "Di beberapa yang ada manusia dan tokek perbandingannya nggak realistis, tokeknya kaya gede banget" (beres, dicek di 30 panel dan zoom): tokek asli 25-35 cm, orang 170 cm. Skala tokek = 0,2 x skala orang di SEMUA adegan. Kamera yang didekatkan.
 - "Benerin yang menurut kamu kurang" (beres, dicek di panel dan zoom): gigitan samping kebanyakan (6, 14, 28 ganti sudut), pose 12 dan 24 mirip (24 jadi patung).
 - Pemilik setuju ("Produksi"), lanjut render penuh.
+- Final digabung dan dicek: petir detik 30 diturunin, bunyi mirip omongan di adegan 7 diganti.

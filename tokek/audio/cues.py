@@ -24,7 +24,7 @@ t = p['2C']; g = w('2C', 'sekuat', .83); amb('leaves-2', '2C', -35); put('creak2
 # 6 ditarik, dari atas meja
 t = p['3A']; g = w('3A', 'ditarik', .5); amb('time-clock', '3A', -38); put('foley-wood-slide', t + .08, L, .2, .4); put('096-question', t + .28, -30, .4, .3); put('scratch_002', g, -28, .4, .35); put('087-boing', g + .22, -27, 0, .4); put('sting-bright-short', g + .45, -29, 0, .35)
 # 7 gigit barbel
-t = p['3B']; g = w('3B', 'kuat', 1.04); amb('computerNoise_002', '3B', -40); put('impactMetal_heavy_001', t + .05, M, -.3, .45); put('chain-2', t + .35, L, .3, .35); put('impactPlate_heavy_002', t + .68, L, .4, .4); put('068-level-up', g + .02, -29, 0, .4)
+t = p['3B']; g = w('3B', 'kuat', 1.04); amb('wind-2', '3B', -40); put('impactMetal_heavy_001', t + .05, M, -.3, .45); put('chain-2', t + .35, L, .3, .35); put('impactPlate_heavy_002', t + .68, L, .4, .4); put('clang-2', g + .02, -28, 0, .4)
 # 8 tang dan tokek
 t = p['3C']; g = w('3C', 'ngunci', .33); amb('generator-1', '3C', -39); put('mechanical-slider-light', t + .04, L, -.3, .28); put('mechanical-latch-heavy', g, K, -.2, .4, peak=True); put('knifeSlice2', g + .1, -26, .3, .3); put('metalLatch', g + .4, L, -.4); put('lever-1', w('3C', 'kayak', 1.04), L, .2, .35); put('030-stamp', w('3C', 'tang', 1.33), M, 0, .3)
 # 9 lari
@@ -46,7 +46,7 @@ t = p['5C']; g = w('5C', 'lebih', .46); amb('wind-4', '5C', -37); put('impactMin
 # 15 dicongkel sendok
 t = p['6A']; g = w('6A', 'congkel', .83); amb('frying_sizzle-3', '6A', -38); put('drawKnife1', t + .1, -29, -.3, .35); put('whoosh-slow-soft', t + .4, L, -.4, .4); put('impactMetal_light_001', g - .06, M, -.1, .3); put('metalClick', g + .2, L, 0); put('foley-glass-slide', g + .42, L, .2, .3); put('170-cup-clink', g + .7, -29, -.2, .3); put('squish-1', g + 1.0, L, .2, .3); put('metalPot2', g + 1.2, L, .4, .3)
 # 16 gigi tajam
-t = p['6B']; amb('computerNoise_001', '6B', -38); put('drawKnife3', t + .03, -28, 0, .35)
+t = p['6B']; amb('forest-3', '6B', -38); put('drawKnife3', t + .03, -28, 0, .35)
 for i, n in enumerate(('shimmer-short-bright', 'shimmer-short-sparkle', '143-sparkle')): put(n, t + .25 + i * .25, -29, (-.5, 0, .5)[i], .35)
 put('scissors-3', t + .88, L, .1, .25)
 # 17 lecet, diplester
@@ -58,7 +58,7 @@ t = p['7B']; amb('time-clock-fast', '7B', -36)
 for i, n in enumerate(('writing-marker-tick', 'writing-pencil-tick', 'writing-chalk-tick', 'writing-pen-tick', '165-pencil-write')): put(n, t + .1 + i * .2, L, -.5, .18)
 put('page_turn-2', t + 1.1, L, -.4, .3); put('snore-2', t + 1.15, -31, -.2, .55, .05, .15, 1.3); put('116-fall-tone', w('7B', 'lepas', 1.42), -31, .3, .35)
 # 20 petir
-t = p['7C']; g = w('7C', 'petir', .38) - .05; amb('rain-1', '7C', -31); put('digital-static', g - .08, -29, .3, .2); put('cinematic-thunder-big', g, K, .1, .75); put('gasp-1', g + .12, -28, -.4, .35); put('faller-1s-soft', g + .22, -29, .4, .45)
+t = p['7C']; g = w('7C', 'petir', .38) - .05; amb('rain-1', '7C', -31); put('digital-static', g - .08, -29, .3, .2); put('cinematic-thunder-big', g, -23, .1, .75); put('gasp-1', g + .12, -28, -.4, .35); put('faller-1s-soft', g + .22, -29, .4, .45)
 # 21 nggak beracun
 t = p['8A']; g = w('8A', 'beracun', 1.2); amb('bubbles-4', '8A', -37); put('glass_002', t + .1, L, .5, .3); put('footstep_wood_001', t + .35, L, -.4); put('notification-success-chime', t + .6, -31, -.4, .4); put('foley-glass-touch', t + .85, L, .5, .25); put('026-punch', g, M, .4, .3, peak=True); put('047-wrong', g + .15, -29, .3, .3); put('145-sparkle', g + .6, -30, -.4, .4); put('footstep_wood_003', g + .95, L, -.4)
 # 22 tokek cuek
