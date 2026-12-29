@@ -28,3 +28,12 @@ npm run build      # render ke out/video.mp4
 5. Closing (42-45s)
 
 Bisa diperpanjang sampai 60 detik dengan menambah detail otot, bulu, atau gerakan mengepak.
+
+## Tes ular (2 scene)
+- `src/ular/` — composition `UlarTest` (1080x1920, 30fps, tanpa audio). Semua gambar SVG orisinal dari kode.
+- Render: `npm run build:ular` → `out/ular-test.mp4`
+- `UlarStoryboard` — 20 panel storyboard, render dengan `--sequence --frames=0-19`
+- Font: Inter (SIL OFL, lihat `public/fonts/`)
+- `Ular`: episode penuh (1398 frame). Waktu panel dan subtitle ada di `src/ular/filmData.ts`, diambil dari waktu kata di VO.
+- Audio digabung setelah render gambar: `python audio/mix.py <vo.wav> <hits.json> <folder sfx> audio/cues_ular.py <video.mp4> <out.mp4>`
+- SFX semuanya CC0, dari paket npm `game-sound-effects` (Kenney, OpenGameArt, Freesound), `sfx-brain-kit`, dan `media-cut-workbench-sounds-sfx`. VO tidak disimpan di repo.

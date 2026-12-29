@@ -1,0 +1,14 @@
+node_modules/
+out/
+
+# rekaman suara pemilik: jangan pernah masuk repo
+*.wav
+*.mp3
+kerja/
+
+# bahan pribadi skill 2dsatu: cuma ada di skill akun pemilik (repo ini publik)
+.claude/skills/2dsatu/assets/suara/
+.claude/skills/2dsatu/assets/referensi/
+.claude/skills/2dsatu/assets/contoh-jadi/
+*.zip
+*.skill

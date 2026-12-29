@@ -1,0 +1,26 @@
+import type { Panel } from '../ular/boardData';
+import * as S from './Shots';
+
+type Q = [string, string][];
+const p = (no: string, line: number, shot: Panel['shot'], lokasi: string, rep: number, subs: Q, show: number, kamera: string, gerak: string, sfx: string, transisi = 'Hard cut', early?: boolean): Panel => ({ no, line, shot, lokasi, rep, subs, show, kamera, gerak, sfx, transisi, early });
+
+export const BOARD: Panel[] = [
+  p('1A', 1, S.S1A, 'Tembok kamar, malam', 34, [['Tiga detik', 'Three seconds'], ['Tebak yang jalan', "Guess what's crawling"]], 0, 'Depan tembok, ikut senter', 'Bayangan misterius jalan di sorotan senter, stopwatch mundur dari 3', 'Detik stopwatch, kaki kecil merayap', 'Sambungan dari 12B (looping)'),
+  p('1B', 1, S.S1B, 'Kamar, malam', 58, [['di tembok kamu ini', 'on your wall'], ['gigit atau enggak', 'does it bite or not']], 1, 'Close-up depan', 'Kamu angkat dua papan pilihan, mata lirik kiri kanan', 'Dua bunyi pop, bel waktu habis'),
+  p('2A', 2, S.S2A, 'Bawah pintu, malam', 36, [['Kalau gepeng', 'If it is flat'], ['dan larinya kenceng', 'and runs fast']], 1, 'Rendah ke celah pintu', 'Kelabang nyelip dari celah bawah pintu, lalu ngebut', 'Kaki tajam di ubin, whoosh'),
+  p('2B', 2, S.S2B, 'Tembok, layar merah', 50, [['itu kelabang', "that's a centipede"], ['gigitannya berbisa', 'and its bite is venomous']], 1, 'Close-up muka, zoom pelan', 'Taring kebuka, racun netes, layar merah bahaya', 'Desis, tetesan, dentuman'),
+  p('3', 3, S.S3, 'Tembok ruang tamu', 108, [['Tapi yang ini bulat', 'But this one is round'], ['pelan', 'slow'], ['terus melingkar', 'and curls up'], ['Ini kaki seribu', 'This is a millipede']], 3, 'Samping, zoom pelan', 'Kaki seribu jalan santai, disalip siput, lalu menggulung', 'Langkah pelan, siput lengket, gulungan, ting'),
+  p('4', 4, S.S4, 'Ruang tamu', 60, [['Jadi kamu lega', "So you're relieved"], ['terus kamu ambil pakai tangan', 'and pick it up by hand']], 1, 'Depan, hampir diam', 'Kamu buang napas lega, lalu telapaknya naik bawa kaki seribu', 'Embusan napas, langkah kecil di kulit'),
+  p('5A', 5, S.S5A, 'Ruang tamu, layar merah', 14, [['Jangan', "Don't"]], 0, 'Kamera nerusin adegan 4', 'Layar jadi merah, kaki seribu menggulung, muka kamu panik', 'Alarm pendek, gulungan', 'Nyambung, tanpa potongan'),
+  p('5B', 5, S.S5B, 'Dapur, badan transparan', 66, [['soalnya cairannya bisa bikin', 'because its fluid can make'], ['kulit kamu perih', 'your skin burn']], 1, 'Close-up telapak, zoom pelan', 'Badannya jadi transparan, kantong cairannya netes, nodanya melebar', 'Sapuan pindai, tetesan, desis panas'),
+  p('6', 6, S.S6, 'Halaman, siang', 30, [['Jadi kamu angkat pakai kertas', 'So you lift it with paper'], ['terus buang ke luar', 'and toss it outside']], 0, 'Setengah badan dari serong, geser pelan', 'Kamu bawa pakai kertas, lalu dilempar ke pagar tanaman', 'Kertas, whoosh, semak'),
+  p('7A', 7, S.S7A, 'Teras, pagi', 40, [['Tapi besoknya dateng lagi', "But the next day it's back"]], 0, 'Rendah di teras, ikut jalan', 'Balik lagi, tiga ekor jalan ke arah pintu', 'Langkah rame, ayam pagi'),
+  p('7B', 7, S.S7B, 'Tanah dibelah, hujan', 40, [['soalnya tanah di luar', 'because the soil outside'], ['kebanjiran hujan', 'is flooded with rain']], 1, 'Potongan tanah, naik pelan', 'Lorongnya keisi air, mereka naik nyelametin diri', 'Hujan deras, gelembung'),
+  p('8', 8, S.S8, 'Ruang tamu', 40, [['Jadi kamu biarin', 'So you let them stay'], ['toh gak gigit', "they don't bite anyway"]], 1, 'Medium, zoom mundur pelan', 'Kamu ngopi di meja, mereka nemplok di kepala, pundak, dan meja', 'Seruput, langkah kecil'),
+  p('9', 9, S.S9, 'Dapur, malam ke merah', 60, [['Tapi masalahnya', "But here's the problem"], ['kelabang bisa makan', 'centipedes can eat'], ['kaki seribu', 'millipedes']], 1, 'Depan, zoom pelan', 'Mata nyala di kegelapan, lalu kelabang muncul, layar merah', 'Drone rendah, dentuman'),
+  p('10', 10, S.S10, 'Warung', 90, [['Artinya', 'Which means'], ['makin banyak kaki seribu', 'the more millipedes'], ['makin banyak makanan', 'the more food'], ['buat kelabang', 'for centipedes']], 2, 'Depan meja, geser pelan', 'Kelabang pakai celemek, piring kaki seribu nambah terus', 'Garpu pisau, piring'),
+  p('11A', 11, S.S11A, 'Bawah pintu, malam', 26, [['Makanya kamu tutup', 'So you seal'], ['celah pintu', 'the door gap']], 1, 'Rendah, zoom pelan', 'Karet nutup celah, mata kelabang di baliknya ketutup', 'Karet geser, klik'),
+  p('11B', 11, S.S11B, 'Pojok kamar mandi', 26, [['terus keringin pojok', 'and dry the corner'], ['yang lembap', "that's damp"]], 0, 'Dari atas ke pojok, mundur pelan', 'Pojok berjamur dan pipa netes, genangannya dilap sampai kering', 'Tetesan air, lap basah'),
+  p('12A', 12, S.S12A, 'Kamar, malam', 64, [['Tapi malamnya', 'But that night'], ['ada lagi yang jalan', "something's crawling again"], ['di tembok', 'on the wall']], 1, 'Dari kasur ke tembok, kepala nengok ngikutin', 'Mata kebuka, bayangan lewat di atas kepala', 'Jangkrik, kaki merayap'),
+  p('12B', 12, S.S12B, 'Tembok kamar, malam', 48, [['dan waktu kamu', 'and the time you have'], ['buat nebak cuma', 'to guess is only']], 1, 'Depan tembok, sama dengan 1A', 'Bayangan yang sama, stopwatch keluar lagi', 'Stopwatch klik, detik', 'Nyambung ke 1A (looping)'),
+];

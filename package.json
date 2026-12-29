@@ -5,10 +5,12 @@
   "main": "src/index.ts",
   "scripts": {
     "start": "remotion studio",
+    "build:ular": "remotion render src/index.ts UlarTest out/ular-test.mp4 --crf=16 --muted --pixel-format=yuv420p --color-space=bt709",
     "build": "remotion render src/index.ts BirdFlight out/video.mp4",
     "upgrade": "remotion upgrade"
   },
   "dependencies": {
+    "@react-three/fiber": "^8.18.0",
     "@remotion/cli": "^4.0.0",
     "@remotion/three": "^4.0.0",
     "react": "^18.2.0",
