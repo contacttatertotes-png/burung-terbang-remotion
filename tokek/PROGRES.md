@@ -34,4 +34,4 @@ Format: nomor adegan, kata pemilik, status (belum / beres dan sudah dicek).
 - "Benerin yang menurut kamu kurang" (beres, dicek di panel dan zoom): gigitan samping kebanyakan (6, 14, 28 ganti sudut), pose 12 dan 24 mirip (24 jadi patung).
 - Pemilik setuju ("Produksi"), lanjut render penuh.
 - Final digabung dan dicek: petir detik 30 diturunin, bunyi mirip omongan di adegan 7 diganti.
-- [ ] Koreksi pemilik (setelah final): "scene akhir pas kakinya nempel di lantai kakinya kaya tidak pas ke lantai, kaya ngaplek". Telapak harus rata menapak lantai, berlaku di semua adegan tokek berdiri.
+- [x] Koreksi pemilik (setelah final): "scene akhir pas kakinya nempel di lantai kakinya kaya tidak pas ke lantai, kaya ngaplek". Telapak harus rata menapak lantai, berlaku di semua adegan tokek berdiri.
