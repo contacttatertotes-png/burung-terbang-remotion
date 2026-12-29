@@ -23,7 +23,12 @@ const Mata: React.FC<{ x: number; y: number; r: number; j: MataT; lihat?: P2; g?
 const Tapak: React.FC<{ c: P2; arah: number; s?: number; gelap?: boolean }> = ({ c, arah, s = 1, gelap }) => <g transform={`translate(${c[0]} ${c[1]}) rotate(${arah}) scale(${s})`}>
   {[-64, -33, 0, 33, 64].map((a) => { const x = C(a * rad) * 40, y = S(a * rad) * 40; return <g key={a}><path d={`M0 0L${x} ${y}`} stroke={TK.o} strokeWidth={22} strokeLinecap="round" /><circle cx={x} cy={y} r={15.5} fill={TK.o} /></g>; })}
   <circle r={17} fill={gelap ? TK.d : TK.g} />{[-64, -33, 0, 33, 64].map((a) => { const x = C(a * rad) * 40, y = S(a * rad) * 40; return <g key={a}><path d={`M0 0L${x} ${y}`} stroke={gelap ? TK.d : TK.g} strokeWidth={13} strokeLinecap="round" /><circle cx={x} cy={y} r={11} fill={gelap ? '#7f98a2' : '#c8d8d4'} /></g>; })}</g>;
-const Tungkai: React.FC<{ a: P2; b: P2; c: P2; arah: number; gelap?: boolean; napak?: boolean }> = ({ a, b, c, arah, gelap, napak }) => { const d = `M${a[0]} ${a[1]}Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`; return <g fill="none" strokeLinecap="round">{!napak && <Tapak c={c} arah={arah} gelap={gelap} />}<path d={d} stroke={TK.o} strokeWidth={47} /><path d={d} stroke={gelap ? TK.d : TK.g} strokeWidth={35} />{!gelap && <path d={d} stroke={TK.b} strokeWidth={11} strokeDasharray="1 34" />}{napak && <Tapak c={c} arah={arah} gelap={gelap} s={1.12} />}</g>; };
+const Tungkai: React.FC<{ a: P2; b: P2; c: P2; arah: number; gelap?: boolean }> = ({ a, b, c, arah, gelap }) => { const d = `M${a[0]} ${a[1]}Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`; return <g fill="none" strokeLinecap="round"><Tapak c={c} arah={arah} gelap={gelap} /><path d={d} stroke={TK.o} strokeWidth={47} /><path d={d} stroke={gelap ? TK.d : TK.g} strokeWidth={35} />{!gelap && <path d={d} stroke={TK.b} strokeWidth={11} strokeDasharray="1 34" />}</g>; };
+
+/** telapak rata di lantai, dilihat dari samping agak atas: jari mekar ke depan (h = -1 ke kiri, 1 ke kanan), digambar di sumbu layar */
+const TapakRata: React.FC<{ h: number; gelap?: boolean; garis?: boolean; angkat?: number }> = ({ h, gelap, garis, angkat = 0 }) => { const J = [-78, -42, -4, 36, 74].map((a) => [h * (C(a * rad) * 74 + 4), S(a * rad) * (19 + angkat * 16)]); return <g strokeLinecap="round" transform={`rotate(${-h * -angkat * 38})`}>
+  {garis ? <>{angkat < 0.05 && <ellipse cx={h * 26} cy={15} rx={82} ry={17} fill="#2a1408" opacity={0.28} />}{J.map(([x, y], i) => <g key={i}><path d={`M0 0L${x} ${y}`} stroke={TK.o} strokeWidth={26} /><ellipse cx={x} cy={y} rx={20} ry={13.5} fill={TK.o} /></g>)}</>
+    : J.map(([x, y], i) => <g key={i}><path d={`M0 0L${x} ${y}`} stroke={gelap ? TK.d : TK.g} strokeWidth={16} /><ellipse cx={x} cy={y} rx={15} ry={8.5} fill={gelap ? '#7f98a2' : '#c8d8d4'} /></g>)}</g>; };
 
 /** garis tulang punggung mulai dari leher; arah(u) dalam derajat */
 const tulang = (a: P2, L: number, arah: (u: number) => number, n = 44): P2[] => { const p: P2[] = [a]; for (let i = 0; i < n; i++) { const g = arah((i + 0.5) / n) * rad, q = p[i]; p.push([q[0] + (C(g) * L) / n, q[1] + (S(g) * L) / n]); } return p; };
@@ -39,17 +44,22 @@ const Tubuh: React.FC<{ t: P2[]; k: string; atas?: boolean; sisi: 1 | -1 }> = ({
     <path d={d} fill="none" stroke={TK.o} strokeWidth={6} strokeLinejoin="round" /></g>;
 };
 
-export type PTokek = { k: string; x: number; y: number; s: number; r?: number; flip?: boolean; mulut?: number; mata?: MataT; lihat?: P2; jatuh?: number; ayun?: number; lentur?: number; kaki?: Kaki; fase?: number; tarik?: number; gigi?: boolean; bagian?: 'belakang' | 'depan'; pipi?: number };
+export type PTokek = { k: string; x: number; y: number; s: number; r?: number; flip?: boolean; mulut?: number; mata?: MataT; lihat?: P2; jatuh?: number; ayun?: number; lentur?: number; kaki?: Kaki; fase?: number; tarik?: number; gigi?: boolean; bagian?: 'belakang' | 'depan'; pipi?: number; lantai?: number; dalam?: number; angkat?: number };
 /** Tampak samping. x,y = ujung moncong. Kepala memanjang ke arah r (0 = ke kanan), badan lalu melengkung ke arah jatuh (derajat layar, 90 = ke bawah).
  *  bagian: belakang = badan + rongga mulut, depan = dua rahang, supaya jari bisa diselipkan di tengah. tarik > 1 = molor. */
-export const Tokek: React.FC<PTokek> = ({ k, x, y, s, r = 0, flip, mulut = 0, mata = 'biasa', lihat = [0, 0], jatuh = r, ayun = 0, lentur = 0.3, kaki = 'gantung', fase = 0, tarik = 1, gigi = true, bagian, pipi = 0 }) => {
+export const Tokek: React.FC<PTokek> = ({ k, x, y, s, r = 0, flip, mulut = 0, mata = 'biasa', lihat = [0, 0], jatuh = r, ayun = 0, lentur = 0.3, kaki = 'gantung', fase = 0, tarik = 1, gigi = true, bagian, pipi = 0, lantai = y + 190 * s, dalam = 30, angkat = 0 }) => {
   const f = flip ? -1 : 1, tuju = (((((jatuh - r + 180) % 360) + 360) % 360) - 180) * f, a = mulut * 34; // derajat bukaan
-  const t = tulang([205, 6], 640 * tarik, (u) => { const v = Math.min(1, u / lentur), w = v * v * (3 - 2 * v); return tuju * w + S(fase - u * 5) * ayun * (0.3 + u); });
+  const punggung = (ay: number) => tulang([205, 6], 640 * tarik, (u) => { const v = Math.min(1, u / lentur), w = v * v * (3 - 2 * v); return tuju * w + S(fase - u * 5) * ay * (0.3 + u); }), t = punggung(ayun), diam = kaki === 'berdiri' ? punggung(0) : t;
   const n = t.length - 1, di = (u: number, sb: number, v: number): P2 => { const i = Math.round(n * u), p = t[i], q = t[Math.min(n, i + 1)], d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, ux = (q[0] - p[0]) / d, uy = (q[1] - p[1]) / d; return [p[0] + ux * sb - uy * v, p[1] + uy * sb + ux * v]; };
   const arah = (u: number) => { const i = Math.round(n * u); return Math.atan2(t[i + 1][1] - t[i][1], t[i + 1][0] - t[i][0]) / rad; };
-  const tungkai = (u: number, j: number, gelap: boolean) => { const g = kaki === 'berdiri' ? S(fase + j * 1.7 + (gelap ? 3 : 0)) * 22 : S(fase * (kaki === 'panik' ? 2.4 : 1) + j * 2 + (gelap ? 1.5 : 0)) * (kaki === 'panik' ? 42 : 12), ge = gelap ? (kaki === 'berdiri' ? 72 : 34) : 0;
-    const [B, D]: [P2, P2] = kaki === 'berdiri' ? [[(j ? 60 : -50) + ge, 96], [(j ? 8 : -8) + g + ge * 1.4, 150]] : [[(j ? 56 : 14) + ge * 0.4, 110 + g * 0.3], [(j ? 6 : -58) + ge * 0.6, 148 + g]];
-    return <Tungkai key={`${j}${gelap}`} a={di(u, 0, 24)} b={di(u, B[0], B[1])} c={di(u, D[0], D[1])} arah={arah(u) + (kaki === 'berdiri' ? 148 : 125 + g * 0.6)} gelap={gelap} napak={kaki === 'berdiri'} />; };
+  // berdiri: telapak dikunci di garis lantai (y layar), cuma badan yang gerak
+  const layar = ([a, b]: P2): P2 => [a * C(r * rad) - b * f * S(r * rad), a * S(r * rad) + b * f * C(r * rad)], lokal = ([a, b]: P2): P2 => [a * C(r * rad) + b * S(r * rad), (-a * S(r * rad) + b * C(r * rad)) * f];
+  const berdiri = (u: number, j: number, gelap: boolean) => { const h = C(jatuh * rad) > 0 ? 1 : -1, q = layar(di(u, 0, 24)), z = layar(diam[Math.round(n * u)]), F: P2 = [z[0] + h * ((j ? 4 : -22) + (gelap ? 96 : 0)), (lantai - y - (gelap ? dalam : 0)) / s - 16];
+    const K: P2 = [(q[0] + F[0]) / 2 + h * (j ? 62 : -46), q[1] + (F[1] - q[1]) * 0.55], A = lokal(q), B = lokal(K), D = lokal([F[0], F[1] - 8]), E = lokal(F), d = `M${A[0]} ${A[1]}Q${B[0]} ${B[1]} ${D[0]} ${D[1]}`;
+    const tapak = (garis: boolean) => <g transform={`translate(${E[0]} ${E[1]}) scale(1 ${f}) rotate(${-r})`}><TapakRata h={-h} gelap={gelap} garis={garis} angkat={angkat} /></g>;
+    return <g key={`${j}${gelap}`} fill="none" strokeLinecap="round">{tapak(true)}<path d={d} stroke={TK.o} strokeWidth={47} /><path d={d} stroke={gelap ? TK.d : TK.g} strokeWidth={35} />{tapak(false)}{!gelap && <path d={d} stroke={TK.b} strokeWidth={11} strokeDasharray="1 34" />}</g>; };
+  const tungkai = (u: number, j: number, gelap: boolean) => { if (kaki === 'berdiri') return berdiri(u, j, gelap); const g = S(fase * (kaki === 'panik' ? 2.4 : 1) + j * 2 + (gelap ? 1.5 : 0)) * (kaki === 'panik' ? 42 : 12), ge = gelap ? 34 : 0;
+    return <Tungkai key={`${j}${gelap}`} a={di(u, 0, 24)} b={di(u, (j ? 56 : 14) + ge * 0.4, 110 + g * 0.3)} c={di(u, (j ? 6 : -58) + ge * 0.6, 148 + g)} arah={arah(u) + 125 + g * 0.6} gelap={gelap} />; };
   const id = useId().replace(/:/g, '');
   const ATAS = 'M2-6C2-42 40-66 76-74C92-108 146-112 166-80C196-76 222-58 236-34V26L160 14Q80 4 2-6Z', BAWAH = 'M8 0Q80 8 160 14L236 20V58C196 74 140 62 84 48C40 40 12 28 8 0Z';
   const geligi = (z: 1 | -1) => range(13).map((i) => { const X = 18 + i * 10.500, Y = z > 0 ? -5 + i * 1.300 : 1 + i * 0.9; return <path key={i} d={`M${X - 5} ${Y}L${X} ${Y + z * 15}L${X + 5} ${Y}Z`} fill="#fffdf0" stroke={TK.o} strokeWidth={1.600} />; });
